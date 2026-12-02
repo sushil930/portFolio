@@ -8,52 +8,51 @@ web
 
 ## Stack
 
-Next.js (App Router, TypeScript) — specified by user; home landing route (`/`), dedicated systems catalog (`/projects`), and static-generated project dossiers (`/projects/[slug]`).
+Next.js (App Router, TypeScript, Tailwind CSS) — multi-route portfolio with home landing page (`/`), dedicated systems catalog (`/projects`), and static-generated project dossiers (`/projects/[slug]`).
 
 ## Users
 
-Engineering leaders, CTOs, and technical hiring managers evaluating a Senior/Staff AI Full-Stack Developer for full-time or technical leadership roles.
+Engineering leaders, CTOs, technical founders, and hiring managers evaluating **Sushil Patel** (`@sushil930`), an AI Full-Stack Developer, for engineering roles or technical collaboration.
 
 ## Product Purpose
 
-A broadsheet portfolio showcasing production AI and full-stack software engineering capability across the main six-section landing page (Hero, Stack, Skills, Projects, Education, Contact), paired with a dedicated `/projects` catalog and individual `/projects/[slug]` engineering dossiers that move evaluators to email inquiry or repository inspection.
+Showcases Sushil Patel's shipped AI, computer vision, full-stack, Rust, and security engineering work on a Desert Cartoon themed landing page (`Hero -> Projects -> Skills -> About Me & Education -> Get In Touch`), linked to a complete `/projects` archive and `/projects/[slug]` architecture dossiers.
 
 ## Positioning
 
-Treats an AI Full-Stack Developer's career record like a verifiable technical broadsheet rather than a generic SaaS template or glowing-dark-mode resume—pairing system architecture specifics, inference/evaluation engineering, and shipped full-stack products with editorial clarity.
+Combines an unmistakable illustrated Desert Mesa Cartoon aesthetic (`Golden Desert Mesa Sunset-herobackground.png` + Western display header for Sushil Patel) with concrete, verifiable engineering proof across 8 real GitHub repositories—zero buzzword fluff or generic dark-mode neon templates.
 
 ## Operating Context
 
-Reviewed on desktop and mobile browsers by busy technical evaluators scanning quickly on `/` for architecture proof, then diving into `/projects` and `/projects/[slug]` to filter by domain/stack and inspect system tradeoffs.
+Evaluated on desktop and mobile browsers by hiring managers and engineers inspecting real repositories, live deployments, skill coverage, academic background, and direct contact conduits.
 
 ## Capabilities and Constraints
 
-- Routes: `/` (strict Hero -> Stack -> Skills -> Projects -> Education -> Contact order), `/projects` (complete searchable/filterable systems ledger), and `/projects/[slug]` (deep-dive case study per project).
-- Top navigation `PROJECTS` scrolls to `#projects` when on `/`, highlights active when on `/projects*`, and routes cleanly back to `/#...` anchors from sub-pages.
-- Landing page Section `04` showcases featured projects and provides a direct `Browse All Projects` navigation trigger to `/projects`.
-- Built on Next.js.
-- All 8 showcased projects are verified public GitHub repositories authored by `@sushil930` (`src/data/project-links.txt`); personal bio, stack/skills, education, and contact placeholders remain editable sample entries in `src/data/portfolio.ts`.
-- No fabricated external endorsements, client logos, or live-production claims presented as verified user facts.
+- Routes: `/` (strict order: Hero Intro -> Projects -> Skills [names + logos only] -> About Me [including Education] -> Get In Touch), `/projects` (complete searchable/filterable 8-repository archive), and `/projects/[slug]` (SSG engineering dossier per repository).
+- Top navigation links (`HERO`, `PROJECTS`, `SKILLS`, `ABOUT`, `CONTACT` + `GET IN TOUCH`) scroll cleanly on `/` and route cleanly across `/projects*`.
+- Skills section displays **only skill names with logos** (no descriptions, no progress bars).
+- All 8 projects are verified public GitHub repositories authored by `@sushil930` (`src/data/portfolio.ts`).
+- Contact email and LinkedIn/university details remain clearly marked editable placeholders until user supplies custom values; MCA degree context is grounded in repository documentation.
 
 ## Brand Commitments
 
-- Newspaper editorial theme (user-specified).
-- Strictly black ink color palette — achromatic ink-on-newsprint values only; no chromatic color accents (user-specified).
-- Physical newspaper paper ground sourced from `assets/newspaper-texture.jpeg` (served seamlessly via `public/textures/newspaper-texture.jpeg`) with ink typography, rules, and plates embedded directly into the paper grain.
+- **Desert Cartoon Theme** anchored directly on `public/Golden Desert Mesa Sunset-herobackground.png` (`1672×941`).
+- **3 Extracted Core Colors:** Desert Gold (`#FAA85F`), Dusk Mesa Plum (`#5E4A6C`), and Terracotta Canyon Clay (`#CD7F64`), balanced with Sun-Bleached Parchment (`#FBF2DE`) ground and Cartoon Ink Espresso (`#241418`) outlines/text.
+- **Western Display Font (`Rye`)** used for the Hero main header displaying **`SUSHIL PATEL`**.
 
 ## Evidence on Hand
 
-- User-supplied newspaper paper texture at `assets/newspaper-texture.jpeg` (`736×1308` neutral monochrome scan, processed into seamless tile `public/textures/newspaper-texture.jpeg`).
-- Real project specifications, dependencies, and live deployment URLs sourced directly from the 8 GitHub repositories listed in `src/data/project-links.txt` (`Vision-Based-Automated-Attendance-System`, `HabitFlow-RustProject`, `AI_Document_Risk_Classifier`, `AI-Career-Forge`, `TOTP-Vault`, `PassKeyForge`, `cpu-scheduler-pro`, `house-price-intelligence-system`).
+- Hero artwork at `public/Golden Desert Mesa Sunset-herobackground.png` (`1672×941`).
+- Real project metadata, tech stacks, pipeline stages, and live deployment URLs sourced from `@sushil930`'s 8 public GitHub repositories (`src/data/portfolio.ts`).
 
 ## Product Principles
 
-1. Proof over adjectives: every project and stack claim names architecture, constraints, and measurable engineering shape.
-2. Strict narrative order: Hero, Stack, Skills, Projects, Education, Contact read cleanly as one cohesive broadsheet sequence on `/`, expanding cleanly into `/projects` and `/projects/[slug]`.
-3. Unbroken black-ink discipline: hierarchy comes from typography, weight, hairlines, column structure, and tonal ink density—never chromatic color.
-4. Frictionless evaluation: GitHub, resume summary, project dossiers, and direct contact actions sit visibly without modal traps.
+1. Visual world meets engineering proof: every section stays cohesive in the Desert Cartoon system while surfacing real GitHub repositories and live demos.
+2. Strict landing sequence: Intro Hero -> Projects -> Skills (logos & names only) -> About Me & Education -> Get In Touch.
+3. Tactile legibility: `#241418` ink on `#FBF2DE` Parchment and `#FAA85F` Desert Gold meets WCAG AA/AAA contrast without harsh glare.
+4. Effortless exploration: direct `Full Case Study ->`, `Live ↗`, `GitHub ↗`, and `Browse All Projects ->` navigation without modal traps.
 
 ## Accessibility & Inclusion
 
-- High-contrast black ink on newsprint paper meeting WCAG AA/AAA text contrast.
-- Full keyboard navigation, visible focus indicators in black ink, semantic landmarks across all sections and sub-routes, and `prefers-reduced-motion` support.
+- High-contrast ink-on-parchment and parchment-on-plum combinations (`>= 6.8:1` primary pairs).
+- Full keyboard navigation, visible focus rings, semantic landmarks (`header`, `main`, `section`, `footer`), crisp stroke/geometric SVGs, and `prefers-reduced-motion` support.

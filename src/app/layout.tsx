@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
-import { Archivo, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
+import { JetBrains_Mono, Public_Sans, Rye, Zilla_Slab } from "next/font/google";
 import "./globals.css";
 
-const sourceSerif = Source_Serif_4({
-  variable: "--font-source-serif",
+const rye = Rye({
+  variable: "--font-rye",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "400",
   display: "swap",
 });
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+const zillaSlab = Zilla_Slab({
+  variable: "--font-zilla-slab",
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  display: "swap",
+});
+
+const publicSans = Public_Sans({
+  variable: "--font-public-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
@@ -19,14 +26,14 @@ const archivo = Archivo({
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Devon Kerrigan — AI Full-Stack Systems Gazette",
+  title: "Sushil Patel — AI Full-Stack Developer",
   description:
-    "Editorial black-ink broadsheet portfolio for AI Full-Stack Developer Devon Kerrigan: architecture stack, core skills, selected systems projects, education, and direct inquiry.",
+    "Portfolio of AI Full-Stack Developer Sushil Patel (@sushil930): shipped computer vision, LLM web platforms, native Rust desktop tools, and security engineering projects.",
 };
 
 export default function RootLayout({
@@ -37,9 +44,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sourceSerif.variable} ${archivo.variable} ${jetbrainsMono.variable}`}
+      className={`${rye.variable} ${zillaSlab.variable} ${publicSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen text-[#0D0D0D] antialiased">
+      <body className="min-h-screen bg-[#FBF2DE] text-[#241418] antialiased">
         {children}
       </body>
     </html>

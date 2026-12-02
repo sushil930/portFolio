@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import {
   PROJECT_CASES,
   type ProjectCategory,
@@ -25,6 +25,7 @@ const ARCHIVE_CATEGORIES: ProjectCategory[] = [
 export function ProjectsArchiveClient() {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("ALL");
   const [query, setQuery] = useState<string>("");
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   const normalizedQuery = query.trim().toLowerCase();
   const isDefaultView = activeCategory === "ALL" && normalizedQuery === "";
@@ -59,36 +60,37 @@ export function ProjectsArchiveClient() {
   const resetFilters = () => {
     setActiveCategory("ALL");
     setQuery("");
+    window.requestAnimationFrame(() => {
+      searchInputRef.current?.focus();
+    });
   };
 
   return (
     <div className="mx-auto max-w-[1360px] px-5 pb-16 sm:px-8 lg:px-12">
-      <div className="ink-embedded flex flex-wrap items-center justify-between gap-3 border-b border-[#0D0D0D] py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#241418]/20 py-3.5">
         <Link
           href="/"
-          className="group inline-flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-[#0D0D0D] uppercase transition-opacity hover:opacity-75"
+          className="group inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.07em] text-[#5E4A6C] uppercase transition-colors duration-150 ease-[var(--ease-editorial)] hover:text-[#241418]"
         >
-          <ArrowLeftIcon className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none" />
-          <span>FRONT PAGE</span>
+          <ArrowLeftIcon className="h-3.5 w-3.5 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[var(--ease-editorial)] motion-safe:group-hover:-translate-x-0.5" />
+          <span>Back to Home</span>
         </Link>
 
-        <div className="font-mono text-[11px] tracking-[0.08em] text-[#363634] uppercase tabular-nums">
-          [ ARCHIVE EDITION · {totalPad} REPOSITORIES ]
+        <div className="rounded-[6px] border border-[#241418] bg-[#F3E4C6] px-2.5 py-0.5 font-mono text-[11px] font-medium tracking-[0.06em] text-[#241418] uppercase tabular-nums">
+          {totalPad} Repositories
         </div>
       </div>
 
-      <section aria-labelledby="archive-headline" className="pt-7 pb-6">
-        <div className="ink-embedded">
-          <h1
-            id="archive-headline"
-            className="font-display text-[2.35rem] leading-[1.04] font-bold tracking-[-0.025em] text-[#0D0D0D] text-balance sm:text-[3.1rem] lg:text-[3.65rem]"
-          >
-            Systems &amp; Architecture Index.
-          </h1>
-          <p className="mt-3 max-w-[68ch] text-[15px] leading-[1.55] text-[#1B1B1A] sm:text-[17px]">
-            Production AI, computer vision, full-stack web, Rust desktop, OS scheduling, and security engineering repositories from @sushil930.
-          </p>
-        </div>
+      <section aria-labelledby="archive-headline" className="pt-8 pb-7">
+        <h1
+          id="archive-headline"
+          className="font-display text-[2.35rem] leading-[1.06] font-bold tracking-[-0.02em] text-[#241418] text-balance sm:text-[3rem] lg:text-[3.4rem]"
+        >
+          Systems &amp; Architecture Archive
+        </h1>
+        <p className="mt-3 max-w-[66ch] text-[15px] leading-[1.58] text-[#4E3335] sm:text-[17px]">
+          Every AI, computer vision, full-stack web, Rust desktop, OS scheduling, and browser security project from @sushil930.
+        </p>
 
         <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div
@@ -104,10 +106,10 @@ export function ProjectsArchiveClient() {
                   type="button"
                   onClick={() => setActiveCategory(category)}
                   aria-pressed={active}
-                  className={`border border-[#0D0D0D] px-3 py-1.5 font-mono text-[11px] tracking-[0.08em] uppercase transition-colors ${
+                  className={`rounded-[8px] border-2 border-[#241418] px-3 py-1.5 font-mono text-[11px] font-semibold tracking-[0.07em] uppercase transition-colors ${
                     active
-                      ? "isolate bg-[#0D0D0D] text-[#E6E6E6]"
-                      : "ink-embedded bg-transparent text-[#0D0D0D] hover:bg-[#0D0D0D]/[0.075]"
+                      ? "bg-[#FAA85F] text-[#241418]"
+                      : "bg-[#FBF2DE] text-[#241418] hover:bg-[#F3E4C6]"
                   }`}
                 >
                   {category}
@@ -116,33 +118,37 @@ export function ProjectsArchiveClient() {
             })}
           </div>
 
-          <div className="ink-embedded relative w-full lg:w-[340px]">
+          <div className="relative w-full lg:w-[340px]">
             <label htmlFor="archive-search" className="sr-only">
               Filter projects by technology stack or keyword
             </label>
             <input
+              ref={searchInputRef}
               id="archive-search"
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter by stack or keyword..."
-              className="w-full border border-[#0D0D0D] bg-[#0D0D0D]/[0.025] py-2 pr-16 pl-3 text-[13.5px] text-[#0D0D0D] placeholder:text-[#363634]"
+              className="w-full rounded-[8px] border-2 border-[#241418] bg-[#FBF2DE] py-2 pr-16 pl-3.5 text-[14px] text-[#241418] placeholder:text-[#4E3335]"
             />
             {query ? (
               <button
                 type="button"
-                onClick={() => setQuery("")}
+                onClick={() => {
+                  setQuery("");
+                  searchInputRef.current?.focus();
+                }}
                 aria-label="Clear search query"
-                className="absolute top-1/2 right-8 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center text-[#0D0D0D] hover:opacity-70"
+                className="absolute top-1/2 right-8 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center text-[#241418] hover:opacity-70"
               >
                 <CloseIcon className="h-3.5 w-3.5" />
               </button>
             ) : null}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[#0D0D0D]"
+              className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[#4E3335]"
             >
-              <SearchIcon className="h-3.5 w-3.5" />
+              <SearchIcon className="h-4 w-4" />
             </span>
           </div>
         </div>
@@ -151,35 +157,35 @@ export function ProjectsArchiveClient() {
       {featuredLead && (
         <section
           aria-labelledby="featured-specimen-heading"
-          className="mb-8 border border-[#0D0D0D] bg-transparent"
+          className="cartoon-panel mb-9 overflow-hidden"
         >
-          <div className="ink-embedded flex items-center justify-between border-b border-[#0D0D0D] bg-[#0D0D0D]/[0.075] px-5 py-2 font-mono text-[11px] font-semibold tracking-[0.08em] text-[#0D0D0D] uppercase tabular-nums">
-            <span>FEATURED SPECIMEN · {featuredLead.indexNumber}</span>
+          <div className="flex items-center justify-between border-b-2 border-[#241418] bg-[#CD7F64] px-5 py-2.5 font-mono text-[11px] font-semibold tracking-[0.07em] text-[#241418] uppercase tabular-nums">
+            <span>Featured System · {featuredLead.indexNumber}</span>
             <span>
               {featuredLead.category} · {featuredLead.year}
             </span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            <div className="ink-embedded flex flex-col justify-between p-6 lg:col-span-6 lg:p-7">
+            <div className="flex flex-col justify-between p-6 lg:col-span-6 lg:p-7">
               <div>
                 <h2
                   id="featured-specimen-heading"
-                  className="font-display text-[1.6rem] leading-[1.15] font-semibold tracking-[-0.015em] text-[#0D0D0D] sm:text-[1.9rem]"
+                  className="font-display text-[1.55rem] leading-[1.18] font-bold tracking-[-0.015em] text-[#241418] sm:text-[1.85rem]"
                 >
                   <Link
                     href={`/projects/${featuredLead.slug}`}
-                    className="hover:underline hover:decoration-1 hover:underline-offset-4"
+                    className="hover:underline hover:decoration-2 hover:underline-offset-4"
                   >
                     {featuredLead.title}
                   </Link>
                 </h2>
 
-                <p className="mt-1.5 border-b border-[#0D0D0D]/25 pb-2.5 text-[14px] font-medium text-[#1B1B1A]">
+                <p className="mt-1.5 border-b border-[#241418]/20 pb-2.5 text-[14px] font-medium text-[#4E3335]">
                   {featuredLead.subtitle}
                 </p>
 
-                <p className="mt-4 max-w-[62ch] text-[15px] leading-[1.6] text-[#1B1B1A]">
+                <p className="mt-4 max-w-[62ch] text-[15px] leading-[1.6] text-[#241418]">
                   {featuredLead.summary}
                 </p>
 
@@ -190,7 +196,7 @@ export function ProjectsArchiveClient() {
                   {featuredLead.stack.map((tech) => (
                     <li
                       key={tech}
-                      className="border border-[#0D0D0D] bg-[#0D0D0D]/[0.075] px-2 py-0.5 font-mono text-[11px] text-[#0D0D0D]"
+                      className="rounded-[6px] border border-[#241418] bg-[#F3E4C6] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#241418]"
                     >
                       {tech}
                     </li>
@@ -198,20 +204,20 @@ export function ProjectsArchiveClient() {
                 </ul>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-6 border-t border-[#0D0D0D]/25 pt-4">
+              <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[#241418]/20 pt-4">
                 <Link
                   href={`/projects/${featuredLead.slug}`}
-                  className="group inline-flex items-center gap-2 border-b border-[#0D0D0D] pb-0.5 text-[14.5px] font-medium text-[#0D0D0D] transition-opacity hover:opacity-75"
+                  className="gold-button group inline-flex items-center gap-2 px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.07em] uppercase"
                 >
                   <span>Open Case Study</span>
-                  <ArrowRightIcon className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none" />
+                  <ArrowRightIcon className="h-3.5 w-3.5 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[var(--ease-editorial)] motion-safe:group-hover:translate-x-0.5" />
                 </Link>
 
                 <a
                   href={featuredLead.architectureNotes.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="editorial-link inline-flex items-center gap-1 font-mono text-[11px] tracking-[0.06em] text-[#363634] uppercase"
+                  className="editorial-link inline-flex items-center gap-1 font-mono text-[11px] font-semibold tracking-[0.06em] text-[#5E4A6C] uppercase"
                 >
                   <span>GitHub Repository</span>
                   <ArrowUpRightIcon className="h-3.5 w-3.5" />
@@ -219,7 +225,7 @@ export function ProjectsArchiveClient() {
               </div>
             </div>
 
-            <div className="ink-embedded flex flex-col justify-between border-t border-[#0D0D0D] bg-transparent lg:col-span-6 lg:border-t-0 lg:border-l">
+            <div className="flex flex-col justify-between border-t-2 border-[#241418] bg-[#F3E4C6] lg:col-span-6 lg:border-t-0 lg:border-l-2">
               <ol className="grid flex-1 grid-cols-1 sm:grid-cols-2">
                 {featuredLead.architecturePipeline.map((stage, idx) => {
                   const borderClasses =
@@ -234,20 +240,20 @@ export function ProjectsArchiveClient() {
                   return (
                     <li
                       key={stage.step}
-                      className={`border-[#0D0D0D]/25 p-5 ${borderClasses}`}
+                      className={`border-[#241418]/20 p-5 ${borderClasses}`}
                     >
-                      <div className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#363634] uppercase tabular-nums">
+                      <div className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#5E4A6C] uppercase tabular-nums">
                         {stage.step} · {stage.stage}
                       </div>
-                      <p className="mt-1.5 text-[13px] leading-[1.52] text-[#1B1B1A]">
+                      <p className="mt-1.5 text-[13px] leading-[1.55] text-[#241418]">
                         {stage.detail}
                       </p>
                     </li>
                   );
                 })}
               </ol>
-              <div className="border-t border-[#0D0D0D] bg-[#0D0D0D]/[0.075] px-4 py-2 font-mono text-[11px] tracking-[0.07em] text-[#0D0D0D] uppercase">
-                {featuredLead.figureNumber} — SYSTEM EXECUTION PIPELINE
+              <div className="border-t-2 border-[#241418] bg-[#5E4A6C] px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.07em] text-[#FBF2DE] uppercase">
+                {featuredLead.figureNumber} — System Execution Pipeline
               </div>
             </div>
           </div>
@@ -255,83 +261,85 @@ export function ProjectsArchiveClient() {
       )}
 
       <section aria-labelledby="specification-table-heading">
-        <div className="ink-embedded mb-2.5 flex flex-wrap items-baseline justify-between gap-2">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
           <h2
             id="specification-table-heading"
-            className="text-[1.0625rem] font-semibold tracking-[0.04em] text-[#0D0D0D] uppercase"
+            className="font-display text-[1.35rem] font-bold tracking-[-0.01em] text-[#241418]"
           >
-            {isDefaultView ? "SYSTEMS SPECIFICATION LEDGER" : "FILTERED SYSTEMS LEDGER"}
+            {isDefaultView ? "All Repositories Ledger" : "Filtered Repositories"}
           </h2>
           <p
             role="status"
             aria-live="polite"
-            className="font-mono text-[11px] tracking-[0.07em] text-[#363634] uppercase tabular-nums"
+            className="font-mono text-[11px] font-medium tracking-[0.06em] text-[#4E3335] uppercase tabular-nums"
           >
             {isDefaultView
-              ? `SHOWING ${ledgerPad} LEDGER ENTRIES (+ 01 FEATURED ABOVE) · ${totalPad} TOTAL`
-              : `SHOWING ${matchPad} OF ${totalPad} MATCHING SYSTEMS`}
+              ? `Showing ${ledgerPad} ledger entries (+ 01 featured above) · ${totalPad} total`
+              : `Showing ${matchPad} of ${totalPad} matching systems`}
           </p>
         </div>
 
         {tableRows.length > 0 ? (
-          <div className="ink-embedded border-y border-[#0D0D0D]">
-            <div className="hidden border-b border-[#0D0D0D] bg-[#0D0D0D]/[0.075] font-mono text-[11px] font-semibold tracking-[0.08em] text-[#0D0D0D] uppercase lg:grid lg:grid-cols-12">
-              <div className="px-3.5 py-2.5 lg:col-span-1">INDEX</div>
-              <div className="border-l border-[#0D0D0D] px-4 py-2.5 lg:col-span-4">
+          <div className="cartoon-panel overflow-hidden">
+            <div className="hidden border-b-2 border-[#241418] bg-[#5E4A6C] font-mono text-[11px] font-semibold tracking-[0.08em] text-[#FBF2DE] uppercase lg:grid lg:grid-cols-12">
+              <div className="px-3.5 py-3 lg:col-span-1">INDEX</div>
+              <div className="border-l border-[#241418]/40 px-4 py-3 lg:col-span-4">
                 SYSTEM &amp; SUBTITLE
               </div>
-              <div className="border-l border-[#0D0D0D] px-3.5 py-2.5 lg:col-span-2">
+              <div className="border-l border-[#241418]/40 px-3.5 py-3 lg:col-span-2">
                 DOMAIN
               </div>
-              <div className="border-l border-[#0D0D0D] px-4 py-2.5 lg:col-span-3">
+              <div className="border-l border-[#241418]/40 px-4 py-3 lg:col-span-3">
                 PRIMARY STACK
               </div>
-              <div className="border-l border-[#0D0D0D] px-4 py-2.5 text-right lg:col-span-2">
-                DOSSIER
+              <div className="border-l border-[#241418]/40 px-4 py-3 text-right lg:col-span-2">
+                CASE STUDY
               </div>
             </div>
 
-            <ul className="divide-y divide-[#0D0D0D]">
+            <ul className="divide-y-2 divide-[#241418]/20">
               {tableRows.map((project) => (
                 <li
                   key={project.id}
-                  className="grid grid-cols-1 transition-colors duration-150 hover:bg-[#0D0D0D]/[0.045] lg:grid-cols-12 lg:items-stretch"
+                  className="grid grid-cols-1 transition-colors duration-150 hover:bg-[#F3E4C6] lg:grid-cols-12 lg:items-stretch"
                 >
-                  <div className="flex items-center justify-between px-4 pt-3.5 pb-1 font-mono text-[12px] font-medium text-[#0D0D0D] tabular-nums lg:col-span-1 lg:justify-start lg:px-3.5 lg:py-3.5">
+                  <div className="flex items-center justify-between px-4 pt-3.5 pb-1 font-mono text-[12px] font-semibold text-[#5E4A6C] tabular-nums lg:col-span-1 lg:justify-start lg:px-3.5 lg:py-4">
                     <span>{project.indexNumber}</span>
-                    <span className="text-[11px] text-[#363634] lg:hidden">
+                    <span className="text-[11px] text-[#4E3335] lg:hidden">
                       {project.category} · {project.year}
                     </span>
                   </div>
 
-                  <div className="px-4 py-1.5 lg:col-span-4 lg:border-l lg:border-[#0D0D0D] lg:py-3.5">
+                  <div className="px-4 py-1.5 lg:col-span-4 lg:border-l lg:border-[#241418]/15 lg:py-4">
                     <Link
                       href={`/projects/${project.slug}`}
-                      className="font-display text-[1.125rem] leading-snug font-semibold text-[#0D0D0D] hover:underline hover:decoration-1 hover:underline-offset-4"
+                      className="font-display text-[1.15rem] leading-snug font-bold text-[#241418] hover:underline hover:decoration-2 hover:underline-offset-4"
                     >
                       {project.title}
                     </Link>
-                    <p className="mt-0.5 text-[13px] leading-snug text-[#363634]">
+                    <p className="mt-0.5 text-[13px] leading-snug text-[#4E3335]">
                       {project.subtitle}
                     </p>
                   </div>
 
-                  <div className="hidden items-center border-l border-[#0D0D0D] px-3.5 py-3.5 font-mono text-[11px] tracking-[0.06em] text-[#0D0D0D] uppercase lg:col-span-2 lg:flex">
-                    {project.category}
+                  <div className="hidden items-center border-l border-[#241418]/15 px-3.5 py-4 lg:col-span-2 lg:flex">
+                    <span className="rounded-[6px] border border-[#241418] bg-[#CD7F64]/30 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#241418]">
+                      {project.category}
+                    </span>
                   </div>
 
-                  <div className="px-4 py-2 font-mono text-[12px] text-[#1B1B1A] lg:col-span-3 lg:flex lg:items-center lg:border-l lg:border-[#0D0D0D] lg:py-3.5">
+                  <div className="px-4 py-2 font-mono text-[12px] text-[#241418] lg:col-span-3 lg:flex lg:items-center lg:border-l lg:border-[#241418]/15 lg:py-4">
                     {project.stack.slice(0, 3).join(" · ")}
                   </div>
 
-                  <div className="px-4 pt-1 pb-3.5 lg:col-span-2 lg:flex lg:items-center lg:justify-end lg:border-l lg:border-[#0D0D0D] lg:px-4 lg:py-3.5">
+                  <div className="px-4 pt-1 pb-3.5 lg:col-span-2 lg:flex lg:items-center lg:justify-end lg:border-l lg:border-[#241418]/15 lg:px-4 lg:py-4">
                     <Link
                       href={`/projects/${project.slug}`}
                       aria-label={`Open case study for ${project.title}`}
-                      className="group inline-flex items-center gap-1.5 font-mono text-[11.5px] font-medium tracking-[0.05em] text-[#0D0D0D] hover:underline hover:underline-offset-4"
+                      className="group inline-flex items-center gap-1.5 font-mono text-[11.5px] font-semibold tracking-[0.05em] text-[#5E4A6C] transition-colors duration-150 ease-[var(--ease-editorial)] hover:text-[#241418] hover:underline hover:underline-offset-4"
                     >
                       <span>Open Dossier</span>
-                      <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none" />
+                      <ArrowRightIcon className="h-3.5 w-3.5 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[var(--ease-editorial)] motion-safe:group-hover:translate-x-0.5" />
                     </Link>
                   </div>
                 </li>
@@ -339,17 +347,17 @@ export function ProjectsArchiveClient() {
             </ul>
           </div>
         ) : (
-          <div className="border border-[#0D0D0D] bg-[#0D0D0D]/[0.045] p-8 text-center">
-            <p className="ink-embedded font-display text-[1.35rem] font-semibold text-[#0D0D0D]">
+          <div className="cartoon-panel-wash p-8 text-center">
+            <p className="font-display text-[1.35rem] font-bold text-[#241418]">
               No matching systems in archive.
             </p>
-            <p className="ink-embedded mt-1.5 text-[14px] text-[#363634]">
+            <p className="mt-1.5 text-[14px] text-[#4E3335]">
               Adjust the domain filter or search keyword to inspect all {totalPad} cataloged projects.
             </p>
             <button
               type="button"
               onClick={resetFilters}
-              className="paper-button mt-5 inline-flex items-center px-4 py-2 font-mono text-[11px] font-medium tracking-[0.08em] uppercase"
+              className="gold-button mt-5 inline-flex items-center px-4 py-2 font-mono text-[11px] font-semibold tracking-[0.07em] uppercase"
             >
               Reset Archive Filters
             </button>

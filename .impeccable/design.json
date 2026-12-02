@@ -1,135 +1,240 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T06:22:43Z",
-  "title": "Design System: Devon Kerrigan — AI Full-Stack Systems Gazette",
+  "generatedAt": "2026-12-02T06:42:23Z",
+  "title": "Design System: Sushil Patel — AI Full-Stack Developer",
   "extensions": {
     "colorMeta": {
-      "ink": {
+      "desert-gold": {
         "role": "primary",
-        "displayName": "Drafting Black Ink",
-        "canonical": "#0D0D0D",
+        "displayName": "Desert Gold",
+        "canonical": "#FAA85F",
         "tonalRamp": [
-          "oklch(15.9% 0 0)",
-          "oklch(26% 0 0)",
-          "oklch(38% 0 0)",
-          "oklch(50% 0 0)",
-          "oklch(62% 0 0)",
-          "oklch(74% 0 0)",
-          "oklch(85% 0 0)",
-          "oklch(95% 0 0)"
+          "oklch(18% 0.04 58)",
+          "oklch(30% 0.075 58)",
+          "oklch(44% 0.115 58)",
+          "oklch(58% 0.14 58)",
+          "oklch(72% 0.145 58)",
+          "oklch(79% 0.14 58)",
+          "oklch(88% 0.095 58)",
+          "oklch(95% 0.04 58)"
         ]
       },
-      "ink-secondary": {
-        "role": "neutral",
-        "displayName": "Secondary Press Ink",
-        "canonical": "#1B1B1A",
+      "desert-gold-deep": {
+        "role": "primary",
+        "displayName": "Desert Gold Deep",
+        "canonical": "#F99B57",
         "tonalRamp": [
-          "oklch(15% 0.0012 106.6)",
-          "oklch(22.2% 0.0019 106.6)",
-          "oklch(36% 0.0025 106.6)",
-          "oklch(49% 0.0028 106.6)",
-          "oklch(62% 0.0026 106.6)",
-          "oklch(74% 0.002 106.6)",
-          "oklch(85% 0.0014 106.6)",
-          "oklch(95% 0.0008 106.6)"
+          "oklch(18% 0.045 54)",
+          "oklch(30% 0.08 54)",
+          "oklch(44% 0.12 54)",
+          "oklch(58% 0.15 54)",
+          "oklch(71% 0.155 54)",
+          "oklch(76% 0.15 54)",
+          "oklch(87% 0.1 54)",
+          "oklch(95% 0.04 54)"
         ]
       },
-      "ink-muted": {
-        "role": "neutral",
-        "displayName": "Archival Muted Ink",
-        "canonical": "#363634",
+      "desert-gold-active": {
+        "role": "primary",
+        "displayName": "Desert Gold Active",
+        "canonical": "#E88B44",
         "tonalRamp": [
-          "oklch(15% 0.002 106.6)",
-          "oklch(24% 0.003 106.6)",
-          "oklch(33.2% 0.0035 106.6)",
-          "oklch(48% 0.0038 106.6)",
-          "oklch(62% 0.0035 106.6)",
-          "oklch(74% 0.0028 106.6)",
-          "oklch(85% 0.002 106.6)",
-          "oklch(95% 0.001 106.6)"
+          "oklch(18% 0.045 52)",
+          "oklch(30% 0.085 52)",
+          "oklch(44% 0.125 52)",
+          "oklch(58% 0.15 52)",
+          "oklch(70% 0.15 52)",
+          "oklch(79% 0.12 52)",
+          "oklch(88% 0.08 52)",
+          "oklch(95% 0.035 52)"
         ]
       },
-      "paper": {
-        "role": "neutral",
-        "displayName": "Neutral Newsprint Ground",
-        "canonical": "#E6E6E6",
+      "dusk-plum": {
+        "role": "secondary",
+        "displayName": "Dusk Mesa Plum",
+        "canonical": "#5E4A6C",
         "tonalRamp": [
-          "oklch(15% 0 0)",
-          "oklch(26% 0 0)",
-          "oklch(38% 0 0)",
-          "oklch(50% 0 0)",
-          "oklch(62% 0 0)",
-          "oklch(74% 0 0)",
-          "oklch(85% 0 0)",
-          "oklch(92.5% 0 0)"
+          "oklch(16% 0.03 316)",
+          "oklch(28% 0.05 316)",
+          "oklch(42% 0.068 316)",
+          "oklch(54% 0.075 316)",
+          "oklch(66% 0.068 316)",
+          "oklch(76% 0.052 316)",
+          "oklch(86% 0.032 316)",
+          "oklch(95% 0.015 316)"
         ]
       },
-      "paper-subtle": {
-        "role": "neutral",
-        "displayName": "Subtle Ink Wash",
-        "canonical": "rgba(13, 13, 13, 0.045)",
+      "dusk-plum-light": {
+        "role": "secondary",
+        "displayName": "Dusk Plum Light",
+        "canonical": "#795F7D",
         "tonalRamp": [
-          "oklch(15% 0 0)",
-          "oklch(26% 0 0)",
-          "oklch(38% 0 0)",
-          "oklch(50% 0 0)",
-          "oklch(62% 0 0)",
-          "oklch(74% 0 0)",
-          "oklch(84% 0 0)",
-          "oklch(89.5% 0 0)"
+          "oklch(16% 0.03 324)",
+          "oklch(28% 0.05 324)",
+          "oklch(42% 0.065 324)",
+          "oklch(52% 0.068 324)",
+          "oklch(64% 0.06 324)",
+          "oklch(75% 0.048 324)",
+          "oklch(86% 0.03 324)",
+          "oklch(95% 0.014 324)"
         ]
       },
-      "paper-wash": {
-        "role": "neutral",
-        "displayName": "Halftone Ink Wash",
-        "canonical": "rgba(13, 13, 13, 0.08)",
+      "dusk-plum-active": {
+        "role": "secondary",
+        "displayName": "Dusk Plum Active",
+        "canonical": "#4A3956",
         "tonalRamp": [
-          "oklch(15% 0 0)",
-          "oklch(26% 0 0)",
-          "oklch(38% 0 0)",
-          "oklch(50% 0 0)",
-          "oklch(62% 0 0)",
-          "oklch(74% 0 0)",
-          "oklch(83% 0 0)",
-          "oklch(87.3% 0 0)"
+          "oklch(16% 0.032 315)",
+          "oklch(26% 0.052 315)",
+          "oklch(36% 0.065 315)",
+          "oklch(48% 0.07 315)",
+          "oklch(60% 0.062 315)",
+          "oklch(72% 0.048 315)",
+          "oklch(84% 0.03 315)",
+          "oklch(94% 0.014 315)"
         ]
       },
-      "ink-hairline": {
-        "role": "neutral",
-        "displayName": "Subtle Rule Ink",
-        "canonical": "rgba(13, 13, 13, 0.28)",
+      "terracotta": {
+        "role": "tertiary",
+        "displayName": "Terracotta Canyon Clay",
+        "canonical": "#CD7F64",
         "tonalRamp": [
-          "oklch(15% 0 0)",
-          "oklch(26% 0 0)",
-          "oklch(38% 0 0)",
-          "oklch(50% 0 0)",
-          "oklch(62% 0 0)",
-          "oklch(74% 0 0)",
-          "oklch(85% 0 0)",
-          "oklch(95% 0 0)"
+          "oklch(17% 0.035 36)",
+          "oklch(29% 0.065 36)",
+          "oklch(43% 0.095 36)",
+          "oklch(56% 0.115 36)",
+          "oklch(65% 0.115 36)",
+          "oklch(75% 0.095 36)",
+          "oklch(86% 0.06 36)",
+          "oklch(95% 0.025 36)"
+        ]
+      },
+      "terracotta-tint": {
+        "role": "tertiary",
+        "displayName": "Terracotta Tint",
+        "canonical": "rgba(205, 127, 100, 0.35)",
+        "tonalRamp": [
+          "oklch(17% 0.025 38)",
+          "oklch(29% 0.045 38)",
+          "oklch(43% 0.065 38)",
+          "oklch(57% 0.08 38)",
+          "oklch(70% 0.075 38)",
+          "oklch(80% 0.065 38)",
+          "oklch(86% 0.058 46)",
+          "oklch(95% 0.024 46)"
+        ]
+      },
+      "parchment": {
+        "role": "neutral",
+        "displayName": "Sun-Bleached Parchment",
+        "canonical": "#FBF2DE",
+        "tonalRamp": [
+          "oklch(17% 0.012 84)",
+          "oklch(29% 0.02 84)",
+          "oklch(42% 0.028 84)",
+          "oklch(56% 0.032 84)",
+          "oklch(70% 0.034 84)",
+          "oklch(82% 0.032 84)",
+          "oklch(90% 0.03 84)",
+          "oklch(96% 0.028 84)"
+        ]
+      },
+      "parchment-wash": {
+        "role": "neutral",
+        "displayName": "Parchment Wash",
+        "canonical": "#F3E4C6",
+        "tonalRamp": [
+          "oklch(17% 0.015 80)",
+          "oklch(29% 0.024 80)",
+          "oklch(42% 0.032 80)",
+          "oklch(56% 0.038 80)",
+          "oklch(70% 0.042 80)",
+          "oklch(82% 0.042 80)",
+          "oklch(91% 0.042 80)",
+          "oklch(95% 0.028 80)"
+        ]
+      },
+      "parchment-active": {
+        "role": "neutral",
+        "displayName": "Parchment Active",
+        "canonical": "#EAD7B0",
+        "tonalRamp": [
+          "oklch(17% 0.018 82)",
+          "oklch(29% 0.03 82)",
+          "oklch(42% 0.04 82)",
+          "oklch(56% 0.048 82)",
+          "oklch(70% 0.052 82)",
+          "oklch(81% 0.054 82)",
+          "oklch(88% 0.052 82)",
+          "oklch(95% 0.03 82)"
+        ]
+      },
+      "ink-espresso": {
+        "role": "neutral",
+        "displayName": "Cartoon Ink Espresso",
+        "canonical": "#241418",
+        "tonalRamp": [
+          "oklch(20% 0.026 12)",
+          "oklch(29% 0.03 12)",
+          "oklch(41% 0.032 12)",
+          "oklch(54% 0.03 12)",
+          "oklch(67% 0.026 12)",
+          "oklch(79% 0.02 12)",
+          "oklch(88% 0.014 12)",
+          "oklch(95% 0.008 12)"
+        ]
+      },
+      "ink-umber": {
+        "role": "neutral",
+        "displayName": "Roasted Umber Ink",
+        "canonical": "#4E3335",
+        "tonalRamp": [
+          "oklch(17% 0.022 18)",
+          "oklch(28% 0.032 18)",
+          "oklch(35% 0.034 18)",
+          "oklch(48% 0.035 18)",
+          "oklch(62% 0.03 18)",
+          "oklch(74% 0.024 18)",
+          "oklch(85% 0.016 18)",
+          "oklch(95% 0.008 18)"
+        ]
+      },
+      "espresso-hairline": {
+        "role": "neutral",
+        "displayName": "Espresso Hairline",
+        "canonical": "rgba(36, 20, 24, 0.2)",
+        "tonalRamp": [
+          "oklch(20% 0.02 15)",
+          "oklch(30% 0.024 15)",
+          "oklch(42% 0.026 15)",
+          "oklch(55% 0.024 15)",
+          "oklch(68% 0.02 15)",
+          "oklch(79% 0.016 15)",
+          "oklch(87% 0.024 72)",
+          "oklch(95% 0.012 72)"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Hero H1 headline only (2.35rem mobile, 3.2rem sm, 3.75rem lg)."
+        "purpose": "Western Rye nameplate reserved exclusively for the Hero H1 (2rem mobile, 3.35rem sm, 4.1rem lg)."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Project case study titles and dispatch receipt headings (1.4rem–1.8rem)."
+        "purpose": "Zilla Slab structural anchors for home section H2 headings (1.9rem–2.25rem) and archive/dossier H1 pages (2.2rem–3.4rem)."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Uppercase numbered section headers (1.125rem Archivo) and serif domain/degree sub-headers (1.22rem–1.28rem Source Serif 4)."
+        "purpose": "Zilla Slab project card H3 titles (1.35rem–1.85rem), card/dossier/availability sub-headers (1.15rem–1.4rem), Hero role badge (1rem–1.15rem), and 15px header wordmark."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Technical descriptions, practice lists, thesis prose, and form field values (14px–15px; 46ch–62ch line measure)."
+        "purpose": "Public Sans prose (15px–16px), Hero intro lead (15px–15.5px), 14px skill labels and form inputs, and 13px–13.5px pipeline/drawer copy."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Strict 11px (0.6875rem) minimum floor across all edition stamps, monospace indices, buttons, navigation items, tags, captions, and form field labels."
+        "purpose": "JetBrains Mono (11px standard floor up to 12px) for navigation links, buttons, filter chips, stack badges, pipeline headers, form labels, and footer notices with tabular numerals."
       }
     },
     "shadows": [],
@@ -137,17 +242,17 @@
       {
         "name": "ease-editorial",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Primary deceleration curve (--ease-editorial) for transitions and entrance settles."
+        "purpose": "Primary deceleration curve (--ease-editorial) across buttons, links, drawers, and receipt reveals."
       },
       {
         "name": "duration-link",
         "value": "140ms",
-        "purpose": "Editorial link opacity hover transition (.editorial-link)."
+        "purpose": "Opacity transition on .editorial-link hover."
       },
       {
         "name": "duration-control",
         "value": "150ms",
-        "purpose": "Ink-to-paper button inversion (.ink-button, .paper-button) and directional arrow icon shift."
+        "purpose": "Background/color transitions on .gold-button, .plum-button, .parchment-button, nav links, and motion-safe arrow hover shifts."
       },
       {
         "name": "duration-accordion-close",
@@ -157,7 +262,7 @@
       {
         "name": "duration-receipt",
         "value": "220ms",
-        "purpose": "Telegraph dispatch receipt entrance (receiptSettle: opacity 0 to 1, translateY 4px to 0)."
+        "purpose": "Contact dispatch receipt reveal (receiptSettle: opacity 0 to 1, translateY 4px to 0)."
       },
       {
         "name": "duration-accordion-open",
@@ -165,134 +270,151 @@
         "purpose": "CSS grid row expansion timing (.accordion-grid[data-open=\"true\"])."
       },
       {
-        "name": "duration-rule-enter",
-        "value": "420ms",
-        "purpose": "Architecture Stack 2px top rule settle (gazetteRuleSettle: scaleX 0.94 to 1 from left center)."
-      },
-      {
         "name": "reduced-motion",
         "value": "prefers-reduced-motion: reduce",
-        "purpose": "Disables animations, accordion transitions, arrow transforms, and smooth scrolling."
+        "purpose": "Disables smooth scroll and accordion transitions, replaces receiptSettle with 150ms receiptFadeOnly, and suppresses motion-safe directional nudges."
       }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
       { "name": "md", "value": "768px" },
       { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
       { "name": "container-max", "value": "1360px" }
     ]
   },
   "components": [
     {
-      "name": "Primary Ink Button",
+      "name": "Desert Gold Button",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Isolated solid black-ink primary action with knocked-out #E6E6E6 label that clears to transparent on hover.",
-      "html": "<button type=\"button\" class=\"ds-btn-primary\"><span>TRANSMIT DISPATCH</span><svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\"><path d=\"M2.5 8h10.5M9 4l4 4-4 4\" /></svg></button>",
-      "css": ".ds-btn-primary { isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background-color: var(--ink, #0D0D0D); color: var(--paper, #E6E6E6); border: 1px solid var(--ink, #0D0D0D); border-radius: 0; padding: 10px 20px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background-color 150ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)), color 150ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-primary:hover { background-color: transparent; color: var(--ink, #0D0D0D); } .ds-btn-primary:active { background-color: var(--ink-secondary, #1B1B1A); color: var(--paper, #E6E6E6); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ink, #0D0D0D); outline-offset: 2px; }"
+      "refersTo": "button-gold",
+      "description": "Primary high-contrast Desert Gold action encased in a 2px Espresso cartoon outline.",
+      "html": "<button type=\"button\" class=\"ds-btn-gold\"><span>EXPLORE PROJECTS</span><svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\"><path d=\"M2.5 8h10.5M9 4l4 4-4 4\" /></svg></button>",
+      "css": ".ds-btn-gold { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background-color: var(--desert-gold, #FAA85F); color: var(--ink-espresso, #241418); border: 2px solid var(--ink-espresso, #241418); border-radius: 8px; padding: 10px 20px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background-color 150ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-gold:hover { background-color: var(--desert-gold-deep, #F99B57); } .ds-btn-gold:hover svg { transform: translateX(2px); } .ds-btn-gold svg { transition: transform 150ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-gold:active { background-color: var(--desert-gold-active, #E88B44); } .ds-btn-gold:focus-visible { outline: 2px solid var(--ink-espresso, #241418); outline-offset: 2px; }"
     },
     {
-      "name": "Secondary Paper Button",
+      "name": "Dusk Plum Button",
       "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "Isolated transparent action letting paper grain show at rest and inverting to solid #0D0D0D on hover.",
-      "html": "<button type=\"button\" class=\"ds-btn-secondary\"><svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\"><rect x=\"5\" y=\"5\" width=\"8.5\" height=\"8.5\" /><path d=\"M11 5V2.5H2.5V11H5\" /></svg><span>COPY ADDRESS</span></button>",
-      "css": ".ds-btn-secondary { isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background-color: transparent; color: var(--ink, #0D0D0D); border: 1px solid var(--ink, #0D0D0D); border-radius: 0; padding: 10px 16px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background-color 150ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)), color 150ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-secondary:hover { background-color: var(--ink, #0D0D0D); color: var(--paper, #E6E6E6); } .ds-btn-secondary:active { background-color: var(--paper-wash, rgba(13, 13, 13, 0.08)); color: var(--ink, #0D0D0D); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--ink, #0D0D0D); outline-offset: 2px; }"
+      "refersTo": "button-plum",
+      "description": "Secondary Dusk Plum CTA with Sun-Bleached Parchment label for archive navigation.",
+      "html": "<a href=\"#projects\" class=\"ds-btn-plum\"><span>ALL PROJECTS (08)</span><svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\"><path d=\"M2.5 8h10.5M9 4l4 4-4 4\" /></svg></a>",
+      "css": ".ds-btn-plum { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background-color: var(--dusk-plum, #5E4A6C); color: var(--parchment, #FBF2DE); border: 2px solid var(--ink-espresso, #241418); border-radius: 8px; padding: 6px 14px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 150ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)), color 150ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-plum:hover { background-color: var(--dusk-plum-light, #795F7D); } .ds-btn-plum:active { background-color: var(--dusk-plum-active, #4A3956); } .ds-btn-plum:focus-visible { outline: 2px solid var(--ink-espresso, #241418); outline-offset: 2px; }"
     },
     {
-      "name": "Filter & Topic Chip",
+      "name": "Parchment Outline Button",
+      "kind": "button",
+      "refersTo": "button-parchment",
+      "description": "Calm Sun-Bleached Parchment secondary button shifting to Parchment Wash on hover.",
+      "html": "<button type=\"button\" class=\"ds-btn-parchment\"><svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"square\" stroke-linejoin=\"miter\"><rect x=\"5\" y=\"5\" width=\"8.5\" height=\"8.5\" /><path d=\"M11 5V2.5H2.5V11H5\" /></svg><span>COPY</span></button>",
+      "css": ".ds-btn-parchment { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background-color: var(--parchment, #FBF2DE); color: var(--ink-espresso, #241418); border: 2px solid var(--ink-espresso, #241418); border-radius: 8px; padding: 10px 16px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer; transition: background-color 150ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn-parchment:hover { background-color: var(--parchment-wash, #F3E4C6); } .ds-btn-parchment:active { background-color: #EAD7B0; } .ds-btn-parchment:focus-visible { outline: 2px solid var(--ink-espresso, #241418); outline-offset: 2px; }"
+    },
+    {
+      "name": "Domain Filter Chip",
       "kind": "chip",
       "refersTo": "chip-filter",
-      "description": "Interactive category and inquiry-subject chip using multiply ink at rest and un-multiplied #0D0D0D inversion when active.",
-      "html": "<div class=\"ds-chip-group\" role=\"group\" aria-label=\"Filter domain\"><button type=\"button\" class=\"ds-chip-filter ds-chip-filter--active\" aria-pressed=\"true\">ALL</button><button type=\"button\" class=\"ds-chip-filter\" aria-pressed=\"false\">AI SYSTEMS</button></div>",
-      "css": ".ds-chip-group { display: flex; flex-wrap: wrap; gap: 6px; } .ds-chip-filter { mix-blend-mode: multiply; text-shadow: 0 0 0.45px rgba(13, 13, 13, 0.18); border: 1px solid var(--ink, #0D0D0D); border-radius: 0; background-color: transparent; color: var(--ink, #0D0D0D); padding: 4px 12px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background-color 150ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)), color 150ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-chip-filter:hover { background-color: rgba(13, 13, 13, 0.075); } .ds-chip-filter--active, .ds-chip-filter[aria-pressed=\"true\"] { isolation: isolate; mix-blend-mode: normal; text-shadow: none; background-color: var(--ink, #0D0D0D); color: var(--paper, #E6E6E6); } .ds-chip-filter--active:hover, .ds-chip-filter[aria-pressed=\"true\"]:hover { background-color: var(--ink, #0D0D0D); color: var(--paper, #E6E6E6); } .ds-chip-filter:focus-visible { outline: 2px solid var(--ink, #0D0D0D); outline-offset: 2px; }"
+      "description": "2px-bordered filter pill highlighting the active category in Desert Gold.",
+      "html": "<div class=\"ds-chip-group\" role=\"group\" aria-label=\"Filter domain\"><button type=\"button\" class=\"ds-chip-filter ds-chip-filter--active\" aria-pressed=\"true\">ALL</button><button type=\"button\" class=\"ds-chip-filter\" aria-pressed=\"false\">AI &amp; VISION</button><button type=\"button\" class=\"ds-chip-filter\" aria-pressed=\"false\">SYSTEMS</button></div>",
+      "css": ".ds-chip-group { display: flex; flex-wrap: wrap; gap: 6px; } .ds-chip-filter { background-color: var(--parchment, #FBF2DE); color: var(--ink-espresso, #241418); border: 2px solid var(--ink-espresso, #241418); border-radius: 8px; padding: 6px 12px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; cursor: pointer; transition: background-color 150ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-chip-filter:hover { background-color: var(--parchment-wash, #F3E4C6); } .ds-chip-filter--active, .ds-chip-filter[aria-pressed=\"true\"] { background-color: var(--desert-gold, #FAA85F); color: var(--ink-espresso, #241418); } .ds-chip-filter:focus-visible { outline: 2px solid var(--ink-espresso, #241418); outline-offset: 2px; }"
     },
     {
-      "name": "Stack Metadata Tag",
+      "name": "Stack & Domain Metadata Tag",
       "kind": "chip",
       "refersTo": "chip-tag",
-      "description": "Static translucent ink-wash monospace tag listing project infrastructure components over paper grain.",
-      "html": "<ul class=\"ds-tag-list\"><li class=\"ds-tag\">Next.js</li><li class=\"ds-tag\">PostgreSQL + pgvector</li><li class=\"ds-tag\">vLLM</li></ul>",
-      "css": ".ds-tag-list { mix-blend-mode: multiply; display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; } .ds-tag { border: 1px solid var(--ink, #0D0D0D); border-radius: 0; background-color: rgba(13, 13, 13, 0.075); color: var(--ink, #0D0D0D); text-shadow: 0 0 0.45px rgba(13, 13, 13, 0.18); padding: 2px 8px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 400; line-height: 1.4; }"
+      "description": "Compact 6px-radius 1px-bordered badges for repository categories and stack items.",
+      "html": "<div class=\"ds-tag-row\"><span class=\"ds-tag-domain\">AI &amp; VISION · 2025</span><span class=\"ds-tag-stack\">FastAPI</span><span class=\"ds-tag-stack\">InsightFace</span><span class=\"ds-tag-stack\">ONNX Runtime</span></div>",
+      "css": ".ds-tag-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .ds-tag-domain { border: 1px solid var(--ink-espresso, #241418); border-radius: 6px; background-color: rgba(205, 127, 100, 0.35); color: var(--ink-espresso, #241418); padding: 2px 8px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-tag-stack { border: 1px solid var(--ink-espresso, #241418); border-radius: 6px; background-color: var(--parchment-wash, #F3E4C6); color: var(--ink-espresso, #241418); padding: 2px 10px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 500; }"
     },
     {
-      "name": "Dispatch Text Input",
+      "name": "Banded Cartoon Panel",
+      "kind": "card",
+      "refersTo": "card-panel",
+      "description": "Flat 12px-radius Parchment container framed in 2px Espresso ink with a full-bleed Terracotta header band.",
+      "html": "<section class=\"ds-panel\"><div class=\"ds-panel-band\"><h3>Education</h3></div><div class=\"ds-panel-body\"><h4>Master of Computer Applications — AI, Data Science &amp; Systems</h4><p>Graduate Computer Science &amp; Applications</p></div></section>",
+      "css": ".ds-panel { overflow: hidden; border: 2px solid var(--ink-espresso, #241418); border-radius: 12px; background-color: var(--parchment, #FBF2DE); color: var(--ink-espresso, #241418); } .ds-panel-band { border-bottom: 2px solid var(--ink-espresso, #241418); background-color: var(--terracotta, #CD7F64); padding: 12px 20px; } .ds-panel-band h3 { margin: 0; font-family: var(--font-display, 'Zilla Slab', Georgia, serif); font-size: 1.2rem; font-weight: 700; color: var(--ink-espresso, #241418); } .ds-panel-body { padding: 20px; } .ds-panel-body h4 { margin: 0; font-family: var(--font-display, 'Zilla Slab', Georgia, serif); font-size: 1.15rem; font-weight: 700; color: var(--ink-espresso, #241418); } .ds-panel-body p { margin: 6px 0 0; font-family: var(--font-sans, 'Public Sans', sans-serif); font-size: 14px; font-weight: 500; color: var(--ink-umber, #4E3335); }"
+    },
+    {
+      "name": "Skill Logo Tile",
+      "kind": "card",
+      "refersTo": "card-skill",
+      "description": "Centered 10px-radius Parchment tile showing only a Desert-palette SVG tech logo and its name.",
+      "html": "<div class=\"ds-skill-tile\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"32\" height=\"32\" fill=\"none\"><path d=\"M12 3c-3.2 0-4 .9-4 3v2h5v1H6.5C4.5 9 3 10.3 3 13s1.2 4 3.5 4H8v-2.2c0-1.6 1.3-2.8 3-2.8h4c1.4 0 2.5-1 2.5-2.4V6c0-2.1-.9-3-5.5-3Z\" fill=\"#5E4A6C\" stroke=\"#241418\" stroke-width=\"1.5\" /><path d=\"M12 21c3.2 0 4-.9 4-3v-2h-5v-1h6.5c2 0 3.5-1.3 3.5-4s-1.2-4-3.5-4H16v2.2c0 1.6-1.3 2.8-3 2.8H9c-1.4 0-2.5 1-2.5 2.4V18c0 2.1.9 3 5.5 3Z\" fill=\"#FAA85F\" stroke=\"#241418\" stroke-width=\"1.5\" /><circle cx=\"9.8\" cy=\"5.8\" r=\"0.9\" fill=\"#FBF2DE\" /><circle cx=\"14.2\" cy=\"18.2\" r=\"0.9\" fill=\"#241418\" /></svg><span>Python</span></div>",
+      "css": ".ds-skill-tile { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-width: 124px; border: 2px solid var(--ink-espresso, #241418); border-radius: 10px; background-color: var(--parchment, #FBF2DE); padding: 20px 12px; text-align: center; } .ds-skill-tile span { font-family: var(--font-sans, 'Public Sans', sans-serif); font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink-espresso, #241418); }"
+    },
+    {
+      "name": "Parchment Text Input",
       "kind": "input",
       "refersTo": "input-field",
-      "description": "Sharp 1px-bordered translucent field embedded into paper grain beneath an 11px uppercase monospace label.",
-      "html": "<div class=\"ds-field\"><label for=\"ds-sender\" class=\"ds-field-label\">SENDER NAME / TEAM</label><input id=\"ds-sender\" type=\"text\" class=\"ds-input\" placeholder=\"Alex Rivera, VP Engineering\" /></div>",
-      "css": ".ds-field { mix-blend-mode: multiply; display: block; } .ds-field-label { display: block; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink, #0D0D0D); text-shadow: 0 0 0.45px rgba(13, 13, 13, 0.18); } .ds-input { margin-top: 6px; width: 100%; box-sizing: border-box; border: 1px solid var(--ink, #0D0D0D); border-radius: 0; background-color: rgba(13, 13, 13, 0.025); color: var(--ink, #0D0D0D); padding: 8px 12px; font-family: var(--font-sans, 'Archivo', sans-serif); font-size: 14px; line-height: 1.5; } .ds-input::placeholder { color: var(--ink-muted, #363634); } .ds-input:focus-visible { outline: 2px solid var(--ink, #0D0D0D); outline-offset: 2px; }"
+      "description": "2px Espresso-outlined Parchment field beneath an 11px uppercase monospace label.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-name\" class=\"ds-field-label\">YOUR NAME / TEAM</label><input id=\"ds-name\" type=\"text\" class=\"ds-input\" placeholder=\"Alex Rivera, Engineering Lead\" /></div>",
+      "css": ".ds-field { display: block; } .ds-field-label { display: block; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-espresso, #241418); } .ds-input { margin-top: 6px; width: 100%; box-sizing: border-box; border: 2px solid var(--ink-espresso, #241418); border-radius: 8px; background-color: var(--parchment, #FBF2DE); color: var(--ink-espresso, #241418); padding: 8px 12px; font-family: var(--font-sans, 'Public Sans', sans-serif); font-size: 14px; line-height: 1.5; } .ds-input::placeholder { color: var(--ink-umber, #4E3335); } .ds-input:focus-visible { outline: 2px solid var(--ink-espresso, #241418); outline-offset: 2px; }"
     },
     {
-      "name": "Gazette Masthead Navigation",
+      "name": "Dusk Plum Sticky Masthead",
       "kind": "nav",
       "refersTo": "nav-header",
-      "description": "Sticky 56px 1px-ruled top bar combining paper-textured occlusion, multiply-blended links, and isolated INQUIRE CTA.",
-      "html": "<header class=\"ds-nav-bar\"><a href=\"#hero\" class=\"ds-nav-brand\"><strong>KERRIGAN</strong> <span class=\"ds-nav-sep\">/</span> <span>AI SYSTEMS GAZETTE</span></a><nav class=\"ds-nav-links\" aria-label=\"Primary section navigation\"><a href=\"#stack\" class=\"ds-nav-link ds-nav-link--active\" aria-current=\"location\">STACK</a><a href=\"#skills\" class=\"ds-nav-link\">SKILLS</a><a href=\"#projects\" class=\"ds-nav-link\">PROJECTS</a></nav><a href=\"#contact\" class=\"ds-nav-cta\">INQUIRE</a></header>",
-      "css": ".ds-nav-bar { display: flex; height: 56px; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; background-color: var(--paper, #E6E6E6); border-bottom: 1px solid var(--ink, #0D0D0D); color: var(--ink, #0D0D0D); font-family: var(--font-sans, 'Archivo', sans-serif); } .ds-nav-brand { mix-blend-mode: multiply; text-shadow: 0 0 0.45px rgba(13, 13, 13, 0.18); display: inline-flex; align-items: baseline; gap: 6px; text-decoration: none; color: var(--ink, #0D0D0D); font-size: 14px; letter-spacing: 0.04em; white-space: nowrap; } .ds-nav-sep { color: var(--ink-muted, #363634); } .ds-nav-links { mix-blend-mode: multiply; text-shadow: 0 0 0.45px rgba(13, 13, 13, 0.18); display: flex; align-items: center; gap: 22px; } .ds-nav-link { padding: 4px 0; text-decoration: none; font-size: 11px; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink-secondary, #1B1B1A); transition: opacity 140ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-nav-link:hover { color: var(--ink, #0D0D0D); opacity: 0.75; } .ds-nav-link--active { font-weight: 600; color: var(--ink, #0D0D0D); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; } .ds-nav-cta { isolation: isolate; display: inline-flex; align-items: center; justify-content: center; background-color: var(--ink, #0D0D0D); color: var(--paper, #E6E6E6); border: 1px solid var(--ink, #0D0D0D); border-radius: 0; padding: 6px 16px; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; transition: background-color 150ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)), color 150ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-nav-cta:hover { background-color: transparent; color: var(--ink, #0D0D0D); } .ds-nav-brand:focus-visible, .ds-nav-link:focus-visible, .ds-nav-cta:focus-visible { outline: 2px solid var(--ink, #0D0D0D); outline-offset: 2px; }"
+      "description": "Sticky 56px Dusk Plum navigation bar with Gold active underlines, focus-light outlines, and Gold CTA button.",
+      "html": "<header class=\"ds-nav-bar\"><a href=\"#hero\" class=\"ds-nav-brand\"><span class=\"ds-nav-title\">SUSHIL PATEL</span><span class=\"ds-nav-handle\">@sushil930</span></a><nav class=\"ds-nav-links\" aria-label=\"Primary section navigation\"><a href=\"#hero\" class=\"ds-nav-link\">HERO</a><a href=\"#projects\" class=\"ds-nav-link ds-nav-link--active\" aria-current=\"location\">PROJECTS</a><a href=\"#skills\" class=\"ds-nav-link\">SKILLS</a><a href=\"#about\" class=\"ds-nav-link\">ABOUT</a><a href=\"#contact\" class=\"ds-nav-link\">CONTACT</a></nav><a href=\"#contact\" class=\"ds-nav-cta\">GET IN TOUCH</a></header>",
+      "css": ".ds-nav-bar { display: flex; height: 56px; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; background-color: var(--dusk-plum, #5E4A6C); border-bottom: 2px solid var(--ink-espresso, #241418); color: var(--parchment, #FBF2DE); } .ds-nav-brand { display: inline-flex; align-items: baseline; gap: 8px; text-decoration: none; color: var(--parchment, #FBF2DE); white-space: nowrap; } .ds-nav-title { font-family: var(--font-display, 'Zilla Slab', Georgia, serif); font-size: 15px; font-weight: 700; letter-spacing: 0.04em; } .ds-nav-handle { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; color: var(--parchment, #FBF2DE); } .ds-nav-links { display: flex; align-items: center; gap: 20px; } .ds-nav-link { padding: 4px 0; text-decoration: none; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; color: rgba(251, 242, 222, 0.9); transition: color 150ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-nav-link:hover { color: var(--parchment, #FBF2DE); text-decoration: underline; text-decoration-color: rgba(250, 168, 95, 0.75); text-decoration-thickness: 2px; text-underline-offset: 6px; } .ds-nav-link--active { font-weight: 600; color: var(--parchment, #FBF2DE); text-decoration: underline; text-decoration-color: var(--desert-gold, #FAA85F); text-decoration-thickness: 2px; text-underline-offset: 6px; } .ds-nav-cta { display: inline-flex; align-items: center; justify-content: center; background-color: var(--desert-gold, #FAA85F); color: var(--ink-espresso, #241418); border: 2px solid var(--ink-espresso, #241418); border-radius: 8px; padding: 6px 16px; text-decoration: none; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; transition: background-color 150ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-nav-cta:hover { background-color: var(--desert-gold-deep, #F99B57); } .ds-nav-brand:focus-visible, .ds-nav-link:focus-visible { outline: 2px solid var(--desert-gold, #FAA85F); outline-offset: 2px; } .ds-nav-cta:focus-visible { outline: 2px solid var(--ink-espresso, #241418); outline-offset: 2px; }"
     },
     {
-      "name": "Framed Ledger Box",
-      "kind": "card",
-      "refersTo": "card-ledger",
-      "description": "1px-bordered transparent specification module with a translucent 7.5% wash header band and hairline cell grid.",
-      "html": "<aside class=\"ds-ledger\"><div class=\"ds-ledger-band\">STACK FOCUS</div><div class=\"ds-ledger-summary\">Next.js 16 / TypeScript / Python / pgvector / vLLM</div><dl class=\"ds-ledger-grid\"><div class=\"ds-ledger-cell\"><dt>PRIMARY DOMAIN</dt><dd>Agentic RAG &amp; Evals</dd></div><div class=\"ds-ledger-cell ds-ledger-cell--right\"><dt>INTERFACE LAYER</dt><dd>Streaming RSC / SSE</dd></div></dl></aside>",
-      "css": ".ds-ledger { mix-blend-mode: multiply; text-shadow: 0 0 0.45px rgba(13, 13, 13, 0.18); border: 1px solid var(--ink, #0D0D0D); border-radius: 0; background-color: transparent; color: var(--ink, #0D0D0D); font-family: var(--font-sans, 'Archivo', sans-serif); } .ds-ledger-band { border-bottom: 1px solid var(--ink, #0D0D0D); background-color: rgba(13, 13, 13, 0.075); padding: 6px 16px; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; } .ds-ledger-summary { border-bottom: 1px solid rgba(13, 13, 13, 0.25); padding: 8px 16px; font-size: 13px; font-weight: 500; } .ds-ledger-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; } .ds-ledger-cell { padding: 8px 14px; } .ds-ledger-cell--right { border-left: 1px solid rgba(13, 13, 13, 0.25); } .ds-ledger-cell dt { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-muted, #363634); } .ds-ledger-cell dd { margin: 2px 0 0; font-size: 12.5px; font-weight: 600; color: var(--ink, #0D0D0D); }"
-    },
-    {
-      "name": "Architecture Notes Drawer",
+      "name": "Execution Pipeline & Architecture Drawer",
       "kind": "custom",
-      "refersTo": "card-ledger",
-      "description": "Signature project disclosure panel pairing a hairline toggle bar with an expandable 3-column Subtle Ink Wash spec table.",
-      "html": "<div class=\"ds-drawer\"><div class=\"ds-drawer-bar\"><button type=\"button\" class=\"ds-drawer-toggle\" aria-expanded=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\"><path d=\"M3 8h10\" /></svg><span>HIDE ARCHITECTURE NOTES</span></button><a href=\"#projects\" class=\"ds-drawer-link\"><span>SOURCE SPEC</span><svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\"><path d=\"M4.5 11.5L11.5 4.5M5.5 4.5h6v6\" /></svg></a></div><dl class=\"ds-drawer-panel\"><div class=\"ds-drawer-col\"><dt>PROBLEM CONSTRAINT</dt><dd>Dense retrieval alone misses exact identifiers and clause phrasing.</dd></div><div class=\"ds-drawer-col ds-drawer-col--split\"><dt>SYSTEM DECISION</dt><dd>Hybrid BM25 and HNSW fused via RRF with deterministic byte offsets.</dd></div><div class=\"ds-drawer-col ds-drawer-col--split\"><dt>ENGINEERING TRADEOFF</dt><dd>Kept vectors inside Postgres + pgvector for transactional ACL parity.</dd></div></dl></div>",
-      "css": ".ds-drawer { mix-blend-mode: multiply; text-shadow: 0 0 0.45px rgba(13, 13, 13, 0.18); border-top: 1px solid rgba(13, 13, 13, 0.25); padding-top: 12px; color: var(--ink, #0D0D0D); } .ds-drawer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; } .ds-drawer-toggle { display: inline-flex; align-items: center; gap: 8px; border: none; background: transparent; padding: 0; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink, #0D0D0D); cursor: pointer; transition: opacity 140ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-drawer-toggle:hover { opacity: 0.7; } .ds-drawer-link { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink, #0D0D0D); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: opacity 140ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-drawer-link:hover { opacity: 0.72; } .ds-drawer-panel { margin: 16px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border: 1px solid var(--ink, #0D0D0D); background-color: var(--paper-subtle, rgba(13, 13, 13, 0.045)); padding: 16px; font-family: var(--font-sans, 'Archivo', sans-serif); font-size: 13px; } .ds-drawer-col--split { border-left: 1px solid rgba(13, 13, 13, 0.25); padding-left: 16px; } .ds-drawer-panel dt { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted, #363634); } .ds-drawer-panel dd { margin: 4px 0 0; line-height: 1.6; color: var(--ink, #0D0D0D); } .ds-drawer-toggle:focus-visible, .ds-drawer-link:focus-visible { outline: 2px solid var(--ink, #0D0D0D); outline-offset: 2px; }"
+      "refersTo": "card-panel",
+      "description": "Signature 2x2 Dusk-Plum-banded pipeline pane paired with an expandable Parchment Wash architecture tradeoffs drawer.",
+      "html": "<div class=\"ds-pipeline-wrap\"><div class=\"ds-pipeline-card\"><div class=\"ds-pipeline-band\">EXECUTION PIPELINE — FIG. 01</div><ol class=\"ds-pipeline-grid\"><li><span class=\"ds-step\">01 · FRAME CAPTURE</span><p>Ingests webcam or RTSP frames cleanly for detection.</p></li><li class=\"ds-step-right\"><span class=\"ds-step\">02 · 512-D EMBEDDING</span><p>Extracts normalized InsightFace vectors via ONNX Runtime.</p></li></ol></div><div class=\"ds-drawer\"><button type=\"button\" class=\"ds-drawer-btn\" aria-expanded=\"true\"><svg aria-hidden=\"true\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"square\"><path d=\"M3 8h10\" /></svg><span>HIDE NOTES</span></button><dl class=\"ds-drawer-body\"><div><dt>PROBLEM CONSTRAINT</dt><dd>Per-frame relational joins choke attendance reconciliation.</dd></div><div class=\"ds-drawer-split\"><dt>SYSTEM DECISION</dt><dd>Pre-load normalized embeddings into memory for sub-10ms cosine matching.</dd></div></dl></div></div>",
+      "css": ".ds-pipeline-wrap { display: grid; gap: 16px; font-family: var(--font-sans, 'Public Sans', sans-serif); color: var(--ink-espresso, #241418); } .ds-pipeline-card { overflow: hidden; border: 2px solid var(--ink-espresso, #241418); border-radius: 12px; background-color: var(--parchment-wash, #F3E4C6); } .ds-pipeline-band { border-bottom: 2px solid var(--ink-espresso, #241418); background-color: var(--dusk-plum, #5E4A6C); padding: 10px 20px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--parchment, #FBF2DE); } .ds-pipeline-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; } .ds-pipeline-grid li { padding: 16px; } .ds-step-right { border-left: 1px solid rgba(36, 20, 24, 0.2); } .ds-step { display: block; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--dusk-plum, #5E4A6C); text-transform: uppercase; font-variant-numeric: tabular-nums; } .ds-pipeline-grid p { margin: 6px 0 0; font-size: 13px; line-height: 1.55; } .ds-drawer { border-top: 2px solid rgba(36, 20, 24, 0.15); padding-top: 12px; } .ds-drawer-btn { display: inline-flex; align-items: center; gap: 8px; border: none; background: transparent; padding: 0; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dusk-plum, #5E4A6C); cursor: pointer; transition: color 150ms var(--ease-editorial, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-drawer-btn:hover { color: var(--ink-espresso, #241418); } .ds-drawer-btn:focus-visible { outline: 2px solid var(--ink-espresso, #241418); outline-offset: 2px; } .ds-drawer-body { margin: 12px 0 0; border-top: 2px solid rgba(36, 20, 24, 0.2); border-radius: 8px; background-color: var(--parchment-wash, #F3E4C6); padding: 16px; font-size: 13px; } .ds-drawer-split { margin-top: 12px; border-top: 1px solid rgba(36, 20, 24, 0.2); padding-top: 12px; } .ds-drawer-body dt { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--dusk-plum, #5E4A6C); } .ds-drawer-body dd { margin: 4px 0 0; line-height: 1.6; }"
     }
   ],
   "narrative": {
-    "northStar": "Swiss Scientific Gazette & Drafting Folio",
-    "overview": "This visual system treats an AI Full-Stack Systems portfolio as an authoritative scientific broadsheet and engineering drafting folio printed directly onto physical newsprint. Across the document canvas (body) and sticky navigation surfaces (.paper-sticky-surface), a seamless scanned newsprint texture (public/textures/newspaper-texture.jpeg, 580×1020, tiled at background-size: 580px auto) rests over neutral #E6E6E6 base paper so grain continuity holds across scroll and drawer planes without dark-mode gradients, rounded cards, or chromatic accents.\n\nTypography, hairline rules, translucent ink-wash fills, and form inputs embed into the paper fibers underneath via .ink-embedded (mix-blend-mode: multiply; text-shadow: 0 0 0.45px rgba(13, 13, 13, 0.18)) and .ink-rule-embedded (mix-blend-mode: multiply). Solid #0D0D0D interactive controls (.ink-button, .paper-button, active filter/topic chips, and recorded-dispatch badges) sit outside .ink-embedded wrappers with isolation: isolate so knocked-out #E6E6E6 labels remain crisp and un-multiplied.\n\nTechnical illustrations (public/plates/fig-01-routing-loop.png at 1364×604, public/plates/fig-02-retrieval-engine.png at 1195×546, and public/plates/fig-03-eval-harness.png at 1142×568) are authored as black-ink architectural engravings via impeccable-image-generator (recorded in embedded PNG tEXt provenance metadata) and composited onto the paper scan with mix-blend-multiply. Motion uses a brisk editorial deceleration curve (cubic-bezier(0.16, 1, 0.3, 1)) for button ink inversions (150ms), accordion expansions (180ms close / 240ms open), receipt settle reveals (220ms), and section rule entrances (420ms), cleanly disabled under prefers-reduced-motion: reduce and normalized for broadsheet printing under @media print.",
+    "northStar": "Desert Mesa Cartoon Broadsheet",
+    "overview": "This visual system frames Sushil Patel's (@sushil930) AI Full-Stack Developer portfolio inside an illustrated Desert Mesa Cartoon world anchored directly by public/Golden Desert Mesa Sunset-herobackground.png. Rather than generic dark-mode SaaS cards or floating drop shadows, the system grounds every view in Sun-Bleached Parchment (#FBF2DE) and Parchment Wash (#F3E4C6) surfaces enclosed by crisp 2px Cartoon Ink Espresso (#241418) outlines, punctuated by Dusk Mesa Plum (#5E4A6C), Terracotta Canyon Clay (#CD7F64), and Desert Gold (#FAA85F) interactive accents.\n\nA sticky 56px Dusk Plum header anchors navigation above the full-bleed sunset hero, keeping the illustrated twilight sky, peach clouds, left setting sun, and twin mesas completely open above a grounded 12-column Parchment and Dusk Plum broadsheet plinth (#241418 Rye display nameplate SUSHIL PATEL, Desert Gold role badge, intro prose, and CTA stack). Across Selected Projects, Skills, About Me, Get In Touch, /projects, and /projects/[slug], structural hierarchy relies on flat 2px ink borders, full-bleed Dusk Plum and Terracotta header bands, 16 palette-matched custom tech emblems, and restrained editorial motion (cubic-bezier(0.16, 1, 0.3, 1) at 140ms–240ms) with full prefers-reduced-motion and @media print fallbacks.",
     "keyCharacteristics": [
-      "Strictly achromatic black-ink-on-newsprint palette backed by a seamless tiled 580×1020 paper scan (#E6E6E6 base)",
-      "Multiply-blended ink typography, rules, washes, and engraved plates (.ink-embedded, .ink-rule-embedded) paired with isolation: isolate solid #0D0D0D controls",
-      "Three-font editorial hierarchy pairing scholarly serif display (Source Serif 4), neo-grotesque body/UI (Archivo), and tabular monospace indices (JetBrains Mono) at an 11px minimum floor",
-      "Sharp 0px architectural corners and zero box shadows across every surface",
-      "Structural division via 1px and 2px black hairline rules and translucent ink-wash bands",
-      "Crisp keyboard focus rings (2px solid #0D0D0D), reduced-motion parity, and print-ready broadsheet stylesheet support"
+      "Warm five-register Desert Mesa palette (#FAA85F, #5E4A6C, #CD7F64, #FBF2DE, #241418) extracted directly from the hero mesa sunset illustration",
+      "Flat 2px solid #241418 cartoon ink framing with 6px–12px architectural corners and zero box shadows across panels, buttons, chips, and inputs",
+      "Four-voice typographic system pairing Western Rye hero display, Zilla Slab structural headers, Public Sans engineering prose, and tabular JetBrains Mono metadata",
+      "Full-bleed Dusk Plum (#5E4A6C) and Terracotta (#CD7F64) container bands paired with rgba(36, 20, 24, 0.2) internal table dividers",
+      "Custom 24×24 SVG technology logos colored strictly in the Desert Cartoon palette alongside 16×16 square-capped UI stroke icons",
+      "Accessible contrast pairs (#241418 on #FBF2DE / #FAA85F, #FBF2DE on #5E4A6C / #241418), 2px keyboard focus rings (.focus-light in #FAA85F on dark surfaces), and print normalization"
     ],
     "rules": [
       {
-        "name": "The Achromatic Ink Discipline Rule",
-        "body": "Never introduce chromatic hues (blues, greens, reds, or gradients) for links, badges, status states, or errors; convey emphasis exclusively through ink density, ink-to-paper inversion, double 2px borders, and underline geometry.",
+        "name": "The Cartoon Ink Anchor Rule",
+        "body": "Never drop #241418 outlines below 2px on primary interactive controls or .cartoon-panel containers; reserve 1px #241418 borders for compact 6px-radius tags and 15%–25% opacity #241418 rules for internal cell dividers.",
         "section": "colors"
       },
       {
-        "name": "The Translucent Fiber-Wash Rule",
-        "body": "Keep container surfaces transparent or translucent (rgba(13, 13, 13, 0.025)–0.08) inside .ink-embedded wrappers so the scanned newspaper-texture.jpeg fibers stay visible beneath every card, table, and input; reserve opaque #0D0D0D fills for isolation: isolate controls with #E6E6E6 knocked-out ink.",
+        "name": "The Warm Ground Containment Rule",
+        "body": "Keep reading surfaces on #FBF2DE Parchment or #F3E4C6 Parchment Wash with #241418 text; reserve #5E4A6C Dusk Plum and #241418 Espresso backgrounds strictly for structural headers, section bands, footer chrome, and .plum-button controls paired with #FBF2DE or #FAA85F ink.",
         "section": "colors"
       },
       {
-        "name": "The Three-Voice Broadsheet Split Rule",
-        "body": "Pair Source Serif 4 solely for focal headlines and major entry titles, Archivo for running engineering prose and uppercase section bars, and JetBrains Mono (tabular-nums, >= 11px) for every numeric index, figure tag, code/stack badge, and interactive dispatch stamp.",
+        "name": "The Single-Stage Western Display Rule",
+        "body": "Restrict Rye (font-western) strictly to the Hero <h1> nameplate; never apply Rye to body copy, section headers (<h2>–<h4>), buttons, or badges, where Zilla Slab and JetBrains Mono own readability.",
         "section": "typography"
       },
       {
-        "name": "The Zero-Shadow Press Rule",
-        "body": "Surfaces remain physically flush with the newsprint sheet at rest and in motion; communicate interaction and containment exclusively through 1px/2px border weight shifts, translucent ink-wash fills, and crisp ink-to-paper inversion.",
+        "name": "The 11px Mono Metadata Floor Rule",
+        "body": "Keep JetBrains Mono labels, chips, indices, and navigation links at or above 11px (0.6875rem) with .tabular-nums on every year, step code, and repository count.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Cartoon Framing Rule",
+        "body": "Convey containment and elevation exclusively through 2px solid #241418 outlines and tonal fills (#FBF2DE, #F3E4C6, #5E4A6C, #CD7F64); keep structural cards, panels, buttons, and inputs free of box-shadow.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do restrict every surface, badge, rule, and icon strictly to the seven achromatic ink and paper tokens (#0D0D0D, #1B1B1A, #363634, #E6E6E6, rgba(13, 13, 13, 0.045), rgba(13, 13, 13, 0.08), rgba(13, 13, 13, 0.28)).",
-      "Do wrap typography, rules, transparent/wash panels, and plates in .ink-embedded (or .ink-rule-embedded) over the tiled newspaper-texture.jpeg ground, while keeping solid #0D0D0D controls outside .ink-embedded with isolation: isolate and #E6E6E6 text.",
-      "Do keep every corner at 0px (rounded: 0px) and eliminate box-shadow across all containers, buttons, inputs, and dropdown drawers.",
-      "Do maintain the three-voice typography contract (Source Serif 4 for focal titles, Archivo for prose/UI/section bars, JetBrains Mono with tabular-nums at 11px minimum floor for all indices, chips, captions, and form metadata).",
-      "Do pair every CSS animation or directional arrow hover transition with explicit @media (prefers-reduced-motion: reduce) fallbacks, @media print blend resets, and 2px solid #0D0D0D :focus-visible outlines."
+      "Do build every surface, band, button, and SVG emblem strictly from the Desert Mesa palette (#FBF2DE, #F3E4C6, #FAA85F, #5E4A6C, #CD7F64, #241418, #4E3335) and their defined hover/active/tint states.",
+      "Do enclose .cartoon-panel, .cartoon-panel-wash, buttons, inputs, and section bands in crisp 2px solid #241418 borders using the 6px / 8px / 10px / 12px radius scale.",
+      "Do keep Rye reserved for the Hero <h1> nameplate, Zilla Slab for structural headings, Public Sans for prose and skill names, and JetBrains Mono (>= 11px, .tabular-nums) for technical metadata and controls.",
+      "Do render the Skills section exclusively as logo+name tiles (2 → 4 → 8 columns) without descriptive blurbs, ratings, or progress bars.",
+      "Do apply .focus-light (#FAA85F 2px focus ring) on dark #5E4A6C/#241418 links, prefers-reduced-motion: reduce overrides on all transitions/animations, and @media print cleanup rules."
     ],
     "donts": [
-      "Don't paint opaque light card fills over newspaper-texture.jpeg; use transparent or low-alpha #0D0D0D washes so paper grain remains continuous.",
-      "Don't apply mix-blend-mode: multiply to inverted solid #0D0D0D buttons or active chips, which dulls #E6E6E6 knocked-out text.",
-      "Don't introduce chromatic status colors (red error text, green success badges, blue links), rounded corners (border-radius > 0), or floating drop shadows anywhere on screen.",
-      "Don't drop any label, index, or caption typography below 11px (0.6875rem), or invent decorative progress bars or eyebrow kickers above numbered section headings (02–06)."
+      "Don't add box shadows (box-shadow) to cards, buttons, inputs, or nav bars; keep every panel flat with 2px ink outlines.",
+      "Don't paint generic dark-mode neon gradients, off-palette status greens/reds, or untinted cool-gray backgrounds over the warm parchment and mesa system.",
+      "Don't overlay heavy dark gradient scrims over the twilight sky or block the Hero setting sun and twin mesas; anchor Hero typography inside its grounded Parchment and Dusk Plum broadsheet plinth below the open vista.",
+      "Don't invent eyebrow kickers above section headings (Selected Projects, Skills, About Me, Get In Touch) or drop metadata typography below 11px."
     ]
   }
 }

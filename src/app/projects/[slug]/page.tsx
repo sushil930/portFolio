@@ -28,11 +28,11 @@ export async function generateMetadata({
   const project = PROJECT_CASES.find((p) => p.slug === slug);
   if (!project) {
     return {
-      title: "Project Not Found — AI Systems Gazette",
+      title: "Project Not Found — Sushil Patel",
     };
   }
   return {
-    title: `${project.title} — AI Systems Gazette`,
+    title: `${project.title} — Sushil Patel`,
     description: project.summary,
   };
 }
@@ -56,10 +56,10 @@ export default async function ProjectDossierPage({
       : null;
 
   return (
-    <div className="min-h-screen text-[#0D0D0D]">
+    <div className="min-h-screen bg-[#FBF2DE] text-[#241418]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:border focus:border-[#0D0D0D] focus:bg-[#0D0D0D] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-[#E6E6E6]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-[8px] focus:border-2 focus:border-[#241418] focus:bg-[#FAA85F] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#241418]"
       >
         Skip to case study dossier
       </a>
@@ -70,67 +70,67 @@ export default async function ProjectDossierPage({
         id="main-content"
         className="mx-auto max-w-[1360px] px-5 pb-16 sm:px-8 lg:px-12"
       >
-        <div className="ink-embedded flex flex-wrap items-center justify-between gap-3 border-b border-[#0D0D0D] py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#241418]/20 py-3.5">
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-[#0D0D0D] uppercase transition-opacity hover:opacity-75"
+            className="group inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.07em] text-[#5E4A6C] uppercase transition-colors duration-150 ease-[var(--ease-editorial)] hover:text-[#241418]"
           >
-            <ArrowLeftIcon className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none" />
-            <span>ALL PROJECTS ARCHIVE</span>
+            <ArrowLeftIcon className="h-3.5 w-3.5 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[var(--ease-editorial)] motion-safe:group-hover:-translate-x-0.5" />
+            <span>All Projects Archive</span>
           </Link>
 
-          <div className="font-mono text-[11px] tracking-[0.08em] text-[#363634] uppercase tabular-nums">
-            [ DOSSIER {project.indexNumber} · {project.category} · {project.year} ]
+          <div className="rounded-[6px] border border-[#241418] bg-[#CD7F64]/35 px-2.5 py-0.5 font-mono text-[11px] font-semibold tracking-[0.06em] text-[#241418] uppercase tabular-nums">
+            Dossier {project.indexNumber} · {project.category} · {project.year}
           </div>
         </div>
 
         <article className="pt-8">
-          <header className="ink-embedded border-b-2 border-[#0D0D0D] pb-7">
-            <h1 className="font-display text-[2.25rem] leading-[1.06] font-bold tracking-[-0.025em] text-[#0D0D0D] text-balance sm:text-[3rem] lg:text-[3.5rem]">
+          <header className="border-b-2 border-[#241418]/25 pb-8">
+            <h1 className="font-display text-[2.2rem] leading-[1.08] font-bold tracking-[-0.02em] text-[#241418] text-balance sm:text-[2.9rem] lg:text-[3.35rem]">
               {project.title}
             </h1>
-            <p className="mt-3 text-[1.125rem] font-medium text-[#1B1B1A] sm:text-[1.25rem]">
+            <p className="mt-2.5 text-[1.125rem] font-semibold text-[#5E4A6C] sm:text-[1.25rem]">
               {project.subtitle}
             </p>
-            <p className="mt-4 max-w-[62ch] text-[15.5px] leading-[1.65] text-[#1B1B1A]">
+            <p className="mt-4 max-w-[62ch] text-[15.5px] leading-[1.65] text-[#241418]">
               {project.summary}
             </p>
 
-            <dl className="mt-7 grid grid-cols-1 border-y border-[#0D0D0D] sm:grid-cols-2 lg:grid-cols-4">
-              <div className="px-4 py-3">
-                <dt className="font-mono text-[11px] tracking-[0.08em] text-[#363634] uppercase">
-                  ENGINEERING ROLE
+            <dl className="cartoon-panel mt-7 grid grid-cols-1 overflow-hidden sm:grid-cols-2 lg:grid-cols-4">
+              <div className="px-4 py-3.5">
+                <dt className="font-mono text-[11px] font-semibold tracking-[0.07em] text-[#5E4A6C] uppercase">
+                  Role
                 </dt>
-                <dd className="mt-1 text-[13.5px] font-semibold text-[#0D0D0D]">
+                <dd className="mt-1 text-[14px] font-semibold text-[#241418]">
                   {project.role}
                 </dd>
               </div>
-              <div className="border-t border-[#0D0D0D] px-4 py-3 sm:border-t-0 sm:border-l">
-                <dt className="font-mono text-[11px] tracking-[0.08em] text-[#363634] uppercase">
-                  SYSTEM DOMAIN
+              <div className="border-t-2 border-[#241418]/15 px-4 py-3.5 sm:border-t-0 sm:border-l-2">
+                <dt className="font-mono text-[11px] font-semibold tracking-[0.07em] text-[#5E4A6C] uppercase">
+                  Domain
                 </dt>
-                <dd className="mt-1 font-mono text-[12.5px] font-medium text-[#0D0D0D]">
+                <dd className="mt-1 font-mono text-[12.5px] font-semibold text-[#241418]">
                   {project.category}
                 </dd>
               </div>
-              <div className="border-t border-[#0D0D0D] px-4 py-3 lg:border-t-0 lg:border-l">
-                <dt className="font-mono text-[11px] tracking-[0.08em] text-[#363634] uppercase">
-                  EDITION YEAR
+              <div className="border-t-2 border-[#241418]/15 px-4 py-3.5 lg:border-t-0 lg:border-l-2">
+                <dt className="font-mono text-[11px] font-semibold tracking-[0.07em] text-[#5E4A6C] uppercase">
+                  Year
                 </dt>
-                <dd className="mt-1 font-mono text-[13px] font-medium text-[#0D0D0D] tabular-nums">
+                <dd className="mt-1 font-mono text-[13px] font-semibold text-[#241418] tabular-nums">
                   {project.year}
                 </dd>
               </div>
-              <div className="border-t border-[#0D0D0D] px-4 py-3 sm:border-l lg:border-t-0">
-                <dt className="font-mono text-[11px] tracking-[0.08em] text-[#363634] uppercase">
-                  SOURCE &amp; DEPLOYMENT
+              <div className="border-t-2 border-[#241418]/15 px-4 py-3.5 sm:border-l-2 lg:border-t-0">
+                <dt className="font-mono text-[11px] font-semibold tracking-[0.07em] text-[#5E4A6C] uppercase">
+                  Links
                 </dt>
                 <dd className="mt-1 flex flex-wrap items-center gap-3">
                   <a
                     href={project.architectureNotes.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-link inline-flex items-center gap-1 font-mono text-[12px] font-medium text-[#0D0D0D]"
+                    className="editorial-link inline-flex items-center gap-1 font-mono text-[12px] font-semibold text-[#241418]"
                   >
                     <span>GitHub Repo</span>
                     <ArrowUpRightIcon className="h-3.5 w-3.5" />
@@ -140,7 +140,7 @@ export default async function ProjectDossierPage({
                       href={project.architectureNotes.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="editorial-link inline-flex items-center gap-1 font-mono text-[12px] font-medium text-[#0D0D0D]"
+                      className="editorial-link inline-flex items-center gap-1 font-mono text-[12px] font-semibold text-[#5E4A6C]"
                     >
                       <span>Live Demo</span>
                       <ArrowUpRightIcon className="h-3.5 w-3.5" />
@@ -151,39 +151,36 @@ export default async function ProjectDossierPage({
             </dl>
           </header>
 
-          <section
-            aria-labelledby="pipeline-heading"
-            className="ink-embedded mt-10"
-          >
+          <section aria-labelledby="pipeline-heading" className="mt-10">
             <h2
               id="pipeline-heading"
-              className="text-[1.125rem] font-semibold tracking-[0.04em] text-[#0D0D0D] uppercase"
+              className="font-display text-[1.4rem] font-bold tracking-[-0.01em] text-[#241418]"
             >
-              01 — SYSTEM EXECUTION PIPELINE
+              System Execution Pipeline
             </h2>
-            <div className="mt-4 grid grid-cols-1 border-y border-[#0D0D0D] sm:grid-cols-2 lg:grid-cols-4">
+            <div className="cartoon-panel mt-4 grid grid-cols-1 overflow-hidden sm:grid-cols-2 lg:grid-cols-4">
               {project.architecturePipeline.map((stage, idx) => {
                 const borderClasses =
                   idx === 0
                     ? ""
                     : idx === 1
-                      ? "border-t sm:border-t-0 sm:border-l"
+                      ? "border-t-2 sm:border-t-0 sm:border-l-2"
                       : idx === 2
-                        ? "border-t lg:border-t-0 lg:border-l"
-                        : "border-t sm:border-l lg:border-t-0";
+                        ? "border-t-2 lg:border-t-0 lg:border-l-2"
+                        : "border-t-2 sm:border-l-2 lg:border-t-0";
 
                 return (
                   <div
                     key={stage.step}
-                    className={`flex flex-col border-[#0D0D0D] p-4 ${borderClasses}`}
+                    className={`flex flex-col border-[#241418]/20 p-5 ${borderClasses}`}
                   >
-                    <h3 className="border-b border-[#0D0D0D]/25 pb-2 font-display text-[1.15rem] font-semibold text-[#0D0D0D]">
-                      <span className="font-mono text-[12px] tracking-[0.06em] text-[#363634] tabular-nums">
-                        {stage.step} —{" "}
+                    <h3 className="border-b border-[#241418]/15 pb-2 font-display text-[1.15rem] font-bold text-[#241418]">
+                      <span className="font-mono text-[12px] font-semibold tracking-[0.05em] text-[#5E4A6C] tabular-nums">
+                        {stage.step} ·{" "}
                       </span>
                       {stage.stage}
                     </h3>
-                    <p className="mt-2.5 text-[13.5px] leading-[1.55] text-[#1B1B1A]">
+                    <p className="mt-2.5 text-[14px] leading-[1.58] text-[#241418]">
                       {stage.detail}
                     </p>
                   </div>
@@ -192,38 +189,35 @@ export default async function ProjectDossierPage({
             </div>
           </section>
 
-          <section
-            aria-labelledby="analysis-heading"
-            className="ink-embedded mt-10"
-          >
+          <section aria-labelledby="analysis-heading" className="mt-10">
             <h2
               id="analysis-heading"
-              className="text-[1.125rem] font-semibold tracking-[0.04em] text-[#0D0D0D] uppercase"
+              className="font-display text-[1.4rem] font-bold tracking-[-0.01em] text-[#241418]"
             >
-              02 — ENGINEERING CONSTRAINTS &amp; TRADEOFFS
+              Engineering Constraints &amp; Tradeoffs
             </h2>
-            <dl className="mt-4 grid grid-cols-1 border border-[#0D0D0D] bg-[#0D0D0D]/[0.045] lg:grid-cols-3">
+            <dl className="cartoon-panel-wash mt-4 grid grid-cols-1 overflow-hidden lg:grid-cols-3">
               <div className="p-5 lg:p-6">
-                <dt className="font-mono text-[11px] font-semibold tracking-[0.08em] text-[#363634] uppercase">
+                <dt className="font-mono text-[11px] font-semibold tracking-[0.07em] text-[#5E4A6C] uppercase">
                   Problem Constraint
                 </dt>
-                <dd className="mt-2 text-[14.5px] leading-[1.62] text-[#0D0D0D]">
+                <dd className="mt-2 text-[14.5px] leading-[1.62] text-[#241418]">
                   {project.architectureNotes.challenge}
                 </dd>
               </div>
-              <div className="border-t border-[#0D0D0D] p-5 lg:border-t-0 lg:border-l lg:p-6">
-                <dt className="font-mono text-[11px] font-semibold tracking-[0.08em] text-[#363634] uppercase">
+              <div className="border-t-2 border-[#241418]/20 p-5 lg:border-t-0 lg:border-l-2 lg:p-6">
+                <dt className="font-mono text-[11px] font-semibold tracking-[0.07em] text-[#5E4A6C] uppercase">
                   System Decision
                 </dt>
-                <dd className="mt-2 text-[14.5px] leading-[1.62] text-[#0D0D0D]">
+                <dd className="mt-2 text-[14.5px] leading-[1.62] text-[#241418]">
                   {project.architectureNotes.solution}
                 </dd>
               </div>
-              <div className="border-t border-[#0D0D0D] p-5 lg:border-t-0 lg:border-l lg:p-6">
-                <dt className="font-mono text-[11px] font-semibold tracking-[0.08em] text-[#363634] uppercase">
+              <div className="border-t-2 border-[#241418]/20 p-5 lg:border-t-0 lg:border-l-2 lg:p-6">
+                <dt className="font-mono text-[11px] font-semibold tracking-[0.07em] text-[#5E4A6C] uppercase">
                   Engineering Tradeoff
                 </dt>
-                <dd className="mt-2 text-[14.5px] leading-[1.62] text-[#0D0D0D]">
+                <dd className="mt-2 text-[14.5px] leading-[1.62] text-[#241418]">
                   {project.architectureNotes.tradeoff}
                 </dd>
               </div>
@@ -232,14 +226,14 @@ export default async function ProjectDossierPage({
 
           <section
             aria-labelledby="deliverables-heading"
-            className="ink-embedded mt-10 grid grid-cols-1 gap-8 border-t border-[#0D0D0D] pt-7 lg:grid-cols-12"
+            className="mt-10 grid grid-cols-1 gap-8 border-t-2 border-[#241418]/20 pt-8 lg:grid-cols-12"
           >
             <div className="lg:col-span-5">
               <h2
                 id="deliverables-heading"
-                className="text-[1.125rem] font-semibold tracking-[0.04em] text-[#0D0D0D] uppercase"
+                className="font-display text-[1.4rem] font-bold tracking-[-0.01em] text-[#241418]"
               >
-                03 — STACK &amp; DELIVERABLES
+                Stack &amp; Deliverables
               </h2>
               <ul
                 aria-label={`${project.title} full stack`}
@@ -248,7 +242,7 @@ export default async function ProjectDossierPage({
                 {project.stack.map((tech) => (
                   <li
                     key={tech}
-                    className="border border-[#0D0D0D] bg-[#0D0D0D]/[0.075] px-2.5 py-1 font-mono text-[11.5px] text-[#0D0D0D]"
+                    className="rounded-[6px] border border-[#241418] bg-[#CD7F64]/30 px-2.5 py-1 font-mono text-[11.5px] font-medium text-[#241418]"
                   >
                     {tech}
                   </li>
@@ -256,12 +250,12 @@ export default async function ProjectDossierPage({
               </ul>
             </div>
 
-            <div className="lg:col-span-7 lg:border-l lg:border-[#0D0D0D]/25 lg:pl-8">
-              <ul className="divide-y divide-[#0D0D0D]/25 border-y border-[#0D0D0D]">
+            <div className="lg:col-span-7">
+              <ul className="cartoon-panel divide-y-2 divide-[#241418]/15 overflow-hidden">
                 {project.deliverables.map((item) => (
-                  <li key={item} className="flex items-start gap-3 py-3">
-                    <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#0D0D0D]" />
-                    <span className="text-[14.5px] leading-relaxed text-[#0D0D0D]">
+                  <li key={item} className="flex items-start gap-3 px-5 py-3.5">
+                    <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#5E4A6C]" />
+                    <span className="text-[14.5px] leading-relaxed text-[#241418]">
                       {item}
                     </span>
                   </li>
@@ -273,34 +267,34 @@ export default async function ProjectDossierPage({
 
         <nav
           aria-label="Adjacent project case studies"
-          className="mt-12 border-t-2 border-[#0D0D0D] pt-6"
+          className="mt-12 border-t-2 border-[#241418]/25 pt-7"
         >
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               {prevProject ? (
                 <Link
                   href={`/projects/${prevProject.slug}`}
-                  className="ink-embedded group block border border-[#0D0D0D] p-4 transition-colors hover:bg-[#0D0D0D]/[0.045]"
+                  className="cartoon-panel group block p-5 transition-colors duration-150 ease-[var(--ease-editorial)] hover:bg-[#F3E4C6]"
                 >
-                  <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.08em] text-[#363634] uppercase">
-                    <ArrowLeftIcon className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none" />
-                    <span>PREVIOUS DOSSIER ({prevProject.indexNumber})</span>
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.07em] text-[#5E4A6C] uppercase">
+                    <ArrowLeftIcon className="h-3.5 w-3.5 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[var(--ease-editorial)] motion-safe:group-hover:-translate-x-0.5" />
+                    <span>Previous Dossier ({prevProject.indexNumber})</span>
                   </div>
-                  <div className="mt-1 font-display text-[1.15rem] font-semibold text-[#0D0D0D]">
+                  <div className="mt-1 font-display text-[1.15rem] font-bold text-[#241418]">
                     {prevProject.title}
                   </div>
                 </Link>
               ) : (
                 <Link
                   href="/projects"
-                  className="ink-embedded group block border border-[#0D0D0D] p-4 transition-colors hover:bg-[#0D0D0D]/[0.045]"
+                  className="cartoon-panel group block p-5 transition-colors duration-150 ease-[var(--ease-editorial)] hover:bg-[#F3E4C6]"
                 >
-                  <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.08em] text-[#363634] uppercase">
-                    <ArrowLeftIcon className="h-3.5 w-3.5" />
-                    <span>ARCHIVE INDEX</span>
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.07em] text-[#5E4A6C] uppercase">
+                    <ArrowLeftIcon className="h-3.5 w-3.5 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[var(--ease-editorial)] motion-safe:group-hover:-translate-x-0.5" />
+                    <span>Archive Index</span>
                   </div>
-                  <div className="mt-1 font-display text-[1.15rem] font-semibold text-[#0D0D0D]">
-                    Back to Complete Systems Index
+                  <div className="mt-1 font-display text-[1.15rem] font-bold text-[#241418]">
+                    Back to All Repositories
                   </div>
                 </Link>
               )}
@@ -310,26 +304,26 @@ export default async function ProjectDossierPage({
               {nextProject ? (
                 <Link
                   href={`/projects/${nextProject.slug}`}
-                  className="ink-embedded group block border border-[#0D0D0D] p-4 text-left transition-colors hover:bg-[#0D0D0D]/[0.045] sm:text-right"
+                  className="cartoon-panel group block p-5 text-left transition-colors duration-150 ease-[var(--ease-editorial)] hover:bg-[#F3E4C6] sm:text-right"
                 >
-                  <div className="flex items-center justify-start gap-1.5 font-mono text-[11px] tracking-[0.08em] text-[#363634] uppercase sm:justify-end">
-                    <span>NEXT DOSSIER ({nextProject.indexNumber})</span>
-                    <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none" />
+                  <div className="flex items-center justify-start gap-1.5 font-mono text-[11px] font-semibold tracking-[0.07em] text-[#5E4A6C] uppercase sm:justify-end">
+                    <span>Next Dossier ({nextProject.indexNumber})</span>
+                    <ArrowRightIcon className="h-3.5 w-3.5 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[var(--ease-editorial)] motion-safe:group-hover:translate-x-0.5" />
                   </div>
-                  <div className="mt-1 font-display text-[1.15rem] font-semibold text-[#0D0D0D]">
+                  <div className="mt-1 font-display text-[1.15rem] font-bold text-[#241418]">
                     {nextProject.title}
                   </div>
                 </Link>
               ) : (
                 <Link
                   href="/#contact"
-                  className="ink-button group flex h-full flex-col justify-center p-4 text-left sm:items-end sm:text-right"
+                  className="gold-button group flex h-full flex-col justify-center p-5 text-left sm:items-end sm:text-right"
                 >
-                  <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.08em] uppercase">
-                    <span>INQUIRE ABOUT THIS WORK</span>
-                    <ArrowRightIcon className="h-3.5 w-3.5" />
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-[0.07em] uppercase">
+                    <span>Get In Touch</span>
+                    <ArrowRightIcon className="h-3.5 w-3.5 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[var(--ease-editorial)] motion-safe:group-hover:translate-x-0.5" />
                   </div>
-                  <div className="mt-1 font-display text-[1.15rem] font-semibold">
+                  <div className="mt-1 font-display text-[1.15rem] font-bold">
                     Discuss Architecture &amp; Roles
                   </div>
                 </Link>
@@ -339,13 +333,13 @@ export default async function ProjectDossierPage({
         </nav>
       </main>
 
-      <footer className="ink-embedded mx-auto max-w-[1360px] px-5 pb-10 sm:px-8 lg:px-12">
-        <div className="flex flex-col gap-3 border-t border-b border-[#0D0D0D] py-4 text-[12px] text-[#1B1B1A] sm:flex-row sm:items-center sm:justify-between">
-          <div className="font-mono text-[11px] tracking-[0.06em] text-[#0D0D0D] uppercase">
-            {PORTFOLIO_PROFILE.mastheadBrand} / {PORTFOLIO_PROFILE.mastheadPublication} · CASE DOSSIER {project.indexNumber}
+      <footer className="border-t-2 border-[#241418] bg-[#241418] text-[#FBF2DE]">
+        <div className="mx-auto flex max-w-[1360px] flex-col gap-3 px-5 py-4 text-[12px] sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+          <div className="font-mono text-[11px] tracking-[0.06em] text-[#FAA85F] uppercase">
+            {PORTFOLIO_PROFILE.brandName} · DOSSIER {project.indexNumber}
           </div>
-          <span className="text-[12px] text-[#363634]">
-            {PORTFOLIO_PROFILE.projectsNotice}
+          <span className="text-[12px] text-[#FBF2DE]/85">
+            {PORTFOLIO_PROFILE.editableProfileNotice}
           </span>
         </div>
       </footer>
