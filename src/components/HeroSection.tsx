@@ -1,4 +1,3 @@
-import Image from "next/image";
 import React from "react";
 import { PORTFOLIO_PROFILE } from "@/data/portfolio";
 import { ArrowRightIcon } from "./Icons";
@@ -55,25 +54,9 @@ export function HeroSection() {
         </div>
 
         <aside
-          aria-label="Systems architecture figure and stack specification summary"
+          aria-label="Systems architecture stack specification summary"
           className="ink-embedded border border-[#0D0D0D] bg-transparent lg:col-span-5"
         >
-          <figure className="border-b border-[#0D0D0D] bg-transparent px-4 pt-4 pb-2.5 sm:px-5">
-            <div className="overflow-hidden">
-              <Image
-                src="/plates/fig-01-routing-loop.png"
-                alt="Black-ink technical engraving showing Input flowing through Router, Guard, Vector DB, Eval, and Output with routing and evaluation feedback loops."
-                width={1364}
-                height={604}
-                priority
-                className="h-auto w-full mix-blend-multiply"
-              />
-            </div>
-            <figcaption className="mt-2.5 text-center font-mono text-[11px] tracking-[0.08em] text-[#1B1B1A]">
-              {PORTFOLIO_PROFILE.plateFigureCaption}
-            </figcaption>
-          </figure>
-
           <div className="border-b border-[#0D0D0D] bg-[#0D0D0D]/[0.075] px-4 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-[#0D0D0D] uppercase">
             {PORTFOLIO_PROFILE.stackFocusTitle}
           </div>

@@ -34,10 +34,6 @@ html {
 
 body {
   background-color: var(--paper);
-  background-image: url("/textures/newspaper-texture.jpeg");
-  background-repeat: repeat;
-  background-size: 580px auto;
-  background-position: top left;
   color: var(--ink);
   font-family: var(--font-sans);
   caret-color: var(--ink);
@@ -46,10 +42,6 @@ body {
 
 .paper-sticky-surface {
   background-color: var(--paper);
-  background-image: url("/textures/newspaper-texture.jpeg");
-  background-repeat: repeat;
-  background-size: 580px auto;
-  background-position: top left;
 }
 
 /* Embeds black-ink typography, rules, and plates into the paper fibers underneath */
