@@ -36,6 +36,25 @@ yarn-error.log*
 # vercel
 .vercel
 
+# turbo & playwright
+/.turbo/
+/test-results/
+/playwright-report/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design review, unslop & scratch artifacts
+/.impeccable/review/
+/.impeccable/mocks/
+/unslop/
+/unslop-story/
+unslop-story.mp4
+
+# editors & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
