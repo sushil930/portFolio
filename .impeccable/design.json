@@ -218,7 +218,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Western Rye nameplate reserved exclusively for the Hero H1 (clamp(2.5rem, 5vw, 4.5rem))."
+        "purpose": "Western Rye nameplate reserved exclusively for the Hero H1 (clamp(3.15rem, 8.2vw, 6rem))."
       },
       "headline": {
         "displayName": "Headline",
@@ -226,7 +226,7 @@
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Zilla Slab 600 project card H3 titles (1.35rem–1.85rem), card/dossier headers (1.15rem–1.4rem), Hero role title (1.25rem–1.5rem), and 17px header wordmark."
+        "purpose": "Zilla Slab 600 project card H3 titles (1.35rem–1.85rem), card/dossier headers (1.15rem–1.4rem), Hero role title (1.35rem–1.75rem), and 17px header wordmark."
       },
       "body": {
         "displayName": "Body",
@@ -352,7 +352,7 @@
   ],
   "narrative": {
     "northStar": "Desert Mesa Cartoon Broadsheet",
-    "overview": "This visual system frames Sushil Patel's (@sushil930) AI Full-Stack Developer portfolio inside an illustrated Desert Mesa Cartoon world anchored directly by public/Golden Desert Mesa Sunset-herobackground.png. Every view sits on Sun-Bleached Parchment (#FBF2DE) and Parchment Wash (#F3E4C6) surfaces framed by crisp 2px Cartoon Ink Espresso (#241418) primary outlines and quiet 1px internal hairlines, punctuated by Dusk Mesa Plum (#5E4A6C), Terracotta Canyon Clay (#CD7F64), and Desert Gold (#FAA85F) primary actions.\n\nA sticky 56px Dusk Plum header anchors navigation above the full-bleed sunset hero, placing a single left-aligned editorial lockup (Sushil Patel in Rye, AI Full-Stack Developer, location, thesis, and strictly two 44px CTAs) in the upper-left twilight dusk glow so the right clouds, setting sun, twin mesas, cacti, and foreground dunes remain unobstructed. Across Selected Projects, Skills, About Me, Get In Touch, /projects, and /projects/[slug], hierarchy stays calm with 600-weight Zilla Slab headings, sentence-case Public Sans controls, 12px+ tabular JetBrains Mono metadata, unified 1.5px stroke icons, and 150ms–180ms cubic-bezier(0.22, 1, 0.36, 1) transitions with reduced-motion and print support.",
+    "overview": "This visual system frames Sushil Patel's (@sushil930) AI Full-Stack Developer portfolio inside an illustrated Desert Mesa Cartoon world anchored directly by public/Golden Desert Mesa Sunset-herobackground.png. Every view sits on Sun-Bleached Parchment (#FBF2DE) and Parchment Wash (#F3E4C6) surfaces framed by crisp 2px Cartoon Ink Espresso (#241418) primary outlines and quiet 1px internal hairlines, punctuated by Dusk Mesa Plum (#5E4A6C), Terracotta Canyon Clay (#CD7F64), and Desert Gold (#FAA85F) primary actions.\n\nA sticky 56px Dusk Plum header anchors navigation above the full-bleed sunset hero, splitting a monumental top Rye display header (Sushil Patel up to 6rem) and #FAA85F role row cleanly across the open sunset sky, left setting sun, and twin mesas above a lower hairline rail carrying the thesis and strictly two 44px CTAs. Across Selected Projects, Skills, About Me, Get In Touch, /projects, and /projects/[slug], hierarchy stays calm with 600-weight Zilla Slab headings, sentence-case Public Sans controls, 12px+ tabular JetBrains Mono metadata, unified 1.5px stroke icons, and 150ms–180ms cubic-bezier(0.22, 1, 0.36, 1) transitions with reduced-motion and print support.",
     "keyCharacteristics": [
       "Warm five-register Desert Mesa palette (#FAA85F, #5E4A6C, #CD7F64, #FBF2DE, #241418) extracted from the hero mesa sunset illustration",
       "Flat 2px solid #241418 primary frames paired with quiet rgba(36, 20, 24, 0.2) tag hairlines on a strict 4px spacing grid",

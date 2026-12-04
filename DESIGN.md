@@ -19,9 +19,9 @@ colors:
 typography:
   display:
     fontFamily: "Rye, Georgia, serif"
-    fontSize: "4.5rem"
+    fontSize: "6rem"
     fontWeight: 400
-    lineHeight: 1.02
+    lineHeight: 0.94
     letterSpacing: "0.01em"
   headline:
     fontFamily: "Zilla Slab, Georgia, serif"
@@ -146,7 +146,7 @@ components:
 
 This visual system frames Sushil Patel's (`@sushil930`) AI Full-Stack Developer portfolio inside an illustrated Desert Mesa Cartoon world anchored directly by `public/Golden Desert Mesa Sunset-herobackground.png`. Rather than generic dark-mode SaaS cards or floating drop shadows, the system grounds every view in Sun-Bleached Parchment (`#FBF2DE`) and Parchment Wash (`#F3E4C6`) surfaces enclosed by crisp `2px` Cartoon Ink Espresso (`#241418`) outlines, punctuated by Dusk Mesa Plum (`#5E4A6C`), Terracotta Canyon Clay (`#CD7F64`), and Desert Gold (`#FAA85F`) interactive accents.
 
-A sticky `56px` Dusk Plum header anchors navigation above the full-bleed sunset hero, structured like an editorial brand stage: a top-left `Rye` display nameplate (`SUSHIL PATEL`) and `#FAA85F` role lockup sit inside a Dusk Plum twilight corner feather while the middle desert sky, peach clouds, left setting sun, twin mesas, and cacti remain wide open above an unboxed hairline-ruled lower horizon action rail. Across `Selected Projects`, `Skills`, `About Me`, `Get In Touch`, `/projects`, and `/projects/[slug]`, structural hierarchy relies on flat `2px` ink borders, full-bleed Dusk Plum and Terracotta header bands, `16` palette-matched custom tech emblems, and restrained editorial motion (`cubic-bezier(0.16, 1, 0.3, 1)` at `140ms`–`240ms`) with full `prefers-reduced-motion` and `@media print` fallbacks.
+A sticky `56px` Dusk Plum header anchors navigation above the full-bleed sunset hero, splitting a monumental top `Rye` display header (`Sushil Patel` up to `6rem`) and `#FAA85F` role row cleanly across the open sunset sky, left setting sun, and twin mesas above a lower hairline rail carrying the intro thesis and strictly two `44px` CTAs. Across `Selected Projects`, `Skills`, `About Me`, `Get In Touch`, `/projects`, and `/projects/[slug]`, structural hierarchy relies on flat `2px` ink borders, quiet `1px` internal hairlines, full-bleed Dusk Plum and Terracotta header bands, `16` palette-matched custom tech emblems, and restrained editorial motion (`cubic-bezier(0.22, 1, 0.36, 1)` at `150ms`–`180ms`) with full `prefers-reduced-motion` and `@media print` fallbacks.
 
 **Key Characteristics:**
 - Warm five-register Desert Mesa palette (`#FAA85F`, `#5E4A6C`, `#CD7F64`, `#FBF2DE`, `#241418`) extracted directly from the hero mesa sunset illustration
@@ -197,9 +197,9 @@ A warm, daylight-first cartoon palette pulled from twilight mesa purple, canyon 
 **Character:** `Rye` anchors the Hero nameplate with unmistakable illustrated Western personality, `Zilla Slab` carries structured slab-serif engineering authority across sections and dossiers, `Public Sans` keeps prose crisp and neutral, and `JetBrains Mono` organizes stack tags, indices, and controls with mechanical precision.
 
 ### Hierarchy
-- **Display** (`400`, `clamp(2.5rem, 5vw, 4.5rem)`, `1.02` line-height, `0.01em` tracking): Reserved exclusively for the Hero `<h1>` (`Sushil Patel`) in `Rye` over `#FBF2DE` Cream Parchment.
+- **Display** (`400`, `clamp(3.15rem, 8.2vw, 6rem)`, `0.94` line-height, `0.01em` tracking): Reserved exclusively for the Hero `<h1>` (`Sushil Patel`) in `Rye` over `#FBF2DE` Cream Parchment.
 - **Headline** (`600`, `1.75rem` mobile / `2.25rem` `sm+` for home section `<h2>` headings; `2.2rem`–`3.4rem` at `1.08` line-height and `-0.02em` tracking for `/projects` and `/projects/[slug]` `<h1>` headings): `Zilla Slab` primary anchors across sections and secondary routes.
-- **Title** (`600`, `1.5rem`–`1.85rem` lead project titles / `1.35rem` secondary project cards / `1.25rem`–`1.5rem` Hero role title / `1.15rem`–`1.4rem` card & dossier headers / `17px` masthead wordmark, `1.18`–`1.2` line-height, `-0.01em` tracking): `Zilla Slab` titles.
+- **Title** (`600`, `1.5rem`–`1.85rem` lead project titles / `1.35rem` secondary project cards / `1.35rem`–`1.75rem` Hero role title / `1.15rem`–`1.4rem` card & dossier headers / `17px` masthead wordmark, `1.18`–`1.2` line-height, `-0.01em` tracking): `Zilla Slab` titles.
 - **Body** (`400`–`500`, `0.9375rem` (`15px`) default project summaries, `16px` (`1.6`–`1.68` line-height) Hero intro and `About Me` prose, `14px` (`500`) skill names and form values, `14px` pipeline/drawer copy): `Public Sans` constrained to `48ch`–`66ch` reading widths.
 - **Label** (`400`–`500`, `0.75rem` (`12px`) standard floor across metadata, stack tags, pipeline steps, and form labels; `13px`–`14px` `Public Sans` controls on buttons, nav links, and filter pills, sentence case with `.tabular-nums`): `JetBrains Mono` technical metadata.
 
@@ -213,7 +213,7 @@ A warm, daylight-first cartoon palette pulled from twilight mesa purple, canyon 
 Content spans a centered `1360px` maximum width (`max-w-[1360px]`) with responsive horizontal gutters (`24px` mobile, `32px` at `640px`, `48px` at `1024px`) and vertical section rhythm of `64px` (`py-16`) on mobile and `80px` (`lg:py-20`) on desktop anchored to a strict `4px` spacing grid. A sticky `56px` (`h-14`) Dusk Plum header sits at `z-40` paired with `scroll-padding-top: 4.5rem` (`72px`) on `<html>` so anchor scrolling clears the masthead cleanly.
 
 Sections follow a strict top-to-bottom story on `/` and a matching `12`-column CSS Grid (`lg:grid-cols-12`) across complex modules:
-- **Hero Intro (`#hero`):** Full-bleed illustrated desert stage (`min-h-[580px]`, `lg:h-[calc(100svh-3.5rem)] lg:min-h-[620px] lg:max-h-[780px]`) placing one cohesive left-aligned editorial lockup (`max-w-[560px]` holding `Rye` `<h1>`, `AI Full-Stack Developer` + location, thesis paragraph, and strictly two `44px` actions: `Explore projects` and `Get in touch`) in the upper-left optical sky zone so the right clouds, setting sun, twin mesas, cacti, and desert dunes remain wide open above a `12px` (`h-3`) `#CD7F64` Terracotta horizon bar.
+- **Hero Intro (`#hero`):** Full-bleed illustrated desert stage (`min-h-[620px]`, `lg:h-[calc(100svh-3.5rem)] lg:min-h-[640px] lg:max-h-[820px]`) splitting a wide monumental `Rye` `<h1>` (`max-w-[1120px]`) and role row at top from a bottom `border-t border-[#FBF2DE]/25` hairline rail (`lg:col-span-6` intro thesis left, `lg:col-span-6` strictly two `44px` actions right), leaving the sunset sky, left setting sun, twin mesas, cacti, and desert floor open across the center above a `12px` (`h-3`) `#CD7F64` Terracotta horizon bar.
 - **Selected Projects (`#projects`):** Lead featured repository renders a `6/6` split (`lg:col-span-6` narrative left, `lg:col-span-6` `2×2` Execution Pipeline grid right inside one `.cartoon-panel`), followed by a `3`-column grid (`lg:grid-cols-3`, `2` cols when filtered to 2 items) of remaining featured cards and a full-width Dusk Plum archive callout bar.
 - **Skills (`#skills`):** Full-bleed `#F3E4C6` Parchment Wash band bounded top and bottom by `2px solid #241418` borders, displaying 16 uniform tiles (`12px` radius, hairline `rgba(36, 20, 24, 0.25)` borders) in a `2` (`default`) → `4` (`sm`/`lg`) → `8` (`xl`) column grid containing only logos and names.
 - **About Me (`#about`):** Balanced `6/6` split (`gap-8 lg:gap-10`) pairing bio narrative and quiet `#F3E4C6` summary tags left with a Terracotta-header `Education` `.cartoon-panel` right.
@@ -226,7 +226,7 @@ Sections follow a strict top-to-bottom story on `/` and a matching `12`-column C
 All structural surfaces, cards, buttons, chips, inputs, and sticky navigation panels sit completely flat (`box-shadow: none`) without ambient or hard offset box-shadows. Depth and spatial hierarchy rely on cartoon ink linework and color-blocked contrast:
 - **Section & Stage Boundaries:** Full-width `2px solid #241418` borders and the `12px` `#CD7F64` Terracotta horizon strip cleanly slice major thematic bands (`Hero`, `Skills`, `Get In Touch`, `Footer`).
 - **Tonal Surface Layering:** Primary content cards lift off `#FBF2DE` via `2px` `#241418` outlines (`cartoon-panel`), inset blocks shift to `#F3E4C6` Parchment Wash (`cartoon-panel-wash`, pipeline grids, expanded notes drawers, Skill band), compact tags and nested elements recede into `1px` `rgba(36, 20, 24, 0.15)`–`0.2` hairlines, and card header bars saturate into `#5E4A6C` Dusk Plum or `#CD7F64` Terracotta.
-- **Directional Hero Scrim:** `HeroSection` pairs an asymmetric Dusk Plum upper-left elliptical glow (`radial-gradient` from `rgba(43,29,51,0.92)` → `rgba(68,50,82,0.8)` → `transparent`) with a subtle `h-16` bottom dune mask (`rgba(36,20,24,0.25)` → `transparent`) so Hero brand copy meets AAA contrast while preserving the right sky, sun, mesas, and desert floor.
+- **Directional Hero Scrim:** `HeroSection` pairs a full-width top Dusk Plum atmospheric gradient (`linear-gradient(to bottom, rgba(43,29,51,0.9), rgba(68,50,82,0.72) 54%, transparent)`) with a bottom espresso ground fade (`linear-gradient(to top, rgba(36,20,24,0.92), rgba(36,20,24,0.72) 54%, transparent)`) so top display lettering and lower thesis/actions meet AAA contrast while keeping the center sky, sun, mesas, and cacti clear.
 
 ### Named Rules
 **The Flat Cartoon Framing Rule.** Convey containment and elevation exclusively through `2px solid #241418` outer borders, quiet inner hairlines, and tonal fills (`#FBF2DE`, `#F3E4C6`, `#5E4A6C`, `#CD7F64`); keep structural cards, panels, buttons, and inputs free of `box-shadow`.
