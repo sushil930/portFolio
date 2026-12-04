@@ -29,20 +29,20 @@ export default function ProjectsPage() {
       </main>
 
       <footer className="border-t-2 border-[#241418] bg-[#241418] text-[#FBF2DE]">
-        <div className="mx-auto flex max-w-[1360px] flex-col gap-3 px-5 py-4 text-[12px] sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
-          <div className="font-mono text-[11px] tracking-[0.06em] text-[#FAA85F] uppercase">
-            {PORTFOLIO_PROFILE.brandName} · PROJECTS ARCHIVE
+        <div className="mx-auto flex max-w-[1360px] flex-col gap-3 px-6 py-4 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+          <div className="font-mono text-xs text-[#FAA85F]">
+            {PORTFOLIO_PROFILE.brandName} · Projects archive
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <span className="text-[12px] text-[#FBF2DE]/85">
+            <span className="text-xs text-[#FBF2DE]/85">
               {PORTFOLIO_PROFILE.editableProfileNotice}
             </span>
             <Link
               href="/"
-              className="focus-light editorial-link inline-flex shrink-0 items-center gap-1 font-mono text-[11px] tracking-[0.07em] text-[#FBF2DE] uppercase"
+              className="focus-light editorial-link group inline-flex shrink-0 items-center gap-1 font-mono text-xs text-[#FBF2DE]"
             >
-              <ArrowLeftIcon className="h-3.5 w-3.5" />
-              <span>Return Home</span>
+              <ArrowLeftIcon className="h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[var(--ease-editorial)] motion-safe:group-hover:-translate-x-0.5" />
+              <span>Return home</span>
             </Link>
           </div>
         </div>

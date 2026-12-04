@@ -14,7 +14,7 @@
   --terracotta-deep: #B1655F;
   --ink-espresso: #241418;
   --ink-umber: #4E3335;
-  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
@@ -54,8 +54,8 @@ body {
 }
 
 ::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -111,7 +111,7 @@ select:focus-visible {
   color: var(--ink-espresso);
   border: 2px solid var(--ink-espresso);
   border-radius: 8px;
-  transition: background-color 150ms var(--ease-editorial);
+  transition: background-color 150ms var(--ease-editorial), transform 150ms var(--ease-editorial);
 }
 
 .gold-button:hover {
@@ -120,6 +120,7 @@ select:focus-visible {
 
 .gold-button:active {
   background-color: var(--desert-gold-active);
+  transform: scale(0.98);
 }
 
 .plum-button {
@@ -127,7 +128,7 @@ select:focus-visible {
   color: var(--parchment);
   border: 2px solid var(--ink-espresso);
   border-radius: 8px;
-  transition: background-color 150ms var(--ease-editorial), color 150ms var(--ease-editorial);
+  transition: background-color 150ms var(--ease-editorial), color 150ms var(--ease-editorial), transform 150ms var(--ease-editorial);
 }
 
 .plum-button:hover {
@@ -136,6 +137,7 @@ select:focus-visible {
 
 .plum-button:active {
   background-color: var(--dusk-plum-active);
+  transform: scale(0.98);
 }
 
 .parchment-button {
@@ -143,7 +145,7 @@ select:focus-visible {
   color: var(--ink-espresso);
   border: 2px solid var(--ink-espresso);
   border-radius: 8px;
-  transition: background-color 150ms var(--ease-editorial);
+  transition: background-color 150ms var(--ease-editorial), transform 150ms var(--ease-editorial);
 }
 
 .parchment-button:hover {
@@ -152,13 +154,14 @@ select:focus-visible {
 
 .parchment-button:active {
   background-color: #EAD7B0;
+  transform: scale(0.98);
 }
 
 .editorial-link {
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
-  transition: opacity 140ms var(--ease-editorial);
+  transition: opacity 150ms var(--ease-editorial);
 }
 
 .editorial-link:hover {
@@ -168,7 +171,7 @@ select:focus-visible {
 @keyframes receiptSettle {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -186,36 +189,30 @@ select:focus-visible {
 }
 
 .receipt-enter {
-  animation: receiptSettle 220ms var(--ease-editorial) both;
+  animation: receiptSettle 180ms var(--ease-editorial) both;
 }
 
-.accordion-grid {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition: grid-template-rows 180ms var(--ease-editorial), visibility 0s linear 180ms;
-}
-
-.accordion-grid[data-open="true"] {
-  grid-template-rows: 1fr;
-  visibility: visible;
-  transition: grid-template-rows 240ms var(--ease-editorial), visibility 0s linear 0s;
-}
-
-.accordion-inner {
-  overflow: hidden;
+.drawer-enter {
+  animation: receiptSettle 180ms var(--ease-editorial) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .receipt-enter {
-    animation: receiptFadeOnly 150ms ease-out both;
+  .gold-button,
+  .plum-button,
+  .parchment-button {
+    transition: background-color 150ms var(--ease-editorial);
   }
-  .accordion-grid,
-  .accordion-grid[data-open="true"] {
-    transition: none;
+  .gold-button:active,
+  .plum-button:active,
+  .parchment-button:active {
+    transform: none;
+  }
+  .receipt-enter,
+  .drawer-enter {
+    animation: receiptFadeOnly 150ms ease-out both;
   }
 }
 

@@ -218,61 +218,46 @@
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Western Rye nameplate reserved exclusively for the Hero H1 (2rem mobile, 3.35rem sm, 4.1rem lg)."
+        "purpose": "Western Rye nameplate reserved exclusively for the Hero H1 (clamp(2.5rem, 5vw, 4.5rem))."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Zilla Slab structural anchors for home section H2 headings (1.9rem–2.25rem) and archive/dossier H1 pages (2.2rem–3.4rem)."
+        "purpose": "Zilla Slab 600 anchors for home section H2 headings (1.75rem–2.25rem) and archive/dossier H1 pages (2.2rem–3.4rem)."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Zilla Slab project card H3 titles (1.35rem–1.85rem), card/dossier/availability sub-headers (1.15rem–1.4rem), Hero role badge (1rem–1.15rem), and 15px header wordmark."
+        "purpose": "Zilla Slab 600 project card H3 titles (1.35rem–1.85rem), card/dossier headers (1.15rem–1.4rem), Hero role title (1.25rem–1.5rem), and 17px header wordmark."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Public Sans prose (15px–16px), Hero intro lead (15px–15.5px), 14px skill labels and form inputs, and 13px–13.5px pipeline/drawer copy."
+        "purpose": "Public Sans prose (15px–16px), Hero intro lead (16px), 13px–14px controls, 14px skill labels and inputs, and 14px pipeline/drawer copy."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "JetBrains Mono (11px standard floor up to 12px) for navigation links, buttons, filter chips, stack badges, pipeline headers, form labels, and footer notices with tabular numerals."
+        "purpose": "JetBrains Mono (12px sentence-case floor) for stack badges, pipeline steps, form labels, and footer notices with tabular numerals."
       }
     },
     "shadows": [],
     "motion": [
       {
         "name": "ease-editorial",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Primary deceleration curve (--ease-editorial) across buttons, links, drawers, and receipt reveals."
-      },
-      {
-        "name": "duration-link",
-        "value": "140ms",
-        "purpose": "Opacity transition on .editorial-link hover."
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Single deceleration curve (--ease-editorial) across buttons, links, drawers, and receipt reveals."
       },
       {
         "name": "duration-control",
         "value": "150ms",
-        "purpose": "Background/color transitions on .gold-button, .plum-button, .parchment-button, nav links, and motion-safe arrow hover shifts."
+        "purpose": "Background/color/opacity transitions and scale(0.98) active press feedback across buttons, nav links, filters, and motion-safe arrow shifts."
       },
       {
-        "name": "duration-accordion-close",
+        "name": "duration-enter",
         "value": "180ms",
-        "purpose": "CSS grid row collapse timing (.accordion-grid)."
-      },
-      {
-        "name": "duration-receipt",
-        "value": "220ms",
-        "purpose": "Contact dispatch receipt reveal (receiptSettle: opacity 0 to 1, translateY 4px to 0)."
-      },
-      {
-        "name": "duration-accordion-open",
-        "value": "240ms",
-        "purpose": "CSS grid row expansion timing (.accordion-grid[data-open=\"true\"])."
+        "purpose": "Contact dispatch receipt (.receipt-enter) and Architecture notes drawer (.drawer-enter) reveal using opacity and translateY."
       },
       {
         "name": "reduced-motion",
         "value": "prefers-reduced-motion: reduce",
-        "purpose": "Disables smooth scroll and accordion transitions, replaces receiptSettle with 150ms receiptFadeOnly, and suppresses motion-safe directional nudges."
+        "purpose": "Disables smooth scroll, button active scaling, and motion-safe arrow shifts, switching .receipt-enter and .drawer-enter to 150ms opacity-only fade."
       }
     ],
     "breakpoints": [
@@ -367,54 +352,54 @@
   ],
   "narrative": {
     "northStar": "Desert Mesa Cartoon Broadsheet",
-    "overview": "This visual system frames Sushil Patel's (@sushil930) AI Full-Stack Developer portfolio inside an illustrated Desert Mesa Cartoon world anchored directly by public/Golden Desert Mesa Sunset-herobackground.png. Rather than generic dark-mode SaaS cards or floating drop shadows, the system grounds every view in Sun-Bleached Parchment (#FBF2DE) and Parchment Wash (#F3E4C6) surfaces enclosed by crisp 2px Cartoon Ink Espresso (#241418) outlines, punctuated by Dusk Mesa Plum (#5E4A6C), Terracotta Canyon Clay (#CD7F64), and Desert Gold (#FAA85F) interactive accents.\n\nA sticky 56px Dusk Plum header anchors navigation above the full-bleed sunset hero, keeping the illustrated twilight sky, peach clouds, left setting sun, and twin mesas completely open above a grounded 12-column Parchment and Dusk Plum broadsheet plinth (#241418 Rye display nameplate SUSHIL PATEL, Desert Gold role badge, intro prose, and CTA stack). Across Selected Projects, Skills, About Me, Get In Touch, /projects, and /projects/[slug], structural hierarchy relies on flat 2px ink borders, full-bleed Dusk Plum and Terracotta header bands, 16 palette-matched custom tech emblems, and restrained editorial motion (cubic-bezier(0.16, 1, 0.3, 1) at 140ms–240ms) with full prefers-reduced-motion and @media print fallbacks.",
+    "overview": "This visual system frames Sushil Patel's (@sushil930) AI Full-Stack Developer portfolio inside an illustrated Desert Mesa Cartoon world anchored directly by public/Golden Desert Mesa Sunset-herobackground.png. Every view sits on Sun-Bleached Parchment (#FBF2DE) and Parchment Wash (#F3E4C6) surfaces framed by crisp 2px Cartoon Ink Espresso (#241418) primary outlines and quiet 1px internal hairlines, punctuated by Dusk Mesa Plum (#5E4A6C), Terracotta Canyon Clay (#CD7F64), and Desert Gold (#FAA85F) primary actions.\n\nA sticky 56px Dusk Plum header anchors navigation above the full-bleed sunset hero, placing a single left-aligned editorial lockup (Sushil Patel in Rye, AI Full-Stack Developer, location, thesis, and strictly two 44px CTAs) in the upper-left twilight dusk glow so the right clouds, setting sun, twin mesas, cacti, and foreground dunes remain unobstructed. Across Selected Projects, Skills, About Me, Get In Touch, /projects, and /projects/[slug], hierarchy stays calm with 600-weight Zilla Slab headings, sentence-case Public Sans controls, 12px+ tabular JetBrains Mono metadata, unified 1.5px stroke icons, and 150ms–180ms cubic-bezier(0.22, 1, 0.36, 1) transitions with reduced-motion and print support.",
     "keyCharacteristics": [
-      "Warm five-register Desert Mesa palette (#FAA85F, #5E4A6C, #CD7F64, #FBF2DE, #241418) extracted directly from the hero mesa sunset illustration",
-      "Flat 2px solid #241418 cartoon ink framing with 6px–12px architectural corners and zero box shadows across panels, buttons, chips, and inputs",
-      "Four-voice typographic system pairing Western Rye hero display, Zilla Slab structural headers, Public Sans engineering prose, and tabular JetBrains Mono metadata",
-      "Full-bleed Dusk Plum (#5E4A6C) and Terracotta (#CD7F64) container bands paired with rgba(36, 20, 24, 0.2) internal table dividers",
-      "Custom 24×24 SVG technology logos colored strictly in the Desert Cartoon palette alongside 16×16 square-capped UI stroke icons",
-      "Accessible contrast pairs (#241418 on #FBF2DE / #FAA85F, #FBF2DE on #5E4A6C / #241418), 2px keyboard focus rings (.focus-light in #FAA85F on dark surfaces), and print normalization"
+      "Warm five-register Desert Mesa palette (#FAA85F, #5E4A6C, #CD7F64, #FBF2DE, #241418) extracted from the hero mesa sunset illustration",
+      "Flat 2px solid #241418 primary frames paired with quiet rgba(36, 20, 24, 0.2) tag hairlines on a strict 4px spacing grid",
+      "Four-voice typographic system pairing Western Rye hero display, Zilla Slab 600 headings, Public Sans prose/controls, and sentence-case tabular JetBrains Mono (>= 12px)",
+      "Full-bleed Dusk Plum (#5E4A6C) and Terracotta (#CD7F64) container bands with rgba(36, 20, 24, 0.15) internal table dividers",
+      "Custom 24×24 SVG technology logos colored strictly in the Desert Cartoon palette alongside uniform 16×16 1.5px-stroke UI icons",
+      "Accessible contrast pairs (#241418 on #FBF2DE / #FAA85F, #FBF2DE on #5E4A6C / #241418), 2px keyboard focus rings, and print normalization"
     ],
     "rules": [
       {
         "name": "The Cartoon Ink Anchor Rule",
-        "body": "Never drop #241418 outlines below 2px on primary interactive controls or .cartoon-panel containers; reserve 1px #241418 borders for compact 6px-radius tags and 15%–25% opacity #241418 rules for internal cell dividers.",
+        "body": "Reserve 2px solid #241418 borders for primary interactive controls and .cartoon-panel containers; keep metadata tags and internal dividers quiet with 1px rgba(36, 20, 24, 0.15)–0.2 hairlines.",
         "section": "colors"
       },
       {
         "name": "The Warm Ground Containment Rule",
-        "body": "Keep reading surfaces on #FBF2DE Parchment or #F3E4C6 Parchment Wash with #241418 text; reserve #5E4A6C Dusk Plum and #241418 Espresso backgrounds strictly for structural headers, section bands, footer chrome, and .plum-button controls paired with #FBF2DE or #FAA85F ink.",
+        "body": "Keep reading surfaces on #FBF2DE Parchment or #F3E4C6 Parchment Wash with #241418 text; reserve #5E4A6C Dusk Plum and #241418 Espresso backgrounds strictly for structural headers, section bands, footer chrome, and .plum-button controls.",
         "section": "colors"
       },
       {
         "name": "The Single-Stage Western Display Rule",
-        "body": "Restrict Rye (font-western) strictly to the Hero <h1> nameplate; never apply Rye to body copy, section headers (<h2>–<h4>), buttons, or badges, where Zilla Slab and JetBrains Mono own readability.",
+        "body": "Restrict Rye (font-western) strictly to the Hero <h1> nameplate; never apply Rye to body copy, section headers, buttons, or badges, where Zilla Slab 600 and Public Sans own readability.",
         "section": "typography"
       },
       {
-        "name": "The 11px Mono Metadata Floor Rule",
-        "body": "Keep JetBrains Mono labels, chips, indices, and navigation links at or above 11px (0.6875rem) with .tabular-nums on every year, step code, and repository count.",
+        "name": "The 12px Sentence-Case Metadata Floor Rule",
+        "body": "Keep JetBrains Mono labels, chips, indices, and metadata at or above 12px (0.75rem) in natural sentence case (zero shouty uppercase tracking) with .tabular-nums on every year, step number, and repository count.",
         "section": "typography"
       },
       {
         "name": "The Flat Cartoon Framing Rule",
-        "body": "Convey containment and elevation exclusively through 2px solid #241418 outlines and tonal fills (#FBF2DE, #F3E4C6, #5E4A6C, #CD7F64); keep structural cards, panels, buttons, and inputs free of box-shadow.",
+        "body": "Convey containment and elevation exclusively through 2px solid #241418 outer outlines, quiet inner hairlines, and tonal fills; keep structural cards, panels, buttons, and inputs free of box-shadow.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do build every surface, band, button, and SVG emblem strictly from the Desert Mesa palette (#FBF2DE, #F3E4C6, #FAA85F, #5E4A6C, #CD7F64, #241418, #4E3335) and their defined hover/active/tint states.",
-      "Do enclose .cartoon-panel, .cartoon-panel-wash, buttons, inputs, and section bands in crisp 2px solid #241418 borders using the 6px / 8px / 10px / 12px radius scale.",
-      "Do keep Rye reserved for the Hero <h1> nameplate, Zilla Slab for structural headings, Public Sans for prose and skill names, and JetBrains Mono (>= 11px, .tabular-nums) for technical metadata and controls.",
+      "Do build every surface, band, button, and SVG emblem strictly from the Desert Mesa palette (#FBF2DE, #F3E4C6, #FAA85F, #5E4A6C, #CD7F64, #241418, #4E3335) and reserve #FAA85F highlights for primary actions and active selections.",
+      "Do enclose primary .cartoon-panel containers and interactive controls in 2px solid #241418 borders while keeping tags, dividers, and skill tiles calm with 1px hairlines on the 4px spacing grid.",
+      "Do keep Rye reserved for the Hero <h1>, Zilla Slab 600 for structural headings, Public Sans for prose/controls/skills, and sentence-case JetBrains Mono (>= 12px, .tabular-nums) for metadata.",
       "Do render the Skills section exclusively as logo+name tiles (2 → 4 → 8 columns) without descriptive blurbs, ratings, or progress bars.",
-      "Do apply .focus-light (#FAA85F 2px focus ring) on dark #5E4A6C/#241418 links, prefers-reduced-motion: reduce overrides on all transitions/animations, and @media print cleanup rules."
+      "Do apply .focus-light (#FAA85F 2px focus ring) on dark links, prefers-reduced-motion overrides on transitions/animations, and @media print cleanup rules."
     ],
     "donts": [
-      "Don't add box shadows (box-shadow) to cards, buttons, inputs, or nav bars; keep every panel flat with 2px ink outlines.",
-      "Don't paint generic dark-mode neon gradients, off-palette status greens/reds, or untinted cool-gray backgrounds over the warm parchment and mesa system.",
-      "Don't overlay heavy dark gradient scrims over the twilight sky or block the Hero setting sun and twin mesas; anchor Hero typography inside its grounded Parchment and Dusk Plum broadsheet plinth below the open vista.",
-      "Don't invent eyebrow kickers above section headings (Selected Projects, Skills, About Me, Get In Touch) or drop metadata typography below 11px."
+      "Don't add box shadows (box-shadow) to cards, buttons, inputs, or nav bars; keep every panel flat with ink outlines.",
+      "Don't use shouty all-caps tracked labels, weights 700+, trailing periods on short headings/subheads, or off-grid px values outside 4px multiples.",
+      "Don't overload the Hero with >2 CTAs or cover the right sunset mesas, sun, and desert dunes; keep Hero text grouped cleanly in the upper-left optical zone.",
+      "Don't invent eyebrow kickers above section headings or animate layout properties (width, height, grid-template-rows)."
     ]
   }
 }

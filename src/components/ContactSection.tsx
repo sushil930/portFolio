@@ -152,39 +152,39 @@ export function ContactSection() {
       aria-labelledby="contact-heading"
       className="border-t-2 border-[#241418] bg-[#5E4A6C] text-[#FBF2DE]"
     >
-      <div className="mx-auto max-w-[1360px] px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
+      <div className="mx-auto max-w-[1360px] px-6 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
           <h2
             id="contact-heading"
-            className="font-display text-[1.9rem] font-bold tracking-[-0.015em] text-[#FBF2DE] sm:text-[2.25rem]"
+            className="font-display text-[1.75rem] font-semibold tracking-[-0.01em] text-[#FBF2DE] sm:text-[2.25rem]"
           >
-            Get In Touch
+            Get in Touch
           </h2>
-          <p className="font-mono text-[11.5px] font-medium tracking-[0.06em] text-[#FBF2DE] uppercase">
+          <p className="font-mono text-xs font-medium text-[#FBF2DE]">
             {CONTACT_CONFIG.location}
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
-          <div className="space-y-5 lg:col-span-5">
-            <div className="cartoon-panel p-5 text-[#241418]">
-              <h3 className="font-display text-[1.25rem] leading-snug font-bold text-[#241418]">
+          <div className="space-y-4 lg:col-span-5">
+            <div className="cartoon-panel p-6 text-[#241418]">
+              <h3 className="font-display text-[1.25rem] leading-snug font-semibold text-[#241418]">
                 {CONTACT_CONFIG.availability}
               </h3>
 
-              <div className="mt-4 border-t-2 border-[#241418]/15 pt-4">
-                <div className="font-mono text-[11px] font-semibold tracking-[0.07em] text-[#4E3335] uppercase">
-                  Direct Email
+              <div className="mt-4 border-t border-[#241418]/15 pt-4">
+                <div className="font-mono text-xs font-medium text-[#4E3335]">
+                  Direct email
                 </div>
-                <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <a
                       href={`mailto:${CONTACT_CONFIG.email}`}
-                      className="editorial-link font-mono text-[13.5px] font-semibold text-[#241418]"
+                      className="editorial-link font-mono text-[14px] font-medium text-[#241418]"
                     >
                       {CONTACT_CONFIG.email}
                     </a>
-                    <div className="mt-0.5 font-mono text-[10.5px] text-[#4E3335]">
+                    <div className="mt-1 font-sans text-xs text-[#4E3335]">
                       {CONTACT_CONFIG.emailNote}
                     </div>
                   </div>
@@ -193,16 +193,16 @@ export function ContactSection() {
                     data-no-print
                     onClick={handleCopyEmail}
                     aria-live="polite"
-                    className="parchment-button inline-flex min-w-[92px] items-center justify-center gap-1.5 px-3 py-1.5 font-mono text-[11px] font-semibold tracking-[0.06em] uppercase"
+                    className="parchment-button inline-flex h-9 min-w-[92px] items-center justify-center gap-2 px-3 text-[13px] font-medium"
                   >
                     {copied ? (
                       <>
-                        <CheckIcon className="h-3.5 w-3.5" />
+                        <CheckIcon />
                         <span>Copied</span>
                       </>
                     ) : (
                       <>
-                        <CopyIcon className="h-3.5 w-3.5" />
+                        <CopyIcon />
                         <span>Copy</span>
                       </>
                     )}
@@ -212,24 +212,24 @@ export function ContactSection() {
             </div>
 
             <div className="cartoon-panel overflow-hidden text-[#241418]">
-              <ul className="divide-y-2 divide-[#241418]/15">
+              <ul className="divide-y divide-[#241418]/15">
                 {CONTACT_CONFIG.links.map((item) => (
                   <li key={item.label}>
                     <a
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex items-center justify-between px-5 py-3.5 transition-colors duration-150 ease-[var(--ease-editorial)] hover:bg-[#F3E4C6]"
+                      className="group flex items-center justify-between px-6 py-4 transition-colors duration-150 ease-[var(--ease-editorial)] hover:bg-[#F3E4C6]"
                     >
                       <div>
-                        <div className="text-[14.5px] font-semibold text-[#241418]">
+                        <div className="text-[15px] font-medium text-[#241418]">
                           {item.label}
                         </div>
-                        <div className="font-mono text-[11.5px] text-[#4E3335]">
+                        <div className="font-mono text-xs text-[#4E3335]">
                           {item.handle}
                         </div>
                       </div>
-                      <ArrowUpRightIcon className="h-4 w-4 text-[#241418] motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[var(--ease-editorial)] motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
+                      <ArrowUpRightIcon className="h-4 w-4 shrink-0 text-[#241418] motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[var(--ease-editorial)] motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
                     </a>
                   </li>
                 ))}
@@ -240,10 +240,10 @@ export function ContactSection() {
               type="button"
               data-no-print
               onClick={() => window.print()}
-              className="parchment-button inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 font-mono text-[11px] font-semibold tracking-[0.07em] uppercase"
+              className="parchment-button inline-flex h-11 w-full items-center justify-center gap-2 px-4 text-[13px] font-medium"
             >
-              <PrinterIcon className="h-4 w-4" />
-              <span>Print / Save Portfolio PDF</span>
+              <PrinterIcon />
+              <span>Print or save portfolio PDF</span>
             </button>
           </div>
 
@@ -251,11 +251,11 @@ export function ContactSection() {
             data-no-print
             className="cartoon-panel overflow-hidden text-[#241418] lg:col-span-7"
           >
-            <div className="flex items-center justify-between border-b-2 border-[#241418] bg-[#CD7F64] px-5 py-3">
-              <span className="font-display text-[1.1rem] font-bold text-[#241418]">
-                Send a Message
+            <div className="flex items-center justify-between border-b-2 border-[#241418] bg-[#CD7F64] px-6 py-3">
+              <span className="font-display text-[1.15rem] font-semibold text-[#241418]">
+                Send a message
               </span>
-              <span className="font-mono text-[11px] font-semibold text-[#241418]">
+              <span className="font-mono text-xs font-medium text-[#241418]">
                 {PORTFOLIO_PROFILE.githubHandle}
               </span>
             </div>
@@ -266,41 +266,41 @@ export function ContactSection() {
                 role="status"
                 aria-live="polite"
               >
-                <div className="inline-block rounded-[6px] border-2 border-[#241418] bg-[#FAA85F] px-3 py-1 font-mono text-[11px] font-semibold tracking-[0.08em] text-[#241418] uppercase">
-                  DISPATCH RECORDED · REF {receipt.refId}
+                <div className="inline-block rounded-[6px] border border-[#241418]/20 bg-[#FAA85F] px-3 py-1 font-mono text-xs font-medium text-[#241418] tabular-nums">
+                  Dispatch recorded · Ref {receipt.refId}
                 </div>
 
                 <h3
                   id="dispatch-receipt-heading"
                   ref={receiptHeadingRef}
                   tabIndex={-1}
-                  className="mt-4 scroll-mt-24 font-display text-[1.45rem] font-bold text-[#241418] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#241418]"
+                  className="mt-4 scroll-mt-24 font-display text-[1.45rem] font-semibold text-[#241418] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#241418]"
                 >
-                  Ready to send to {PORTFOLIO_PROFILE.brandName}.
+                  Ready to send to {PORTFOLIO_PROFILE.brandName}
                 </h3>
                 <p className="mt-2 text-[14px] leading-relaxed text-[#4E3335]">
                   {CONTACT_CONFIG.responseNote}
                 </p>
 
-                <dl className="mt-5 grid grid-cols-1 gap-3 rounded-[10px] border-2 border-[#241418] bg-[#F3E4C6] p-4 text-[13px] sm:grid-cols-2">
+                <dl className="mt-6 grid grid-cols-1 gap-3 rounded-[8px] border border-[#241418]/20 bg-[#F3E4C6] p-4 text-[14px] sm:grid-cols-2">
                   <div>
-                    <dt className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#5E4A6C] uppercase">
+                    <dt className="font-mono text-xs font-medium text-[#5E4A6C]">
                       From
                     </dt>
-                    <dd className="mt-0.5 font-medium text-[#241418]">
+                    <dd className="mt-1 font-medium text-[#241418]">
                       {receipt.sender} ({receipt.email})
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#5E4A6C] uppercase">
+                    <dt className="font-mono text-xs font-medium text-[#5E4A6C]">
                       Subject
                     </dt>
-                    <dd className="mt-0.5 font-medium text-[#241418]">
+                    <dd className="mt-1 font-medium text-[#241418]">
                       {receipt.topic}
                     </dd>
                   </div>
-                  <div className="sm:col-span-2 sm:border-t sm:border-[#241418]/20 sm:pt-3">
-                    <dt className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#5E4A6C] uppercase">
+                  <div className="sm:col-span-2 sm:border-t sm:border-[#241418]/15 sm:pt-3">
+                    <dt className="font-mono text-xs font-medium text-[#5E4A6C]">
                       Message
                     </dt>
                     <dd className="mt-1 whitespace-pre-wrap text-[#241418]">
@@ -309,20 +309,20 @@ export function ContactSection() {
                   </div>
                 </dl>
 
-                <div className="mt-5 flex flex-wrap items-center gap-3">
+                <div className="mt-6 flex flex-wrap items-center gap-3">
                   <a
                     href={mailtoHref}
-                    className="gold-button group inline-flex items-center gap-2 px-4 py-2.5 font-mono text-[11px] font-semibold tracking-[0.07em] uppercase"
+                    className="gold-button group inline-flex h-11 items-center gap-2 px-5 text-[13px] font-semibold"
                   >
-                    <span>Open in Mail Client</span>
-                    <ArrowRightIcon className="h-3.5 w-3.5 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[var(--ease-editorial)] motion-safe:group-hover:translate-x-0.5" />
+                    <span>Open in mail client</span>
+                    <ArrowRightIcon className="h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[var(--ease-editorial)] motion-safe:group-hover:translate-x-0.5" />
                   </a>
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="parchment-button px-4 py-2.5 font-mono text-[11px] font-semibold tracking-[0.07em] uppercase"
+                    className="parchment-button h-11 px-4 text-[13px] font-medium"
                   >
-                    Write Another Message
+                    Write another message
                   </button>
                 </div>
               </div>
@@ -330,17 +330,17 @@ export function ContactSection() {
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="space-y-4 p-5 sm:p-6"
+                className="space-y-4 p-6"
               >
                 {Object.keys(errors).length > 0 && (
                   <div
                     role="alert"
-                    className="rounded-[8px] border-2 border-[#241418] bg-[#CD7F64]/35 px-4 py-3 text-[13px] text-[#241418]"
+                    className="rounded-[8px] border border-[#241418]/20 bg-[#CD7F64]/25 px-4 py-3 text-[14px] text-[#241418]"
                   >
-                    <span className="font-mono text-[11px] font-bold tracking-[0.06em] uppercase">
-                      [ Please Check Fields ]
+                    <span className="font-mono text-xs font-medium">
+                      Check fields:
                     </span>{" "}
-                    Resolve the highlighted inputs below before sending.
+                    Resolve the highlighted inputs below before sending
                   </div>
                 )}
 
@@ -348,9 +348,9 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="dispatch-name"
-                      className="block font-mono text-[11px] font-semibold tracking-[0.07em] text-[#241418] uppercase"
+                      className="block font-mono text-xs font-medium text-[#241418]"
                     >
-                      Your Name / Team
+                      Your name or team
                     </label>
                     <input
                       ref={nameInputRef}
@@ -364,15 +364,15 @@ export function ContactSection() {
                           setErrors((prev) => ({ ...prev, name: undefined }));
                         }
                       }}
-                      placeholder="Alex Rivera, Engineering Lead"
+                      placeholder="Alex Rivera"
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? "dispatch-name-error" : undefined}
-                      className="mt-1.5 w-full rounded-[8px] border-2 border-[#241418] bg-[#FBF2DE] px-3 py-2 text-[14px] text-[#241418] placeholder:text-[#4E3335]"
+                      className="mt-2 h-10 w-full rounded-[8px] border-2 border-[#241418] bg-[#FBF2DE] px-3 text-[14px] text-[#241418] placeholder:text-[#4E3335]"
                     />
                     {errors.name && (
                       <p
                         id="dispatch-name-error"
-                        className="mt-1 font-mono text-[11px] font-medium text-[#241418]"
+                        className="mt-1 font-mono text-xs font-medium text-[#241418]"
                       >
                         — {errors.name}
                       </p>
@@ -382,9 +382,9 @@ export function ContactSection() {
                   <div>
                     <label
                       htmlFor="dispatch-email"
-                      className="block font-mono text-[11px] font-semibold tracking-[0.07em] text-[#241418] uppercase"
+                      className="block font-mono text-xs font-medium text-[#241418]"
                     >
-                      Return Email
+                      Return email
                     </label>
                     <input
                       ref={emailInputRef}
@@ -401,12 +401,12 @@ export function ContactSection() {
                       placeholder="alex@company.com"
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? "dispatch-email-error" : undefined}
-                      className="mt-1.5 w-full rounded-[8px] border-2 border-[#241418] bg-[#FBF2DE] px-3 py-2 text-[14px] text-[#241418] placeholder:text-[#4E3335]"
+                      className="mt-2 h-10 w-full rounded-[8px] border-2 border-[#241418] bg-[#FBF2DE] px-3 text-[14px] text-[#241418] placeholder:text-[#4E3335]"
                     />
                     {errors.email && (
                       <p
                         id="dispatch-email-error"
-                        className="mt-1 font-mono text-[11px] font-medium text-[#241418]"
+                        className="mt-1 font-mono text-xs font-medium text-[#241418]"
                       >
                         — {errors.email}
                       </p>
@@ -415,10 +415,10 @@ export function ContactSection() {
                 </div>
 
                 <fieldset>
-                  <legend className="block font-mono text-[11px] font-semibold tracking-[0.07em] text-[#241418] uppercase">
+                  <legend className="block font-mono text-xs font-medium text-[#241418]">
                     Topic
                   </legend>
-                  <div className="mt-1.5 flex flex-wrap gap-2">
+                  <div className="mt-2 flex flex-wrap gap-2">
                     {TOPICS.map((item) => {
                       const selected = topic === item;
                       return (
@@ -427,10 +427,10 @@ export function ContactSection() {
                           type="button"
                           onClick={() => setTopic(item)}
                           aria-pressed={selected}
-                          className={`rounded-[8px] border-2 border-[#241418] px-3 py-1.5 font-mono text-[11px] font-semibold tracking-[0.04em] transition-colors ${
+                          className={`h-9 rounded-[8px] border-2 border-[#241418] px-3 text-[13px] font-medium transition-colors duration-150 ease-[var(--ease-editorial)] ${
                             selected
                               ? "bg-[#FAA85F] text-[#241418]"
-                              : "bg-[#F3E4C6] text-[#241418] hover:bg-[#CD7F64]/30"
+                              : "bg-[#F3E4C6] text-[#241418] hover:bg-[#CD7F64]/25"
                           }`}
                         >
                           {item}
@@ -443,7 +443,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="dispatch-message"
-                    className="block font-mono text-[11px] font-semibold tracking-[0.07em] text-[#241418] uppercase"
+                    className="block font-mono text-xs font-medium text-[#241418]"
                   >
                     Message
                   </label>
@@ -459,31 +459,31 @@ export function ContactSection() {
                         setErrors((prev) => ({ ...prev, message: undefined }));
                       }
                     }}
-                    placeholder="Share role scope, project details, or timeline..."
+                    placeholder="Project scope, role, or timeline"
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={errors.message ? "dispatch-message-error" : undefined}
-                    className="mt-1.5 w-full resize-y rounded-[8px] border-2 border-[#241418] bg-[#FBF2DE] px-3 py-2 text-[14px] leading-relaxed text-[#241418] placeholder:text-[#4E3335]"
+                    className="mt-2 w-full resize-y rounded-[8px] border-2 border-[#241418] bg-[#FBF2DE] p-3 text-[14px] leading-relaxed text-[#241418] placeholder:text-[#4E3335]"
                   />
                   {errors.message && (
                     <p
                       id="dispatch-message-error"
-                      className="mt-1 font-mono text-[11px] font-medium text-[#241418]"
+                      className="mt-1 font-mono text-xs font-medium text-[#241418]"
                     >
                       — {errors.message}
                     </p>
                   )}
                 </div>
 
-                <div className="flex flex-col gap-3 border-t-2 border-[#241418]/15 pt-4 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="max-w-[44ch] text-[12px] leading-snug text-[#4E3335]">
+                <div className="flex flex-col gap-3 border-t border-[#241418]/15 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="max-w-[46ch] text-xs leading-snug text-[#4E3335]">
                     {CONTACT_CONFIG.responseNote}
                   </p>
                   <button
                     type="submit"
-                    className="gold-button group inline-flex shrink-0 items-center justify-center gap-2 px-5 py-2.5 font-mono text-[11.5px] font-semibold tracking-[0.08em] uppercase"
+                    className="gold-button group inline-flex h-11 shrink-0 items-center justify-center gap-2 px-5 text-[13px] font-semibold"
                   >
-                    <span>Send Message</span>
-                    <ArrowRightIcon className="h-3.5 w-3.5 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[var(--ease-editorial)] motion-safe:group-hover:translate-x-0.5" />
+                    <span>Send message</span>
+                    <ArrowRightIcon className="h-4 w-4 shrink-0 motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-[var(--ease-editorial)] motion-safe:group-hover:translate-x-0.5" />
                   </button>
                 </div>
               </form>
@@ -493,20 +493,20 @@ export function ContactSection() {
       </div>
 
       <footer className="border-t-2 border-[#241418] bg-[#241418] text-[#FBF2DE]">
-        <div className="mx-auto flex max-w-[1360px] flex-col gap-3 px-5 py-4 text-[12px] sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
-          <div className="font-mono text-[11px] tracking-[0.06em] text-[#FAA85F] uppercase">
+        <div className="mx-auto flex max-w-[1360px] flex-col gap-3 px-6 py-4 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+          <div className="font-mono text-xs text-[#FAA85F]">
             {PORTFOLIO_PROFILE.brandName} · {PORTFOLIO_PROFILE.roleTitle}
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <span className="text-[12px] text-[#FBF2DE]/85">
+            <span className="text-xs text-[#FBF2DE]/85">
               {PORTFOLIO_PROFILE.editableProfileNotice}
             </span>
             <a
               href="#hero"
-              className="focus-light editorial-link inline-flex shrink-0 items-center gap-1 font-mono text-[11px] tracking-[0.07em] text-[#FBF2DE] uppercase"
+              className="focus-light editorial-link inline-flex shrink-0 items-center gap-1 font-mono text-xs text-[#FBF2DE]"
             >
-              <span>Back to Top</span>
-              <ArrowUpIcon className="h-3.5 w-3.5" />
+              <span>Back to top</span>
+              <ArrowUpIcon />
             </a>
           </div>
         </div>

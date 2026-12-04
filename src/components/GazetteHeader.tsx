@@ -166,23 +166,23 @@ export function GazetteHeader() {
       data-site-nav
       className="sticky top-0 z-40 border-b-2 border-[#241418] bg-[#5E4A6C] text-[#FBF2DE]"
     >
-      <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-4 px-6 sm:px-8 lg:px-12">
         <Link
           href={isHome ? "#hero" : "/"}
           onClick={cancelPendingContactFocus}
           className="focus-light inline-flex items-baseline gap-2 whitespace-nowrap text-[#FBF2DE]"
         >
-          <span className="font-display text-[15px] font-bold tracking-[0.04em]">
+          <span className="font-display text-[17px] font-semibold">
             {PORTFOLIO_PROFILE.brandName}
           </span>
-          <span className="hidden font-mono text-[11px] text-[#FBF2DE] sm:inline">
+          <span className="hidden font-mono text-xs text-[#FBF2DE]/90 sm:inline">
             {PORTFOLIO_PROFILE.githubHandle}
           </span>
         </Link>
 
         <nav
           aria-label="Primary section navigation"
-          className="hidden items-center gap-5 lg:gap-7 md:flex"
+          className="hidden items-center gap-6 lg:gap-8 md:flex"
         >
           {NAV_SECTIONS.map((section) => {
             const showHighlight =
@@ -201,7 +201,7 @@ export function GazetteHeader() {
                       ? "location"
                       : undefined
                 }
-                className={`focus-light py-1 font-mono text-[11px] tracking-[0.11em] uppercase transition-colors duration-150 ease-[var(--ease-editorial)] ${
+                className={`focus-light py-2 text-[14px] transition-colors duration-150 ease-[var(--ease-editorial)] ${
                   showHighlight
                     ? "font-semibold text-[#FBF2DE] underline decoration-[#FAA85F] decoration-2 underline-offset-[6px]"
                     : "font-medium text-[#FBF2DE]/90 hover:text-[#FBF2DE] hover:underline hover:decoration-[#FAA85F]/75 hover:decoration-2 hover:underline-offset-[6px]"
@@ -213,13 +213,13 @@ export function GazetteHeader() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-3">
           <Link
             href={isHome ? "#contact" : "/#contact"}
             onClick={handleInquireClick}
-            className="gold-button inline-flex items-center justify-center px-4 py-1.5 font-mono text-[11px] font-semibold tracking-[0.08em] uppercase"
+            className="gold-button inline-flex h-9 items-center justify-center px-4 text-[13px] font-semibold"
           >
-            GET IN TOUCH
+            Get in touch
           </Link>
 
           <button
@@ -240,10 +240,10 @@ export function GazetteHeader() {
         <nav
           id="mobile-site-nav"
           aria-label="Mobile section navigation"
-          className="absolute inset-x-0 top-full border-b-2 border-[#241418] bg-[#5E4A6C] px-5 py-3 md:hidden"
+          className="absolute inset-x-0 top-full border-b-2 border-[#241418] bg-[#5E4A6C] px-6 py-4 md:hidden"
         >
           <div className="grid grid-cols-2 gap-2">
-            {NAV_SECTIONS.map((section, idx) => (
+            {NAV_SECTIONS.map((section) => (
               <Link
                 key={section.id}
                 href={getSectionHref(section.id)}
@@ -258,16 +258,13 @@ export function GazetteHeader() {
                       ? "location"
                       : undefined
                 }
-                className={`flex items-center justify-between rounded-[8px] border-2 border-[#241418] px-3 py-2 font-mono text-xs font-medium tracking-[0.08em] ${
+                className={`flex items-center justify-between rounded-[8px] border-2 border-[#241418] px-3 py-2 text-[14px] font-medium transition-colors duration-150 ease-[var(--ease-editorial)] ${
                   activeId === section.id
                     ? "bg-[#FAA85F] text-[#241418]"
                     : "bg-[#FBF2DE] text-[#241418]"
                 }`}
               >
                 <span>{section.label}</span>
-                <span className="text-[11px] tabular-nums opacity-80">
-                  0{idx + 1}
-                </span>
               </Link>
             ))}
           </div>

@@ -4,14 +4,14 @@ interface IconProps {
   className?: string;
 }
 
-export function ArrowRightIcon({ className = "h-4 w-4" }: IconProps) {
+export function ArrowRightIcon({ className = "h-4 w-4 shrink-0" }: IconProps) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.5}
       strokeLinecap="square"
       strokeLinejoin="miter"
       className={className}
@@ -21,14 +21,14 @@ export function ArrowRightIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
-export function ArrowLeftIcon({ className = "h-4 w-4" }: IconProps) {
+export function ArrowLeftIcon({ className = "h-4 w-4 shrink-0" }: IconProps) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.5}
       strokeLinecap="square"
       strokeLinejoin="miter"
       className={className}
@@ -38,14 +38,14 @@ export function ArrowLeftIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
-export function ArrowUpIcon({ className = "h-4 w-4" }: IconProps) {
+export function ArrowUpIcon({ className = "h-4 w-4 shrink-0" }: IconProps) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.5}
       strokeLinecap="square"
       strokeLinejoin="miter"
       className={className}
@@ -55,14 +55,14 @@ export function ArrowUpIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
-export function ArrowUpRightIcon({ className = "h-4 w-4" }: IconProps) {
+export function ArrowUpRightIcon({ className = "h-4 w-4 shrink-0" }: IconProps) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.5}
       strokeLinecap="square"
       strokeLinejoin="miter"
       className={className}
@@ -72,15 +72,16 @@ export function ArrowUpRightIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
-export function SearchIcon({ className = "h-4 w-4" }: IconProps) {
+export function SearchIcon({ className = "h-4 w-4 shrink-0" }: IconProps) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.5}
       strokeLinecap="square"
+      strokeLinejoin="miter"
       className={className}
     >
       <circle cx="7" cy="7" r="4.25" />
@@ -89,14 +90,14 @@ export function SearchIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
-export function CopyIcon({ className = "h-4 w-4" }: IconProps) {
+export function CopyIcon({ className = "h-4 w-4 shrink-0" }: IconProps) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.5}
       strokeLinecap="square"
       strokeLinejoin="miter"
       className={className}
@@ -107,14 +108,14 @@ export function CopyIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
-export function CheckIcon({ className = "h-4 w-4" }: IconProps) {
+export function CheckIcon({ className = "h-4 w-4 shrink-0" }: IconProps) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.5}
       strokeLinecap="square"
       strokeLinejoin="miter"
       className={className}
@@ -124,14 +125,14 @@ export function CheckIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
-export function PrinterIcon({ className = "h-4 w-4" }: IconProps) {
+export function PrinterIcon({ className = "h-4 w-4 shrink-0" }: IconProps) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.5}
       strokeLinecap="square"
       strokeLinejoin="miter"
       className={className}
@@ -142,15 +143,16 @@ export function PrinterIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
-export function PlusIcon({ className = "h-4 w-4" }: IconProps) {
+export function PlusIcon({ className = "h-4 w-4 shrink-0" }: IconProps) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.5}
       strokeLinecap="square"
+      strokeLinejoin="miter"
       className={className}
     >
       <path d="M8 3v10M3 8h10" />
@@ -158,15 +160,16 @@ export function PlusIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
-export function MinusIcon({ className = "h-4 w-4" }: IconProps) {
+export function MinusIcon({ className = "h-4 w-4 shrink-0" }: IconProps) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.5}
       strokeLinecap="square"
+      strokeLinejoin="miter"
       className={className}
     >
       <path d="M3 8h10" />
@@ -174,15 +177,16 @@ export function MinusIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
-export function MenuIcon({ className = "h-4 w-4" }: IconProps) {
+export function MenuIcon({ className = "h-4 w-4 shrink-0" }: IconProps) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.5}
       strokeLinecap="square"
+      strokeLinejoin="miter"
       className={className}
     >
       <path d="M2 4.5h12M2 8h12M2 11.5h12" />
@@ -190,15 +194,16 @@ export function MenuIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
-export function CloseIcon({ className = "h-4 w-4" }: IconProps) {
+export function CloseIcon({ className = "h-4 w-4 shrink-0" }: IconProps) {
   return (
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.6}
+      strokeWidth={1.5}
       strokeLinecap="square"
+      strokeLinejoin="miter"
       className={className}
     >
       <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />

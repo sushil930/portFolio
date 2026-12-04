@@ -12,21 +12,21 @@ const rye = Rye({
 const zillaSlab = Zilla_Slab({
   variable: "--font-zilla-slab",
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["600"],
   display: "swap",
 });
 
 const publicSans = Public_Sans({
   variable: "--font-public-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   display: "swap",
 });
 

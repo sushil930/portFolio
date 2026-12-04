@@ -68,30 +68,30 @@ export interface EducationEntry {
 }
 
 export const PORTFOLIO_PROFILE = {
-  brandName: "SUSHIL PATEL",
+  brandName: "Sushil Patel",
   roleTitle: "AI Full-Stack Developer",
   heroIntro:
-    "Building production computer vision pipelines, full-stack LLM platforms, native Rust desktop applications, and browser-first security tools—from model inference to responsive web interfaces.",
-  heroPrimaryCta: "Explore Projects",
-  heroSecondaryCta: "Get In Touch",
+    "Building computer vision pipelines, full-stack LLM platforms, native Rust desktop apps, and browser-first security tools from model inference to web interfaces.",
+  heroPrimaryCta: "Explore projects",
+  heroSecondaryCta: "Get in touch",
   githubUrl: "https://github.com/sushil930",
   githubHandle: "@sushil930",
   location: "India · Remote Friendly",
-  availability: "Open to AI Full-Stack & Software Engineering Roles",
+  availability: "Open to AI Full-Stack & Software Engineering roles",
   aboutBio: [
     "I'm Sushil Patel, an AI Full-Stack Developer focused on turning machine learning models, computer vision pipelines, and classic systems concepts into dependable software users can actually run.",
     "Across Python (FastAPI, Django, InsightFace, scikit-learn), TypeScript/React (Next.js, Express), and native Rust (Iced + SQLite), I prioritize predictable architectures—vectorized matching, privacy-preserving browser storage, deterministic evaluation pipelines, and clean interfaces.",
   ],
   editableProfileNotice:
-    "Verified open-source repositories from github.com/sushil930 · Placeholder email and LinkedIn handle noted in Contact.",
+    "Open-source repositories by @sushil930 · Built with Next.js",
 } as const;
 
 export const NAV_SECTIONS = [
-  { id: "hero", label: "HERO" },
-  { id: "projects", label: "PROJECTS" },
-  { id: "skills", label: "SKILLS" },
-  { id: "about", label: "ABOUT" },
-  { id: "contact", label: "CONTACT" },
+  { id: "hero", label: "Hero" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
 ] as const;
 
 export const SKILLS_LIST: SkillItem[] = [
@@ -624,11 +624,11 @@ export const PROJECT_CASES: ProjectCase[] = [
 
 export const CONTACT_CONFIG = {
   email: "sushil@example.com",
-  emailNote: "Sample placeholder address",
+  emailNote: "Placeholder email — update before publishing",
   location: "India · Remote Worldwide",
-  availability: "Open to AI Full-Stack & Software Engineering Roles",
+  availability: "Open to AI Full-Stack & Software Engineering roles",
   responseNote:
-    "Client-side inquiry preview—submitting stamps a local confirmation receipt and opens a pre-filled mailto handoff.",
+    "Client-side inquiry preview that creates a local receipt and opens a pre-filled mailto handoff",
   links: [
     {
       label: "GitHub Repositories",
@@ -638,7 +638,7 @@ export const CONTACT_CONFIG = {
     {
       label: "LinkedIn Profile",
       href: "https://www.linkedin.com/in/sushil-patel-dev/",
-      handle: "in/sushil-patel-dev (placeholder)",
+      handle: "in/sushil-patel-dev",
     },
   ],
 } as const;
