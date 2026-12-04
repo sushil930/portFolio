@@ -43,7 +43,7 @@ export interface ProjectCase {
   category: ProjectDomain;
   featuredOnHome: boolean;
   year: string;
-  role: string;
+  type: string;
   title: string;
   subtitle: string;
   stack: string[];
@@ -141,7 +141,7 @@ export const PROJECT_CASES: ProjectCase[] = [
     category: "AI & VISION",
     featuredOnHome: true,
     year: "2026",
-    role: "AI & Full-Stack Developer",
+    type: "Computer Vision Pipeline & Web App",
     title: "Vision-Based Automated Attendance System",
     subtitle:
       "End-to-end group face recognition & automated CSV attendance pipeline",
@@ -205,7 +205,7 @@ export const PROJECT_CASES: ProjectCase[] = [
     category: "AI & FULL-STACK",
     featuredOnHome: true,
     year: "2026",
-    role: "Full-Stack AI Engineer",
+    type: "Full-Stack AI Web App",
     title: "DocuGuard AI — Document Risk Classifier",
     subtitle:
       "Browser-local document triage with Django ML classification & Gemini/Groq Q&A",
@@ -269,7 +269,7 @@ export const PROJECT_CASES: ProjectCase[] = [
     category: "AI & FULL-STACK",
     featuredOnHome: true,
     year: "2025",
-    role: "Full-Stack Developer",
+    type: "Full-Stack AI Web Platform",
     title: "AI Career Forge",
     subtitle:
       "AI-powered resume builder, analyzer & job-description matching platform",
@@ -333,7 +333,7 @@ export const PROJECT_CASES: ProjectCase[] = [
     category: "SYSTEMS",
     featuredOnHome: true,
     year: "2026",
-    role: "Systems & Desktop Developer",
+    type: "Native Rust Desktop App",
     title: "Habit Flow — Rust Desktop App",
     subtitle:
       "Offline-first native desktop habit tracker in Rust, Iced v0.13 & SQLite",
@@ -389,7 +389,7 @@ export const PROJECT_CASES: ProjectCase[] = [
     category: "AI & VISION",
     featuredOnHome: false,
     year: "2026",
-    role: "ML & Data Pipeline Developer",
+    type: "ML Data Pipeline & Dashboard",
     title: "House Price Intelligence System",
     subtitle:
       "Five-phase Bengaluru housing data pipeline, inference suite & Streamlit app",
@@ -446,7 +446,7 @@ export const PROJECT_CASES: ProjectCase[] = [
     category: "SYSTEMS",
     featuredOnHome: false,
     year: "2025",
-    role: "Frontend Systems Engineer",
+    type: "Interactive Web Simulator",
     title: "CPU Scheduler Pro",
     subtitle:
       "Real-time OS scheduling logic visualizer across 9 classic & real-time policies",
@@ -503,7 +503,7 @@ export const PROJECT_CASES: ProjectCase[] = [
     category: "SECURITY",
     featuredOnHome: false,
     year: "2025",
-    role: "Security Extension Developer",
+    type: "Chrome Browser Extension",
     title: "TOTP Vault — Chrome Extension",
     subtitle:
       "Local browser extension for encrypted 2FA TOTP secret storage & code generation",
@@ -565,7 +565,7 @@ export const PROJECT_CASES: ProjectCase[] = [
     category: "SECURITY",
     featuredOnHome: false,
     year: "2025",
-    role: "Security Tooling Developer",
+    type: "Client-Side Security Web App",
     title: "PassKeyForge — Password Security Toolkit",
     subtitle:
       "Client-side entropy analyzer, Web Crypto generator & k-anonymity breach checker",

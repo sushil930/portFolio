@@ -107,10 +107,10 @@ export default async function ProjectDossierPage({
             <dl className="cartoon-panel mt-8 grid grid-cols-1 overflow-hidden sm:grid-cols-2 lg:grid-cols-4">
               <div className="p-4">
                 <dt className="font-mono text-xs font-medium text-[#5E4A6C]">
-                  Role
+                  Type
                 </dt>
                 <dd className="mt-1 text-[14px] font-medium text-[#241418]">
-                  {project.role}
+                  {project.type}
                 </dd>
               </div>
               <div className="border-t border-[#241418]/15 p-4 sm:border-t-0 sm:border-l">

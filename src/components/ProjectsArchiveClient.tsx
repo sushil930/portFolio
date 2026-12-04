@@ -49,7 +49,7 @@ export function ProjectsArchiveClient() {
         project.subtitle,
         project.summary,
         project.category,
-        project.role,
+        project.type,
         ...project.stack,
       ]
         .join(" ")
