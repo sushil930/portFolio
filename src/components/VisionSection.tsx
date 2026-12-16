@@ -1,0 +1,82 @@
+import { PORTFOLIO_CONFIG } from '../data/portfolio';
+
+export function VisionSection() {
+  return (
+    <section
+      id="vision"
+      aria-labelledby="vision-heading"
+      className="border-b border-hairline bg-charcoal py-16 sm:py-24"
+    >
+      <div className="mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-4 border-b border-hairline pb-8 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-medium text-silver">
+              02 · Capabilities
+            </p>
+            <h2
+              id="vision-heading"
+              className="mt-2 font-display text-3xl sm:text-[2.25rem] font-medium tracking-[-0.025em] text-ink"
+            >
+              Perception &amp; engineering stack
+            </h2>
+          </div>
+
+          <p className="max-w-md text-[15px] leading-relaxed text-silver">
+            Inference kernels, multimodal grounding, agent verification, and
+            client-side retrieval across production builds.
+          </p>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+          {/* Empty slot left intentionally blank for future artwork */}
+          <div
+            id="vision-flower-stage"
+            className="lg:col-span-5 min-h-[20rem] sm:min-h-[26rem] rounded-[14px] border border-hairline bg-void"
+          />
+
+          {/* 4 Engineering Domains */}
+          <div className="lg:col-span-7 flex flex-col justify-between gap-4">
+            {PORTFOLIO_CONFIG.capabilities.map((cap) => (
+              <div
+                key={cap.code}
+                className="unslop-ease rounded-[14px] border border-hairline bg-void p-5 sm:p-6 transition-colors hover:border-hud"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-mono text-xs text-ash">
+                      {cap.code}
+                    </span>
+                    <h3 className="font-display text-lg font-medium tracking-[-0.015em] text-ink">
+                      {cap.title}
+                    </h3>
+                  </div>
+                  <span className="rounded-[6px] border border-hairline bg-charcoal px-2.5 py-0.5 font-mono text-xs tabular-nums text-silver">
+                    {cap.latencyTarget}
+                  </span>
+                </div>
+
+                <p className="mt-2.5 text-sm sm:text-[15px] text-silver leading-relaxed">
+                  {cap.description}
+                </p>
+
+                <ul
+                  aria-label={`${cap.title} tools`}
+                  className="mt-4 flex flex-wrap gap-1.5"
+                >
+                  {cap.tools.map((tool) => (
+                    <li
+                      key={tool}
+                      className="rounded-[6px] border border-hairline bg-charcoal px-2.5 py-1 font-mono text-xs text-silver"
+                    >
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

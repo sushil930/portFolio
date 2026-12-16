@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kai Vance — AI Systems &amp; Inference Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Kai Vance, AI systems engineer focused on low-latency inference kernels, multimodal vision compression, and constrained code agents."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      (function () {
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        var stored = null;
+        try {
+          stored = localStorage.getItem('portfolio-scheme');
+        } catch (e) {}
+        var resolved = 'dark';
+        if (stored === 'light') {
+          resolved = 'light';
+          if (meta) meta.setAttribute('content', 'light');
+        } else if (stored === 'system') {
+          var prefersLight =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: light)').matches;
+          resolved = prefersLight ? 'light' : 'dark';
+          if (meta) meta.setAttribute('content', 'light dark');
+        } else {
+          if (meta) meta.setAttribute('content', 'dark');
+        }
+        document.documentElement.dataset.scheme = stored || 'dark';
+        document.documentElement.dataset.resolvedTheme = resolved;
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

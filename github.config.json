@@ -1,0 +1,17 @@
+{
+  "username": "sushil930",
+  "repos": [
+    "sushil930/AI-Career-Forge",
+    "sushil930/AI_Document_Risk_Classifier",
+    "sushil930/Vision-Based-Automated-Attendance-System",
+    "sushil930/HabitFlow-RustProject",
+    "sushil930/Neural-Network-simulators",
+    "sushil930/cpu-scheduler-pro",
+    "sushil930/PassKeyForge",
+    "sushil930/dear-reader",
+    "sushil930/TOTP-Vault"
+  ],
+  "limit": 20,
+  "includeForks": false,
+  "exclude": []
+}
