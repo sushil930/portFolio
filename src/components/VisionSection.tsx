@@ -1,4 +1,5 @@
 import { PORTFOLIO_CONFIG } from '../data/portfolio';
+import { CapabilitiesAsciiCanvas } from './CapabilitiesAsciiCanvas';
 
 export function VisionSection() {
   return (
@@ -28,11 +29,13 @@ export function VisionSection() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-          {/* Empty slot left intentionally blank for future artwork */}
+          {/* Interactive ASCII artwork generated from ascii-image.jpeg */}
           <div
             id="vision-flower-stage"
-            className="lg:col-span-5 min-h-[20rem] sm:min-h-[26rem] rounded-[14px] border border-hairline bg-void"
-          />
+            className="lg:col-span-5 relative min-h-[26rem] sm:min-h-[34rem] lg:min-h-0 overflow-hidden rounded-[14px] border border-hairline bg-void"
+          >
+            <CapabilitiesAsciiCanvas ariaLabel="Interactive ASCII art of reaching hands" />
+          </div>
 
           {/* 4 Engineering Domains */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-4">

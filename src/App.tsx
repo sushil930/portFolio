@@ -229,7 +229,7 @@ export function App() {
 
             <VisionSection />
 
-            <ManifestoSection mode={mode} paused={false} />
+            <ManifestoSection />
 
             <ContactSection paused={false} />
           </>

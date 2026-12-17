@@ -1,12 +1,13 @@
-import { PORTFOLIO_CONFIG, type AsciiRenderMode } from '../data/portfolio';
-import { AsciiCanvas } from './AsciiCanvas';
+import { PORTFOLIO_CONFIG } from '../data/portfolio';
+import {
+  PROFILE_ASCII_COLS,
+  PROFILE_ASCII_LINES,
+  PROFILE_ASCII_LUMS,
+  PROFILE_ASCII_ROWS,
+} from '../ascii/profileArt';
+import { CapabilitiesAsciiCanvas } from './CapabilitiesAsciiCanvas';
 
-interface ManifestoSectionProps {
-  mode: AsciiRenderMode;
-  paused: boolean;
-}
-
-export function ManifestoSection({ mode, paused }: ManifestoSectionProps) {
+export function ManifestoSection() {
   return (
     <section
       id="manifesto"
@@ -57,16 +58,16 @@ export function ManifestoSection({ mode, paused }: ManifestoSectionProps) {
               </dl>
             </div>
 
-            {/* Right ASCII Sculpture */}
-            <div className="relative min-h-[22rem] sm:min-h-[28rem] lg:col-span-6 border-t lg:border-t-0 lg:border-l border-hairline bg-void/40">
-              <AsciiCanvas
-                scene="soaringWing"
-                mode={mode === 'bayer' ? 'bayer' : 'density'}
-                paused={paused}
-                cellSize={8}
-                aspectBias={0.85}
-                transparentBg={true}
-                ariaLabel="Soaring wing study rendered in density-ramp ASCII glyphs"
+            {/* Right ASCII Portrait generated from profile1.jpeg */}
+            <div className="relative min-h-[26rem] sm:min-h-[32rem] lg:min-h-0 lg:col-span-6 overflow-hidden border-t lg:border-t-0 lg:border-l border-hairline bg-void">
+              <CapabilitiesAsciiCanvas
+                cols={PROFILE_ASCII_COLS}
+                rows={PROFILE_ASCII_ROWS}
+                lines={PROFILE_ASCII_LINES}
+                lums={PROFILE_ASCII_LUMS}
+                fit="cover"
+                fill={1}
+                ariaLabel="Interactive stippled ASCII portrait generated from profile1.jpeg"
               />
             </div>
           </div>
