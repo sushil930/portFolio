@@ -106,7 +106,7 @@ export function ContactSection({ paused }: ContactSectionProps) {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="bg-void py-16 sm:py-24"
+      className="relative z-10 bg-void py-16 sm:py-24"
     >
       <div className="mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -196,7 +196,7 @@ export function ContactSection({ paused }: ContactSectionProps) {
           </div>
 
           {/* Right: Contact Form */}
-          <div className="lg:col-span-7 rounded-[16px] border border-hairline bg-charcoal p-6 sm:p-10">
+          <div className="lg:col-span-7 rounded-[16px] border border-hairline bg-charcoal p-5 sm:p-10">
             <div className="mb-6 flex items-center justify-between border-b border-hairline pb-4">
               <span className="text-base font-medium text-ink">
                 Send a message
@@ -253,7 +253,7 @@ export function ContactSection({ paused }: ContactSectionProps) {
                       ? 'contact-name-error'
                       : 'contact-name-help'
                   }
-                  className="mt-2 block h-11 w-full rounded-[8px] border border-hairline bg-void px-3.5 text-sm text-ink placeholder:text-ash focus:border-accent"
+                  className="mt-2 block h-11 w-full rounded-[8px] border border-hairline bg-void px-3.5 text-base sm:text-sm text-ink placeholder:text-ash focus:border-accent"
                 />
                 <p
                   id="contact-name-help"
@@ -294,7 +294,7 @@ export function ContactSection({ paused }: ContactSectionProps) {
                       ? 'contact-email-error'
                       : 'contact-email-help'
                   }
-                  className="mt-2 block h-11 w-full rounded-[8px] border border-hairline bg-void px-3.5 text-sm text-ink placeholder:text-ash focus:border-accent"
+                  className="mt-2 block h-11 w-full rounded-[8px] border border-hairline bg-void px-3.5 text-base sm:text-sm text-ink placeholder:text-ash focus:border-accent"
                 />
                 <p
                   id="contact-email-help"
@@ -334,7 +334,7 @@ export function ContactSection({ paused }: ContactSectionProps) {
                       ? 'contact-message-error'
                       : 'contact-message-help'
                   }
-                  className="mt-2 block w-full rounded-[8px] border border-hairline bg-void px-3.5 py-2.5 text-sm text-ink placeholder:text-ash focus:border-accent"
+                  className="mt-2 block w-full rounded-[8px] border border-hairline bg-void px-3.5 py-2.5 text-base sm:text-sm text-ink placeholder:text-ash focus:border-accent"
                 />
                 <p
                   id="contact-message-help"

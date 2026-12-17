@@ -344,7 +344,7 @@ export function TerminalModal({
             <button
               type="submit"
               aria-label="Close terminal shell"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-[8px] border border-hairline bg-void text-silver hover:border-hud hover:text-ink transition-colors cursor-pointer"
+              className="inline-flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-[8px] border border-hairline bg-void text-silver hover:border-hud hover:text-ink transition-colors cursor-pointer"
             >
               <CloseIcon className="h-[18px] w-[18px]" />
             </button>
@@ -358,7 +358,7 @@ export function TerminalModal({
               key={cmd}
               type="button"
               onClick={() => runCommand(cmd)}
-              className="h-8 rounded-[6px] border border-hairline bg-void px-3 font-mono text-xs text-silver hover:border-hud hover:text-ink transition-colors cursor-pointer"
+              className="h-9 sm:h-8 rounded-[6px] border border-hairline bg-void px-3 font-mono text-xs text-silver hover:border-hud hover:text-ink transition-colors cursor-pointer"
             >
               {cmd}
             </button>
@@ -370,7 +370,7 @@ export function TerminalModal({
           ref={scrollRef}
           role="log"
           aria-live="polite"
-          className="ascii-scroll flex-1 overflow-y-auto p-5 space-y-3 font-mono text-[13px] leading-relaxed"
+          className="ascii-scroll flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-3 font-mono text-xs sm:text-[13px] leading-relaxed"
         >
           {entries.map((item) => (
             <pre
@@ -417,7 +417,7 @@ export function TerminalModal({
             autoComplete="off"
             spellCheck={false}
             placeholder={`Type a command (help, inspect ${ACTIVE_PROJECTS[0]?.id || 'ai-career-forge'})...`}
-            className="h-11 flex-1 rounded-[8px] border border-hairline bg-void px-3.5 font-mono text-sm text-ink placeholder:text-ash focus:border-accent"
+            className="h-11 flex-1 rounded-[8px] border border-hairline bg-void px-3.5 font-mono text-base sm:text-sm text-ink placeholder:text-ash focus:border-accent"
           />
           <button
             type="submit"

@@ -130,7 +130,7 @@ export function Header({
             title={`${
               resolvedTheme === 'dark' ? 'Dark' : 'Light'
             } (${scheme})`}
-            className="unslop-ease inline-flex h-9 items-center justify-center gap-2 rounded-[8px] border border-hairline bg-charcoal px-2.5 sm:px-3 text-xs font-medium text-ink hover:border-hud transition-colors cursor-pointer"
+            className="unslop-ease inline-flex h-11 min-w-[44px] items-center justify-center gap-2 rounded-[8px] border border-hairline bg-charcoal px-2.5 text-xs font-medium text-ink hover:border-hud transition-colors cursor-pointer sm:h-9 sm:min-w-0 sm:px-3"
           >
             {resolvedTheme === 'dark' ? (
               <SunIcon className="h-4 w-4 shrink-0" />
@@ -148,7 +148,7 @@ export function Header({
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-[8px] border border-hairline bg-charcoal text-ink md:hidden cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[8px] border border-hairline bg-charcoal text-ink md:hidden cursor-pointer"
           >
             {mobileOpen ? (
               <CloseIcon className="h-[18px] w-[18px]" />
@@ -164,9 +164,9 @@ export function Header({
         <nav
           id="mobile-nav-drawer"
           aria-label="Mobile navigation"
-          className="border-t border-hairline bg-charcoal px-4 py-3 md:hidden"
+          className="border-t border-hairline bg-charcoal px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
         >
-          <ul className="flex flex-col gap-1">
+          <ul className="flex flex-col gap-1.5">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <a

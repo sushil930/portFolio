@@ -104,10 +104,18 @@ body {
   top: 1rem;
 }
 
-/* Accessible focus outlines */
+/* Accessible focus outlines & touch optimization */
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
   outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  touch-action: manipulation;
 }
 
 /* Interactive CV HUD Radial Mask Reveal (modern-web-guidance: interactive-content-reveal) */
@@ -152,13 +160,13 @@ body {
 dialog.ascii-dialog {
   margin: auto;
   padding: 0;
-  max-width: min(92vw, 52rem);
-  width: 100%;
-  max-height: 88dvh;
+  width: calc(100% - 1rem);
+  max-width: 52rem;
+  max-height: 90dvh;
   background-color: var(--bg-charcoal);
   color: var(--fg-primary);
   border: 1px solid var(--border-hairline);
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
   opacity: 0;
@@ -166,6 +174,14 @@ dialog.ascii-dialog {
   transition-duration: 0.22s;
   transition-timing-function: var(--ease-out);
   transition-behavior: allow-discrete;
+}
+
+@media (min-width: 640px) {
+  dialog.ascii-dialog {
+    width: min(92vw, 52rem);
+    max-height: 88dvh;
+    border-radius: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

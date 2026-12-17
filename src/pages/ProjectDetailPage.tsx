@@ -123,7 +123,7 @@ export function ProjectDetailPage({
                 handleLink(e, `/projects/${encodeURIComponent(prevProject.id)}`)
               }
               aria-label={`Previous project: ${prevProject.title}`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-hairline bg-charcoal text-silver hover:border-hud hover:text-ink transition-colors"
+              className="inline-flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-[6px] border border-hairline bg-charcoal text-silver hover:border-hud hover:text-ink transition-colors"
             >
               <ArrowLeftIcon className="h-4 w-4" />
             </a>
@@ -133,7 +133,7 @@ export function ProjectDetailPage({
                 handleLink(e, `/projects/${encodeURIComponent(nextProject.id)}`)
               }
               aria-label={`Next project: ${nextProject.title}`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-hairline bg-charcoal text-silver hover:border-hud hover:text-ink transition-colors"
+              className="inline-flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-[6px] border border-hairline bg-charcoal text-silver hover:border-hud hover:text-ink transition-colors"
             >
               <ArrowRightIcon className="h-4 w-4" />
             </a>
@@ -244,7 +244,7 @@ export function ProjectDetailPage({
               </a>
             </div>
 
-            <div className="p-6 sm:p-8 lg:p-10">
+            <div className="p-4 sm:p-7 lg:p-10">
               {project.readme ? (
                 <MarkdownRenderer
                   markdown={project.readme}

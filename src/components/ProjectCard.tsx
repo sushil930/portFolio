@@ -52,7 +52,7 @@ export function ProjectCard({
       <div
         ref={stageRef}
         onPointerMove={handlePointerMove}
-        className="cv-xray-container relative h-56 sm:h-64 w-full border-b border-hairline bg-void overflow-hidden"
+        className="cv-xray-container relative h-44 sm:h-60 w-full border-b border-hairline bg-void overflow-hidden"
       >
         <AsciiCanvas
           scene={project.scene}
@@ -74,7 +74,7 @@ export function ProjectCard({
       </div>
 
       {/* Project Content Body */}
-      <div className="flex flex-1 flex-col justify-between gap-6 p-6">
+      <div className="flex flex-1 flex-col justify-between gap-5 p-4 sm:gap-6 sm:p-6">
         <div>
           <div className="mb-2 flex items-center justify-between gap-2 text-xs text-silver">
             <span>{project.role}</span>

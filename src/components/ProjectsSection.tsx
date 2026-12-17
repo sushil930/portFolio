@@ -36,7 +36,7 @@ export function ProjectsSection({
       aria-labelledby="work-heading"
       className="border-b border-hairline bg-void py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col gap-6 border-b border-hairline pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>

@@ -12,6 +12,7 @@ interface HeroSectionProps {
   mode: AsciiRenderMode;
   heroScene: AsciiSceneId;
   introPhase?: HeroIntroPhase;
+  useThreadBridge?: boolean;
   onAssemblyComplete?: () => void;
   onOpenTerminal: () => void;
 }
@@ -22,6 +23,7 @@ export function HeroSection({
   mode,
   heroScene,
   introPhase = 'done',
+  useThreadBridge = false,
   onAssemblyComplete,
   onOpenTerminal,
 }: HeroSectionProps) {
@@ -52,15 +54,24 @@ export function HeroSection({
       >
         {/* Full-Width Interactive ASCII Stage + Calm Editorial Lockup */}
         <div className="relative flex flex-col sm:min-h-[620px] lg:min-h-[700px] xl:min-h-[740px] sm:justify-end">
-          <div className="relative h-[220px] w-full sm:absolute sm:inset-0 sm:h-full">
+          <div className="relative h-[190px] w-full sm:absolute sm:inset-0 sm:h-full">
             {heroScene === 'creationHands' ? (
-              <HeroAsciiCanvas
-                verticalAlign={isWideStage ? 'upper' : 'center'}
-                introPhase={introPhase}
-                onAssemblyComplete={onAssemblyComplete}
-                pointerSourceRef={stageRef}
-                ariaLabel="Interactive full-width ASCII artwork of a robotic hand and human hand reaching toward one another"
-              />
+              useThreadBridge ? (
+                <div
+                  id="hero-ascii-stage"
+                  role="img"
+                  aria-label="Interactive full-width ASCII artwork of a robotic hand and human hand reaching toward one another"
+                  className="h-full w-full"
+                />
+              ) : (
+                <HeroAsciiCanvas
+                  verticalAlign={isWideStage ? 'upper' : 'center'}
+                  introPhase={introPhase}
+                  onAssemblyComplete={onAssemblyComplete}
+                  pointerSourceRef={stageRef}
+                  ariaLabel="Interactive full-width ASCII artwork of a robotic hand and human hand reaching toward one another"
+                />
+              )
             ) : (
               <AsciiCanvas
                 scene={heroScene}
@@ -76,7 +87,7 @@ export function HeroSection({
 
             <div
               aria-hidden="true"
-              className="hero-stage-scrim pointer-events-none hidden sm:block absolute inset-0"
+              className="hero-stage-scrim pointer-events-none hidden sm:block absolute inset-0 z-[3]"
             />
           </div>
 
@@ -87,22 +98,22 @@ export function HeroSection({
                 : 'opacity-100 translate-y-0 delay-300'
             }`}
           >
-            <div className="mx-auto max-w-[84rem] px-4 py-8 sm:px-6 sm:pb-12 sm:pt-36 lg:px-8 lg:pb-16">
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <div className="mx-auto max-w-[84rem] px-4 py-6 sm:px-6 sm:pb-12 sm:pt-36 lg:px-8 lg:pb-16">
+              <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
                 <div className="lg:col-span-7">
-                  <div className="mb-3 flex items-center gap-2 text-xs font-medium text-silver">
+                  <div className="mb-2.5 sm:mb-3 flex items-center gap-2 text-xs font-medium text-silver">
                     <span
-                      className="inline-block h-1.5 w-1.5 rounded-full bg-telemetry"
+                      className="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-telemetry"
                       aria-hidden="true"
                     />
-                    <span>
+                    <span className="leading-snug">
                       {PORTFOLIO_CONFIG.brand.role} · {PORTFOLIO_CONFIG.brand.location}
                     </span>
                   </div>
 
                   <h1
                     id="hero-heading"
-                    className="font-display text-4xl font-medium tracking-[-0.03em] text-ink sm:text-[3.375rem] lg:text-[4rem] leading-[1.05]"
+                    className="font-display text-[2rem] font-medium tracking-[-0.03em] text-ink sm:text-[3.375rem] lg:text-[4rem] leading-[1.06]"
                   >
                     <span className={HeroLineClass}>
                       {PORTFOLIO_CONFIG.hero.titleLine1}
@@ -125,10 +136,10 @@ export function HeroSection({
                     {PORTFOLIO_CONFIG.hero.description}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                     <a
                       href="#work"
-                      className="unslop-ease inline-flex h-11 items-center gap-2 rounded-[8px] bg-ink px-5 text-sm font-medium text-void hover:opacity-90 transition-opacity"
+                      className="unslop-ease inline-flex h-11 w-full justify-center sm:w-auto items-center gap-2 rounded-[8px] bg-ink px-5 text-sm font-medium text-void hover:opacity-90 transition-opacity"
                     >
                       <span>{PORTFOLIO_CONFIG.hero.ctaPrimary}</span>
                       <ArrowUpRightIcon className="h-4 w-4 shrink-0" />
@@ -137,11 +148,11 @@ export function HeroSection({
                     <button
                       type="button"
                       onClick={onOpenTerminal}
-                      className="unslop-ease inline-flex h-11 items-center gap-2 rounded-[8px] border border-hairline bg-charcoal px-4 text-sm font-medium text-ink hover:border-hud transition-colors cursor-pointer"
+                      className="unslop-ease inline-flex h-11 w-full justify-center sm:w-auto items-center gap-2 rounded-[8px] border border-hairline bg-charcoal px-4 text-sm font-medium text-ink hover:border-hud transition-colors cursor-pointer"
                     >
                       <TerminalIcon className="h-4 w-4 shrink-0 text-silver" />
                       <span>{PORTFOLIO_CONFIG.hero.ctaSecondary}</span>
-                      <kbd className="ml-1 rounded border border-hairline bg-void px-1.5 py-0.5 font-mono text-xs text-ash">
+                      <kbd className="hidden sm:inline-block ml-1 rounded border border-hairline bg-void px-1.5 py-0.5 font-mono text-xs text-ash">
                         /
                       </kbd>
                     </button>

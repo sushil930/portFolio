@@ -1,7 +1,13 @@
 import { PORTFOLIO_CONFIG } from '../data/portfolio';
 import { CapabilitiesAsciiCanvas } from './CapabilitiesAsciiCanvas';
 
-export function VisionSection() {
+interface VisionSectionProps {
+  renderEmbeddedArt?: boolean;
+}
+
+export function VisionSection({
+  renderEmbeddedArt = true,
+}: VisionSectionProps) {
   return (
     <section
       id="vision"
@@ -9,7 +15,7 @@ export function VisionSection() {
       className="border-b border-hairline bg-charcoal py-16 sm:py-24"
     >
       <div className="mx-auto max-w-[84rem] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 border-b border-hairline pb-8 sm:flex-row sm:items-end sm:justify-between">
+        <div className="relative z-10 flex flex-col gap-4 border-b border-hairline pb-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-medium text-silver">
               02 · Capabilities
@@ -29,16 +35,24 @@ export function VisionSection() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-          {/* Interactive ASCII artwork generated from ascii-image.jpeg */}
+          {/* Interactive ASCII artwork target box (filled by AsciiThreadBridge or fallback canvas) */}
           <div
             id="vision-flower-stage"
+            role={renderEmbeddedArt ? undefined : 'img'}
+            aria-label={
+              renderEmbeddedArt
+                ? undefined
+                : 'Interactive ASCII art of reaching hands assembled from hero thread'
+            }
             className="lg:col-span-5 relative min-h-[26rem] sm:min-h-[34rem] lg:min-h-0 overflow-hidden rounded-[14px] border border-hairline bg-void"
           >
-            <CapabilitiesAsciiCanvas ariaLabel="Interactive ASCII art of reaching hands" />
+            {renderEmbeddedArt && (
+              <CapabilitiesAsciiCanvas ariaLabel="Interactive ASCII art of reaching hands" />
+            )}
           </div>
 
           {/* 4 Engineering Domains */}
-          <div className="lg:col-span-7 flex flex-col justify-between gap-4">
+          <div className="relative z-10 lg:col-span-7 flex flex-col justify-between gap-4">
             {PORTFOLIO_CONFIG.capabilities.map((cap) => (
               <div
                 key={cap.code}

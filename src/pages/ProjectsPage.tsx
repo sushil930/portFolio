@@ -212,21 +212,21 @@ export function ProjectsPage({
           </div>
 
           <dl className="lg:col-span-4 grid grid-cols-3 gap-px overflow-hidden rounded-[12px] border border-hairline bg-hairline">
-            <div className="bg-charcoal px-4 py-3.5">
+            <div className="bg-charcoal px-3 py-3 sm:px-4 sm:py-3.5">
               <dt className="text-xs text-silver">Projects</dt>
-              <dd className="mt-1 font-mono text-lg font-medium tabular-nums text-ink">
+              <dd className="mt-1 font-mono text-base sm:text-lg font-medium tabular-nums text-ink">
                 {ACTIVE_PROJECTS.length}
               </dd>
             </div>
-            <div className="bg-charcoal px-4 py-3.5">
+            <div className="bg-charcoal px-3 py-3 sm:px-4 sm:py-3.5">
               <dt className="text-xs text-silver">
                 {totalStars > 0 ? 'GH stars' : 'Stack tags'}
               </dt>
-              <dd className="mt-1 font-mono text-lg font-medium tabular-nums text-ink">
+              <dd className="mt-1 font-mono text-base sm:text-lg font-medium tabular-nums text-ink">
                 {totalStars > 0 ? totalStars : uniqueStackCount}
               </dd>
             </div>
-            <div className="bg-charcoal px-4 py-3.5">
+            <div className="bg-charcoal px-3 py-3 sm:px-4 sm:py-3.5">
               <dt className="text-xs text-silver">Latest push</dt>
               <dd className="mt-1 font-mono text-sm sm:text-base font-medium tabular-nums text-ink truncate">
                 {latestSyncLabel}
@@ -412,14 +412,14 @@ export function ProjectsPage({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search title, stack, or commit..."
-                className="h-10 w-full rounded-[8px] border border-hairline bg-charcoal pl-9 pr-9 text-sm text-ink placeholder:text-ash focus:border-accent"
+                className="h-11 w-full rounded-[8px] border border-hairline bg-charcoal pl-9 pr-11 text-base sm:h-10 sm:pr-9 sm:text-sm text-ink placeholder:text-ash focus:border-accent"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-[6px] text-ash hover:text-ink absolute right-1.5 top-1/2 -translate-y-1/2 cursor-pointer"
+                  className="inline-flex h-9 w-9 sm:h-7 sm:w-7 items-center justify-center rounded-[6px] text-ash hover:text-ink absolute right-1 sm:right-1.5 top-1/2 -translate-y-1/2 cursor-pointer"
                 >
                   <CloseIcon className="h-4 w-4" />
                 </button>
@@ -439,7 +439,7 @@ export function ProjectsPage({
                   id="archive-sort"
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as SortOption)}
-                  className="h-10 rounded-[8px] border border-hairline bg-charcoal px-3 text-xs sm:text-sm text-ink focus:border-accent cursor-pointer"
+                  className="h-11 rounded-[8px] border border-hairline bg-charcoal px-3 text-base sm:h-10 sm:text-sm text-ink focus:border-accent cursor-pointer"
                 >
                   <option value="recent">Recent commit</option>
                   <option value="stars">Most starred</option>
@@ -457,7 +457,7 @@ export function ProjectsPage({
                   aria-pressed={viewMode === 'list'}
                   onClick={() => setViewMode('list')}
                   title="Index list view"
-                  className={`unslop-ease inline-flex h-9 items-center gap-1.5 rounded-[6px] px-3 text-xs font-medium transition-colors cursor-pointer ${
+                  className={`unslop-ease inline-flex h-10 sm:h-9 items-center gap-1.5 rounded-[6px] px-3 text-xs font-medium transition-colors cursor-pointer ${
                     viewMode === 'list'
                       ? 'bg-void text-ink border border-hairline'
                       : 'text-silver hover:text-ink border border-transparent'
@@ -471,7 +471,7 @@ export function ProjectsPage({
                   aria-pressed={viewMode === 'grid'}
                   onClick={() => setViewMode('grid')}
                   title="Grid card view"
-                  className={`unslop-ease inline-flex h-9 items-center gap-1.5 rounded-[6px] px-3 text-xs font-medium transition-colors cursor-pointer ${
+                  className={`unslop-ease inline-flex h-10 sm:h-9 items-center gap-1.5 rounded-[6px] px-3 text-xs font-medium transition-colors cursor-pointer ${
                     viewMode === 'grid'
                       ? 'bg-void text-ink border border-hairline'
                       : 'text-silver hover:text-ink border border-transparent'
@@ -489,7 +489,7 @@ export function ProjectsPage({
             <div
               role="group"
               aria-label="Filter projects by technology"
-              className="flex flex-wrap gap-1.5"
+              className="flex flex-wrap gap-2 sm:gap-1.5"
             >
               {filters.map((tag) => {
                 const active = filterTag === tag;
@@ -499,7 +499,7 @@ export function ProjectsPage({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setFilterTag(tag)}
-                    className={`unslop-ease h-8 rounded-[6px] px-3 text-xs font-medium border transition-colors cursor-pointer ${
+                    className={`unslop-ease h-9 sm:h-8 rounded-[6px] px-3 text-xs font-medium border transition-colors cursor-pointer ${
                       active
                         ? 'border-ink bg-ink text-void'
                         : 'border-hairline bg-charcoal text-silver hover:border-hud hover:text-ink'
@@ -576,7 +576,7 @@ export function ProjectsPage({
               return (
                 <article
                   key={project.id}
-                  className="unslop-ease group grid grid-cols-1 gap-4 p-5 transition-colors hover:bg-elevated lg:grid-cols-12 lg:items-center"
+                  className="unslop-ease group grid grid-cols-1 gap-4 p-4 sm:p-5 transition-colors hover:bg-elevated lg:grid-cols-12 lg:items-center"
                 >
                   {/* Thumbnail + Title / Description */}
                   <div className="lg:col-span-5 flex items-start gap-4 min-w-0">
@@ -679,7 +679,7 @@ export function ProjectsPage({
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`View ${project.title} source on GitHub`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-hairline bg-void text-silver hover:border-hud hover:text-ink transition-colors"
+                        className="inline-flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-[6px] border border-hairline bg-void text-silver hover:border-hud hover:text-ink transition-colors"
                       >
                         <ArrowUpRightIcon className="h-4 w-4" />
                       </a>
@@ -687,7 +687,7 @@ export function ProjectsPage({
                         href={detailHref}
                         onClick={(e) => handleLink(e, detailHref)}
                         aria-label={`Read ${project.title} case study`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] bg-ink text-void hover:opacity-90 transition-opacity"
+                        className="inline-flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-[6px] bg-ink text-void hover:opacity-90 transition-opacity"
                       >
                         <ArrowRightIcon className="h-4 w-4" />
                       </a>

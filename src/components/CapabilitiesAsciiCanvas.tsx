@@ -111,7 +111,7 @@ export function CapabilitiesAsciiCanvas({
       const rect = canvas.getBoundingClientRect();
       width = Math.max(120, Math.floor(rect.width));
       height = Math.max(120, Math.floor(rect.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, width < 520 ? 1.5 : 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
 

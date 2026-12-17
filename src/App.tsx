@@ -15,6 +15,7 @@ import {
 } from './utils/theme';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
+import { AsciiThreadBridge } from './components/AsciiThreadBridge';
 import { type HeroIntroPhase } from './components/HeroAsciiCanvas';
 import { LoadingScreen } from './components/LoadingScreen';
 import { ProjectsSection } from './components/ProjectsSection';
@@ -51,6 +52,24 @@ export function App() {
   );
   const [showLoader, setShowLoader] = useState(() => introPhase === 'loading');
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onChange = (e: MediaQueryListEvent) =>
+      setPrefersReducedMotion(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const useThreadBridge =
+    route.page === 'home' &&
+    heroScene === 'creationHands' &&
+    !prefersReducedMotion;
 
   const navigate = useCallback((to: string) => {
     const [rawPath, hash] = to.split('#');
@@ -213,10 +232,18 @@ export function App() {
 
         {route.page === 'home' && (
           <>
+            {useThreadBridge && (
+              <AsciiThreadBridge
+                introPhase={introPhase}
+                onAssemblyComplete={handleAssemblyComplete}
+              />
+            )}
+
             <HeroSection
               mode={mode}
               heroScene={heroScene}
               introPhase={introPhase}
+              useThreadBridge={useThreadBridge}
               onAssemblyComplete={handleAssemblyComplete}
               onOpenTerminal={() => setTerminalOpen(true)}
             />
@@ -227,7 +254,7 @@ export function App() {
               onNavigate={navigate}
             />
 
-            <VisionSection />
+            <VisionSection renderEmbeddedArt={!useThreadBridge} />
 
             <ManifestoSection />
 
