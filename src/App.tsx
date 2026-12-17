@@ -25,6 +25,7 @@ import { ContactSection } from './components/ContactSection';
 import { TerminalModal } from './components/TerminalModal';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
+import { MobileApp } from './mobile/MobileApp';
 
 function getInitialRoute(): AppRoute {
   if (typeof window === 'undefined') return { page: 'home' };
@@ -180,8 +181,9 @@ export function App() {
     };
   }, [scheme]);
 
-  // Keyboard shortcut '/' or Ctrl/Cmd+K to launch CLI safely
+  // Keyboard shortcut '/' or Ctrl/Cmd+K to launch CLI safely (desktop only)
   useEffect(() => {
+    if (isMobile) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.isComposing) return;
       const activeTag = document.activeElement?.tagName.toLowerCase();
@@ -203,7 +205,7 @@ export function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [terminalOpen]);
+  }, [isMobile, terminalOpen]);
 
   const handleLoaderComplete = useCallback(() => {
     setShowLoader(false);
@@ -220,6 +222,17 @@ export function App() {
     },
     [navigate]
   );
+
+  if (isMobile) {
+    return (
+      <MobileApp
+        route={route}
+        resolvedTheme={resolvedTheme}
+        onCycleTheme={handleCycleTheme}
+        onNavigate={navigate}
+      />
+    );
+  }
 
   return (
     <>

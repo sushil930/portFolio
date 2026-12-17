@@ -10,6 +10,8 @@
     "sync:github": "node ./scripts/sync-github.mjs"
   },
   "dependencies": {
+    "@astryxdesign/cli": "^0.7.27",
+    "@astryxdesign/core": "^0.7.27",
     "mermaid": "^12.4.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
