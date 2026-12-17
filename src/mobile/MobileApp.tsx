@@ -1,12 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import '@astryxdesign/core/astryx.css';
-import {
-  Button,
-  HStack,
-  LinkProvider,
-  StatusDot,
-  Theme,
-} from '@astryxdesign/core';
+import { Button, LinkProvider, Theme } from '@astryxdesign/core';
 import { PORTFOLIO_CONFIG } from '../data/portfolio';
 import { isPlainLeftClick, type AppRoute } from '../utils/router';
 import {
@@ -128,31 +122,24 @@ export function MobileApp({
               <span>{PORTFOLIO_CONFIG.brand.fullName}</span>
             </button>
 
-            <HStack gap={2} align="center">
-              <StatusDot
-                variant="success"
-                label={PORTFOLIO_CONFIG.brand.availability}
-                isPulsing={false}
-              />
-              <Button
-                label={
-                  resolvedTheme === 'dark'
-                    ? 'Switch to light theme'
-                    : 'Switch to dark theme'
-                }
-                variant="ghost"
-                size="md"
-                isIconOnly
-                icon={
-                  resolvedTheme === 'dark' ? (
-                    <SunIcon className="h-4 w-4" />
-                  ) : (
-                    <MoonIcon className="h-4 w-4" />
-                  )
-                }
-                onClick={onCycleTheme}
-              />
-            </HStack>
+            <Button
+              label={
+                resolvedTheme === 'dark'
+                  ? 'Switch to light theme'
+                  : 'Switch to dark theme'
+              }
+              variant="ghost"
+              size="md"
+              isIconOnly
+              icon={
+                resolvedTheme === 'dark' ? (
+                  <SunIcon className="h-4 w-4" />
+                ) : (
+                  <MoonIcon className="h-4 w-4" />
+                )
+              }
+              onClick={onCycleTheme}
+            />
           </header>
 
           <main id="mobile-main-content" className="ink-mobile-main">

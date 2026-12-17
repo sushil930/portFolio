@@ -1,14 +1,16 @@
 import { defineTheme } from '@astryxdesign/core/theme';
 
 /**
- * Mobile-only Astryx theme aligned with the portfolio's Ink Light/Dark palette.
- * Scoped exclusively to `<Theme theme={mobileInkTheme}>` in `src/mobile/MobileApp.tsx`,
- * with zero motion durations to keep mobile completely static and snappy.
+ * Console-inspired Astryx mobile theme (Graphite dark / Architectural paper light).
+ * - Warm Amber signal carries primary human actions and selection focus.
+ * - Cool Instrument blue (local --color-cool token) marks system measurements, SHAs, and latency.
+ * - Zero motion durations (`0ms`) preserve a completely static, crisp mobile surface.
+ * - Scoped exclusively to `<Theme theme={mobileInkTheme}>` in `src/mobile/MobileApp.tsx`.
  */
 export const mobileInkTheme = defineTheme({
   name: 'ink-mobile',
   color: {
-    accent: ['#275ae0', '#5f8eff'],
+    accent: ['#9a5b08', '#eeb43d'],
     neutralStyle: 'cool',
   },
   typography: {
@@ -19,8 +21,15 @@ export const mobileInkTheme = defineTheme({
       weight: 'normal',
     },
     heading: {
-      weight: 'semibold',
-      weights: { 1: 'semibold', 2: 'semibold', 3: 'semibold', 4: 'medium' },
+      weight: 'medium',
+      weights: {
+        1: 'medium',
+        2: 'medium',
+        3: 'medium',
+        4: 'medium',
+        5: 'medium',
+        6: 'medium',
+      },
     },
     code: {
       family: 'JetBrains Mono',
@@ -28,7 +37,7 @@ export const mobileInkTheme = defineTheme({
       weight: 'normal',
     },
   },
-  radius: { base: 4, multiplier: 1 },
+  radius: { base: 3, multiplier: 1 },
   motion: {
     fast: 0,
     medium: 0,
@@ -36,23 +45,80 @@ export const mobileInkTheme = defineTheme({
     ratio: 1,
   },
   tokens: {
-    '--color-background-body': ['#f5f7fa', '#0b0d14'],
-    '--color-background-surface': ['#ffffff', '#121622'],
-    '--color-background-card': ['#ffffff', '#121622'],
-    '--color-background-muted': ['#ebeef4', '#161b29'],
-    '--color-background-popover': ['#ffffff', '#1a2030'],
-    '--color-text-primary': ['#111622', '#edf0f7'],
-    '--color-text-secondary': ['#4a5368', '#9da6b9'],
-    '--color-text-disabled': ['#697389', '#6c768d'],
-    '--color-icon-primary': ['#111622', '#edf0f7'],
-    '--color-icon-secondary': ['#4a5368', '#9da6b9'],
-    '--color-border': ['#d8dee8', '#1f2535'],
-    '--color-border-emphasized': ['#9aa5b8', '#364057'],
-    '--color-border-control': ['#9aa5b8', '#364057'],
-    '--color-success': ['#15804d', '#34c07e'],
-    '--color-error': ['#c83737', '#ef6f6f'],
-    '--color-text-accent': ['#275ae0', '#5f8eff'],
-    '--color-icon-accent': ['#275ae0', '#5f8eff'],
+    '--color-background-body': [
+      'oklch(97.5% 0.006 85)',
+      'oklch(17% 0.008 250)',
+    ],
+    '--color-background-surface': [
+      'oklch(99.2% 0.003 85)',
+      'oklch(21% 0.009 250)',
+    ],
+    '--color-background-card': [
+      'oklch(99.2% 0.003 85)',
+      'oklch(21% 0.009 250)',
+    ],
+    '--color-background-muted': [
+      'oklch(94% 0.006 85)',
+      'oklch(13.5% 0.007 250)',
+    ],
+    '--color-background-popover': [
+      'oklch(99.2% 0.003 85)',
+      'oklch(21% 0.009 250)',
+    ],
+    '--color-text-primary': [
+      'oklch(19% 0.010 60)',
+      'oklch(95% 0.005 250)',
+    ],
+    '--color-text-secondary': [
+      'oklch(40% 0.012 250)',
+      'oklch(81% 0.008 250)',
+    ],
+    '--color-text-disabled': [
+      'oklch(55% 0.010 250)',
+      'oklch(68% 0.010 250)',
+    ],
+    '--color-icon-primary': [
+      'oklch(19% 0.010 60)',
+      'oklch(95% 0.005 250)',
+    ],
+    '--color-icon-secondary': [
+      'oklch(45% 0.012 250)',
+      'oklch(71% 0.010 250)',
+    ],
+    '--color-border': [
+      'oklch(86% 0.008 250)',
+      'oklch(31% 0.010 250)',
+    ],
+    '--color-border-emphasized': [
+      'oklch(72% 0.010 250)',
+      'oklch(42% 0.012 250)',
+    ],
+    '--color-border-control': [
+      'oklch(72% 0.010 250)',
+      'oklch(42% 0.012 250)',
+    ],
+    '--color-info': ['oklch(48% 0.14 250)', 'oklch(77% 0.12 245)'],
+    '--color-info-muted': ['oklch(93% 0.025 245)', 'oklch(26% 0.045 245)'],
+    '--color-on-info': ['oklch(99% 0.002 250)', 'oklch(17% 0.008 250)'],
+    '--color-text-info': ['oklch(42% 0.14 250)', 'oklch(82% 0.10 245)'],
+    '--color-on-info-muted': ['oklch(42% 0.14 250)', 'oklch(82% 0.10 245)'],
+    '--color-success': ['oklch(48% 0.13 150)', 'oklch(76% 0.13 150)'],
+    '--color-success-muted': ['oklch(93% 0.03 150)', 'oklch(24.5% 0.03 150)'],
+    '--color-on-success': ['oklch(99% 0.002 150)', 'oklch(17% 0.008 250)'],
+    '--color-text-success': ['oklch(38% 0.12 150)', 'oklch(82% 0.12 150)'],
+    '--color-on-success-muted': ['oklch(38% 0.12 150)', 'oklch(82% 0.12 150)'],
+    '--color-error': ['oklch(50% 0.17 25)', 'oklch(72% 0.15 27)'],
+    '--color-error-muted': ['oklch(94% 0.03 25)', 'oklch(24.5% 0.035 25)'],
+    '--color-on-error': ['oklch(99% 0.002 25)', 'oklch(17% 0.008 250)'],
+    '--color-text-error': ['oklch(42% 0.16 25)', 'oklch(82% 0.12 27)'],
+    '--color-on-error-muted': ['oklch(42% 0.16 25)', 'oklch(82% 0.12 27)'],
+    '--color-shadow': ['transparent', 'transparent'],
+    '--shadow-low': 'none',
+    '--shadow-med': 'none',
+    '--shadow-high': 'none',
+    '--radius-inner': '4px',
+    '--radius-element': '6px',
+    '--radius-container': '10px',
     '--duration-fast-min': '0ms',
     '--duration-fast': '0ms',
     '--duration-fast-max': '0ms',
@@ -64,11 +130,21 @@ export const mobileInkTheme = defineTheme({
     '--duration-slow-max': '0ms',
     '--duration-exit': '0ms',
   },
+  localTokens: {
+    '--color-cool': ['oklch(48% 0.14 250)', 'oklch(77% 0.12 245)'],
+    '--color-cool-soft': ['oklch(93% 0.025 245)', 'oklch(26% 0.045 245)'],
+    '--color-accent-soft': ['oklch(93% 0.04 80)', 'oklch(27% 0.045 80)'],
+  },
   components: {
     button: {
       base: {
         fontWeight: '500',
-        transition: 'none',
+        borderRadius: 'var(--radius-element)',
+        whiteSpace: 'nowrap',
+      },
+      'variant:secondary': {
+        backgroundColor: 'var(--color-background-card)',
+        borderColor: 'var(--color-border-emphasized)',
       },
       'size:md': {
         minHeight: '44px',
@@ -81,13 +157,20 @@ export const mobileInkTheme = defineTheme({
       base: {
         borderColor: 'var(--color-border)',
         backgroundColor: 'var(--color-background-card)',
+        borderRadius: 'var(--radius-container)',
+        boxShadow: 'none',
+      },
+      'variant:muted': {
+        backgroundColor: 'var(--color-background-muted)',
+        borderColor: 'var(--color-border)',
       },
     },
     badge: {
       base: {
-        fontFamily: 'var(--font-family-code)',
-        fontSize: '0.7rem',
+        fontFamily: 'var(--font-family-body)',
+        fontSize: '0.75rem',
         fontWeight: '500',
+        borderRadius: 'var(--radius-inner)',
       },
     },
   },

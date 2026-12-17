@@ -2,8 +2,6 @@ import { useState } from 'react';
 import {
   Badge,
   Button,
-  Card,
-  Divider,
   Heading,
   HStack,
   List,
@@ -43,27 +41,26 @@ export function MobileProjectDetailView({
 
   if (!project) {
     return (
-      <Card padding={5}>
-        <VStack gap={3} align="start">
-          <Text type="supporting" color="secondary">
-            Case study
-          </Text>
-          <Heading level={1}>Project not found</Heading>
-          <Text type="body" color="secondary">
-            No synced repository matches &ldquo;{projectId}&rdquo;.
-          </Text>
-          <HStack gap={2} width="100%">
-            <Button
-              label="Browse projects"
-              variant="primary"
-              width="100%"
-              icon={<ArrowLeftIcon className="h-4 w-4" />}
-              href="/projects"
-            />
-            <Button label="Home" variant="secondary" width="100%" href="/" />
-          </HStack>
-        </VStack>
-      </Card>
+      <section className="ink-console-panel">
+        <div className="ink-console-cell">
+          <VStack gap={3} align="start">
+            <Heading level={1}>Project not found</Heading>
+            <Text type="body" color="secondary">
+              No synced repository matches &ldquo;{projectId}&rdquo;.
+            </Text>
+            <div className="ink-console-actions-equal" style={{ width: '100%' }}>
+              <Button
+                label="Repositories"
+                variant="primary"
+                width="100%"
+                icon={<ArrowLeftIcon className="h-4 w-4" />}
+                href="/projects"
+              />
+              <Button label="Home" variant="secondary" width="100%" href="/" />
+            </div>
+          </VStack>
+        </div>
+      </section>
     );
   }
 
@@ -90,42 +87,43 @@ export function MobileProjectDetailView({
     Boolean(project.liveUrl) || project.paperUrl !== project.repoUrl;
 
   return (
-    <VStack gap={4}>
+    <VStack gap={5}>
       {/* Breadcrumb + Index Counter */}
       <HStack justify="between" align="center" gap={2}>
         <Button
-          label="All projects"
+          label="Repositories"
           variant="ghost"
           size="sm"
           icon={<ArrowLeftIcon className="h-4 w-4" />}
           href="/projects"
         />
-        <Text type="code" color="secondary" hasTabularNumbers>
+        <span className="ink-console-measured">
           {String(currentIndex + 1).padStart(2, '0')} /{' '}
           {String(projects.length).padStart(2, '0')}
-        </Text>
+        </span>
       </HStack>
 
       {/* Project Title & Metadata Header */}
       <VStack gap={2}>
+        <Heading level={1}>{project.title}</Heading>
+
         <HStack gap={2} align="center" wrap="wrap">
-          <Badge variant="neutral" label={project.statusTag} />
+          <span className="ink-console-status-chip">{project.statusTag}</span>
+          <Text type="code" color="secondary">
+            {project.fileName}
+          </Text>
           <Text type="supporting" color="secondary" hasTabularNumbers>
             {project.year}
           </Text>
-          {typeof project.stars === 'number' && (
-            <Badge
-              variant="neutral"
-              icon={<StarIcon className="h-3 w-3" />}
-              label={`${project.stars} stars`}
-            />
+          {typeof project.stars === 'number' && project.stars > 0 && (
+            <HStack gap={1} align="center">
+              <StarIcon className="h-4 w-4 shrink-0" />
+              <Text type="supporting" color="secondary" hasTabularNumbers>
+                {project.stars} stars
+              </Text>
+            </HStack>
           )}
         </HStack>
-
-        <Heading level={1}>{project.title}</Heading>
-        <Text type="code" color="secondary">
-          {project.subtitle}
-        </Text>
 
         {project.summary && project.summary !== project.subtitle && (
           <Text type="body" color="secondary">
@@ -137,7 +135,7 @@ export function MobileProjectDetailView({
       {/* Actions */}
       <VStack gap={2}>
         <Button
-          label="Open GitHub repository"
+          label="Open on GitHub"
           variant="primary"
           size="lg"
           width="100%"
@@ -148,7 +146,7 @@ export function MobileProjectDetailView({
         />
 
         {hasSecondaryLink ? (
-          <div className="ink-mobile-metrics-grid">
+          <div className="ink-console-actions-equal">
             <Button
               label={project.liveUrl ? 'Live demo' : 'Benchmarks'}
               variant="secondary"
@@ -159,7 +157,7 @@ export function MobileProjectDetailView({
               endContent={<ArrowUpRightIcon className="h-4 w-4" />}
             />
             <Button
-              label={copiedUrl ? 'Copied' : 'Copy URL'}
+              label={copiedUrl ? 'Copied' : 'Copy link'}
               variant="secondary"
               width="100%"
               icon={
@@ -174,7 +172,7 @@ export function MobileProjectDetailView({
           </div>
         ) : (
           <Button
-            label={copiedUrl ? 'Copied' : 'Copy URL'}
+            label={copiedUrl ? 'Copied' : 'Copy link'}
             variant="secondary"
             width="100%"
             icon={
@@ -189,127 +187,134 @@ export function MobileProjectDetailView({
         )}
       </VStack>
 
-      {/* Tabs: README vs Details */}
+      {/* Tabs: Documentation vs Metrics & Commits */}
       <TabList
         role="tablist"
-        aria-label="Project details sections"
+        aria-label="Repository documentation and commit record"
         layout="fill"
         hasDivider
         value={activeTab}
         onChange={(v) => setActiveTab(v as DetailTab)}
       >
-        <Tab value="readme" label="README.md" panelId="mobile-panel-readme" />
+        <Tab
+          value="readme"
+          label="Documentation"
+          panelId="mobile-panel-readme"
+        />
         <Tab
           value="details"
-          label="Details & commits"
+          label="Metrics and commits"
           panelId="mobile-panel-details"
         />
       </TabList>
 
       {activeTab === 'readme' && (
-        <Card id="mobile-panel-readme" role="tabpanel" padding={4}>
-          <VStack gap={3}>
-            <HStack justify="between" align="center" gap={2}>
-              <Text type="code" weight="medium">
-                README.md
-              </Text>
-              <Button
-                label="View on GitHub"
-                variant="ghost"
-                size="sm"
-                href={readmeGithubUrl}
-                target="_blank"
-                rel="noreferrer"
-                endContent={<ArrowUpRightIcon className="h-3.5 w-3.5" />}
+        <section
+          id="mobile-panel-readme"
+          role="tabpanel"
+          className="ink-console-panel"
+        >
+          <div className="ink-console-panel-head">
+            <Text type="code" weight="medium">
+              README.md
+            </Text>
+            <Button
+              label="Source"
+              variant="ghost"
+              size="sm"
+              href={readmeGithubUrl}
+              target="_blank"
+              rel="noreferrer"
+              endContent={<ArrowUpRightIcon className="h-3.5 w-3.5" />}
+            />
+          </div>
+
+          <div className="ink-mobile-readme">
+            {project.readme ? (
+              <MarkdownRenderer
+                markdown={project.readme}
+                repoFullName={project.fileName}
+                defaultBranch={project.defaultBranch}
               />
-            </HStack>
-
-            <Divider variant="subtle" />
-
-            <div className="ink-mobile-readme">
-              {project.readme ? (
-                <MarkdownRenderer
-                  markdown={project.readme}
-                  repoFullName={project.fileName}
-                  defaultBranch={project.defaultBranch}
-                />
-              ) : (
-                <VStack gap={3} align="start">
-                  <Text type="label">README.md not synced yet</Text>
-                  <Text type="supporting" color="secondary">
-                    Run <code className="ink-mobile-code">npm run sync:github</code>{' '}
-                    to fetch this repository&apos;s README from GitHub.
-                  </Text>
-                </VStack>
-              )}
-            </div>
-          </VStack>
-        </Card>
+            ) : (
+              <VStack gap={2} align="start">
+                <Text type="label">README.md not synced yet</Text>
+                <Text type="supporting" color="secondary">
+                  Run <code>npm run sync:github</code> to fetch this
+                  repository&apos;s README.
+                </Text>
+              </VStack>
+            )}
+          </div>
+        </section>
       )}
 
       {activeTab === 'details' && (
         <VStack id="mobile-panel-details" role="tabpanel" gap={4}>
-          {/* Key Metrics */}
-          <Card padding={4}>
-            <VStack gap={3}>
+          {/* Key Metrics Grid */}
+          <section className="ink-console-panel">
+            <div className="ink-console-panel-head">
               <Text type="label">Key metrics</Text>
-              <div className="ink-mobile-metrics-grid">
-                {project.metrics.map((m) => (
-                  <VStack key={m.label} gap={0.5}>
+            </div>
+            <div className="ink-console-grid-2">
+              {project.metrics.map((m) => (
+                <div key={m.label} className="ink-console-cell">
+                  <VStack gap={0.5}>
                     <Text type="supporting" color="secondary">
                       {m.label}
                     </Text>
-                    <Text type="large" weight="semibold" hasTabularNumbers>
+                    <Text type="large" weight="medium" hasTabularNumbers>
                       {m.value}
                     </Text>
                   </VStack>
-                ))}
-              </div>
-            </VStack>
-          </Card>
+                </div>
+              ))}
+            </div>
+          </section>
 
           {/* Latest Commit */}
           {project.latestCommit && (
-            <Card padding={4}>
-              <VStack gap={3}>
-                <HStack justify="between" align="center" gap={2}>
-                  <HStack gap={1.5} align="center">
-                    <GitCommitIcon className="h-4 w-4" />
-                    <Text type="label">Latest commit</Text>
+            <section className="ink-console-panel">
+              <div className="ink-console-panel-head">
+                <HStack gap={1.5} align="center">
+                  <GitCommitIcon className="h-4 w-4" />
+                  <Text type="label">Latest commit</Text>
+                </HStack>
+                <span className="ink-console-measured">
+                  {formatCommitDate(project.latestCommit.date)}
+                </span>
+              </div>
+
+              <div className="ink-console-cell">
+                <VStack gap={3}>
+                  <HStack gap={2} align="center">
+                    <span className="ink-console-sha">
+                      {project.latestCommit.shortSha}
+                    </span>
+                    <Text type="supporting" color="secondary">
+                      {project.latestCommit.author}
+                    </Text>
                   </HStack>
-                  <Text type="code" color="secondary" hasTabularNumbers>
-                    {formatCommitDate(project.latestCommit.date)}
-                  </Text>
-                </HStack>
 
-                <HStack gap={2} align="center">
-                  <Badge
-                    variant="info"
-                    label={project.latestCommit.shortSha}
+                  <Text type="body">{project.latestCommit.message}</Text>
+
+                  <Button
+                    label="Inspect commit"
+                    variant="secondary"
+                    size="md"
+                    width="100%"
+                    href={project.latestCommit.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    endContent={<ArrowUpRightIcon className="h-4 w-4" />}
                   />
-                  <Text type="supporting" color="secondary">
-                    by {project.latestCommit.author}
-                  </Text>
-                </HStack>
-
-                <Text type="body">{project.latestCommit.message}</Text>
-
-                <Button
-                  label="Inspect commit on GitHub"
-                  variant="secondary"
-                  size="md"
-                  width="100%"
-                  href={project.latestCommit.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  endContent={<ArrowUpRightIcon className="h-4 w-4" />}
-                />
-              </VStack>
-            </Card>
+                </VStack>
+              </div>
+            </section>
           )}
 
           {/* Repository Metadata */}
-          <Card padding={0}>
+          <section className="ink-console-panel">
             <List hasDividers density="compact" edge="outset">
               <ListItem
                 label="Repository"
@@ -321,11 +326,11 @@ export function MobileProjectDetailView({
               />
               {project.defaultBranch && (
                 <ListItem
-                  label="Default branch"
+                  label="Branch"
                   endContent={
-                    <Text type="code" color="secondary">
+                    <span className="ink-console-measured">
                       {project.defaultBranch}
-                    </Text>
+                    </span>
                   }
                 />
               )}
@@ -346,39 +351,60 @@ export function MobileProjectDetailView({
                 }
               />
             </List>
-          </Card>
+          </section>
 
           {/* Stack Badges */}
-          <Card padding={4}>
-            <VStack gap={3}>
+          <section className="ink-console-panel">
+            <div className="ink-console-panel-head">
               <Text type="label">Technology stack</Text>
+            </div>
+            <div className="ink-console-cell">
               <div className="ink-mobile-pill-row">
                 {project.stack.map((tech) => (
                   <Badge key={tech} variant="neutral" label={tech} />
                 ))}
               </div>
-            </VStack>
-          </Card>
+            </div>
+          </section>
         </VStack>
       )}
 
-      {/* Adjacent Projects */}
-      <div className="ink-mobile-metrics-grid">
-        <Button
-          label={prevProject.title}
-          variant="secondary"
-          width="100%"
-          icon={<ArrowLeftIcon className="h-4 w-4" />}
-          href={`/projects/${encodeURIComponent(prevProject.id)}`}
-        />
-        <Button
-          label={nextProject.title}
-          variant="secondary"
-          width="100%"
-          endContent={<ArrowRightIcon className="h-4 w-4" />}
-          href={`/projects/${encodeURIComponent(nextProject.id)}`}
-        />
-      </div>
+      {/* Adjacent Repositories Navigation */}
+      <nav aria-label="Adjacent repositories" className="ink-console-panel">
+        <div className="ink-console-grid-2">
+          <div className="ink-console-cell">
+            <VStack gap={2}>
+              <Button
+                label="Previous"
+                variant="secondary"
+                size="sm"
+                width="100%"
+                icon={<ArrowLeftIcon className="h-4 w-4" />}
+                href={`/projects/${encodeURIComponent(prevProject.id)}`}
+              />
+              <Text type="supporting" color="secondary" maxLines={2}>
+                {prevProject.title}
+              </Text>
+            </VStack>
+          </div>
+
+          <div className="ink-console-cell">
+            <VStack gap={2}>
+              <Button
+                label="Next"
+                variant="secondary"
+                size="sm"
+                width="100%"
+                endContent={<ArrowRightIcon className="h-4 w-4" />}
+                href={`/projects/${encodeURIComponent(nextProject.id)}`}
+              />
+              <Text type="supporting" color="secondary" maxLines={2}>
+                {nextProject.title}
+              </Text>
+            </VStack>
+          </div>
+        </div>
+      </nav>
     </VStack>
   );
 }

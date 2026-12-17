@@ -2,13 +2,10 @@ import { useState } from 'react';
 import {
   Badge,
   Button,
-  Card,
-  Divider,
   Heading,
   HStack,
   List,
   ListItem,
-  StatusDot,
   Text,
   TextArea,
   TextInput,
@@ -29,17 +26,17 @@ function validateContactField(
 ): string | undefined {
   const trimmed = value.trim();
   if (field === 'name') {
-    if (!trimmed) return 'Enter your name or organization handle.';
+    if (!trimmed) return 'Enter your name or handle.';
     if (trimmed.length < 2) return 'Name must be at least 2 characters.';
   }
   if (field === 'email') {
     if (!trimmed) return 'Enter a reply email address.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      return 'Enter a valid email address (e.g. name@domain.com).';
+      return 'Enter a valid email address (for example, name@domain.com).';
     }
   }
   if (field === 'message') {
-    if (!trimmed) return 'Describe your AI system, role, or inquiry.';
+    if (!trimmed) return 'Describe your system, role, or inquiry.';
     if (trimmed.length < 12) {
       return 'Add at least 12 characters of context.';
     }
@@ -53,10 +50,15 @@ export function MobileContactView() {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<ContactErrors>({});
-  const [formSent, setFormSent] = useState(false);
+  const [validatedDraft, setValidatedDraft] = useState<{
+    name: string;
+    email: string;
+    message: string;
+  } | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleFieldChange = (field: keyof ContactErrors, val: string) => {
+    setValidatedDraft(null);
     if (field === 'name') setName(val);
     if (field === 'email') setEmail(val);
     if (field === 'message') setMessage(val);
@@ -89,40 +91,52 @@ export function MobileContactView() {
     setErrors(nextErrors);
 
     if (nextErrors.name || nextErrors.email || nextErrors.message) {
-      setFormSent(false);
+      setValidatedDraft(null);
+      const firstInvalid = nextErrors.name
+        ? 'mobile-contact-name'
+        : nextErrors.email
+        ? 'mobile-contact-email'
+        : 'mobile-contact-message';
+      document.getElementById(firstInvalid)?.focus();
       return;
     }
 
-    setFormSent(true);
-    setName('');
-    setEmail('');
-    setMessage('');
+    setValidatedDraft({
+      name: name.trim(),
+      email: email.trim(),
+      message: message.trim(),
+    });
   };
 
+  const mailtoHref = validatedDraft
+    ? `mailto:${brand.email}?subject=${encodeURIComponent(
+        `Portfolio inquiry from ${validatedDraft.name}`
+      )}&body=${encodeURIComponent(
+        `From: ${validatedDraft.name} (${validatedDraft.email})\n\n${validatedDraft.message}`
+      )}`
+    : `mailto:${brand.email}`;
+
   return (
-    <VStack gap={5}>
+    <VStack gap={6}>
       {/* Header */}
       <VStack gap={2}>
-        <HStack gap={2} align="center">
-          <StatusDot
-            variant="success"
-            label={brand.availability}
-            isPulsing={false}
-          />
-          <Text type="supporting" color="secondary">
-            {brand.availability} · {brand.location}
-          </Text>
-        </HStack>
-
-        <Heading level={1}>Start a conversation</Heading>
+        <Heading level={1}>Contact</Heading>
         <Text type="body" color="secondary">
           Open to principal AI engineering roles, inference architecture
-          advisory, and ambitious multimodal systems work.
+          advisory, and systems contracts.
         </Text>
+        <HStack justify="between" align="center" gap={2} wrap="wrap">
+          <Text type="supporting" color="secondary">
+            {brand.location}
+          </Text>
+          <span className="ink-console-status-chip">
+            Selective contracts, Q1 to Q2
+          </span>
+        </HStack>
       </VStack>
 
       {/* Direct Channels */}
-      <Card padding={0}>
+      <section aria-label="Direct channels" className="ink-console-panel">
         <List hasDividers density="balanced" edge="outset">
           <ListItem
             label="Direct email"
@@ -151,7 +165,7 @@ export function MobileContactView() {
             endContent={<ArrowUpRightIcon className="h-4 w-4" />}
           />
           <ListItem
-            label="X / Twitter"
+            label="X"
             description={brand.xHandle}
             href={brand.xHandle}
             target="_blank"
@@ -167,96 +181,115 @@ export function MobileContactView() {
             endContent={<ArrowUpRightIcon className="h-4 w-4" />}
           />
         </List>
-      </Card>
-
-      <Divider variant="subtle" />
+      </section>
 
       {/* Inquiry Form */}
-      <Card padding={4}>
-        <form onSubmit={handleSubmit} noValidate>
-          <VStack gap={4}>
-            <VStack gap={0.5}>
-              <Heading level={2}>Send a message</Heading>
-              <Text type="supporting" color="secondary">
-                Validates locally in your browser before sending.
-              </Text>
-            </VStack>
+      <section aria-label="Prepare an inquiry" className="ink-console-panel">
+        <div className="ink-console-panel-head">
+          <Heading level={2}>
+            Prepare a note
+          </Heading>
+          <span className="ink-console-status-chip">Local validation</span>
+        </div>
 
-            {formSent && (
-              <Card variant="green" padding={3}>
-                <VStack gap={1}>
-                  <Text type="label">Message recorded locally</Text>
+        <div className="ink-console-cell">
+          <form onSubmit={handleSubmit} data-endpoint="" noValidate>
+            <VStack gap={4}>
+              {validatedDraft && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="ink-console-notice"
+                >
+                  <Text type="label">Validation passed</Text>
                   <Text type="supporting" color="secondary">
-                    For a direct reply, email{' '}
+                    This static site has no form endpoint, so nothing was sent.
+                    Open your mail client with the validated draft or write to{' '}
                     <a
                       href={`mailto:${brand.email}`}
-                      style={{ color: 'var(--color-text-primary)', textDecoration: 'underline' }}
+                      className="ink-console-link"
                     >
                       {brand.email}
                     </a>
                     .
                   </Text>
-                </VStack>
-              </Card>
-            )}
+                  <Button
+                    label="Open email client"
+                    variant="secondary"
+                    size="md"
+                    width="100%"
+                    href={mailtoHref}
+                    endContent={<ArrowUpRightIcon className="h-4 w-4" />}
+                  />
+                </div>
+              )}
 
-            <TextInput
-              label="Name"
-              isRequired
-              value={name}
-              onChange={(val) => handleFieldChange('name', val)}
-              placeholder="Ada Lovelace"
-              status={
-                errors.name
-                  ? { type: 'error', message: errors.name }
-                  : undefined
-              }
-              enterKeyHint="next"
-              width="100%"
-            />
+              <TextInput
+                id="mobile-contact-name"
+                htmlName="name"
+                autoComplete="name"
+                label="Name"
+                isRequired
+                value={name}
+                onChange={(val) => handleFieldChange('name', val)}
+                placeholder="Your name"
+                status={
+                  errors.name
+                    ? { type: 'error', message: errors.name }
+                    : undefined
+                }
+                enterKeyHint="next"
+                width="100%"
+              />
 
-            <TextInput
-              type="email"
-              label="Email"
-              isRequired
-              value={email}
-              onChange={(val) => handleFieldChange('email', val)}
-              placeholder="ada@analytical.org"
-              status={
-                errors.email
-                  ? { type: 'error', message: errors.email }
-                  : undefined
-              }
-              enterKeyHint="next"
-              inputMode="email"
-              width="100%"
-            />
+              <TextInput
+                id="mobile-contact-email"
+                type="email"
+                htmlName="email"
+                autoComplete="email"
+                label="Email"
+                isRequired
+                value={email}
+                onChange={(val) => handleFieldChange('email', val)}
+                placeholder="you@domain.com"
+                status={
+                  errors.email
+                    ? { type: 'error', message: errors.email }
+                    : undefined
+                }
+                enterKeyHint="next"
+                inputMode="email"
+                width="100%"
+              />
 
-            <TextArea
-              label="Project scope or message"
-              isRequired
-              rows={4}
-              value={message}
-              onChange={(val) => handleFieldChange('message', val)}
-              placeholder="Share latency goals, runtime constraints, or contract timeline..."
-              status={
-                errors.message
-                  ? { type: 'error', message: errors.message }
-                  : undefined
-              }
-              width="100%"
-            />
+              <TextArea
+                id="mobile-contact-message"
+                htmlName="message"
+                label="Project scope or message"
+                isRequired
+                rows={4}
+                value={message}
+                onChange={(val) => handleFieldChange('message', val)}
+                placeholder="Describe latency targets, hardware setup, or role details"
+                status={
+                  errors.message
+                    ? { type: 'error', message: errors.message }
+                    : undefined
+                }
+                width="100%"
+              />
 
-            <Button
-              type="submit"
-              variant="primary"
-              size="lg"
-              width="100%"
-              label="Send message"
-            />
-          </VStack>
-        </form>
-      </Card>
+              <Button
+                type="submit"
+                variant="primary"
+                size="lg"
+                width="100%"
+                label="Validate inquiry"
+              />
+            </VStack>
+          </form>
+        </div>
+      </section>
     </VStack>
   );
 }

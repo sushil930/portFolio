@@ -1,18 +1,7 @@
 import { useMemo } from 'react';
-import {
-  Badge,
-  Button,
-  Card,
-  Divider,
-  Heading,
-  HStack,
-  StatusDot,
-  Text,
-  VStack,
-} from '@astryxdesign/core';
+import { Button, Heading, HStack, Text, VStack } from '@astryxdesign/core';
 import { PORTFOLIO_CONFIG } from '../data/portfolio';
 import { ACTIVE_PROJECTS } from '../data/projects';
-import { ArrowRightIcon } from '../components/Icons';
 import { MobileProjectList } from './MobileProjectList';
 import { computeProjectSummary, sortProjects } from './projectUtils';
 
@@ -23,34 +12,16 @@ interface MobileHomeViewProps {
 }
 
 export function MobileHomeView({ onSelectTab }: MobileHomeViewProps) {
-  const summary = useMemo(
-    () => computeProjectSummary(ACTIVE_PROJECTS),
-    []
-  );
+  const summary = useMemo(() => computeProjectSummary(ACTIVE_PROJECTS), []);
   const recentProjects = useMemo(
     () => sortProjects(ACTIVE_PROJECTS, 'recent').slice(0, 4),
     []
   );
 
-  const previewTools = PORTFOLIO_CONFIG.capabilities
-    .flatMap((cap) => cap.tools.slice(0, 2))
-    .slice(0, 6);
-
   return (
-    <VStack gap={5}>
+    <VStack gap={6}>
       {/* Hero */}
       <VStack gap={3}>
-        <HStack gap={2} align="center">
-          <StatusDot
-            variant="success"
-            label={PORTFOLIO_CONFIG.brand.availability}
-            isPulsing={false}
-          />
-          <Text type="supporting" color="secondary">
-            {PORTFOLIO_CONFIG.brand.availability} · {PORTFOLIO_CONFIG.brand.location}
-          </Text>
-        </HStack>
-
         <Heading level={1} type="display-3">
           {PORTFOLIO_CONFIG.hero.titleLine1} {PORTFOLIO_CONFIG.hero.titleLine2}
         </Heading>
@@ -59,107 +30,106 @@ export function MobileHomeView({ onSelectTab }: MobileHomeViewProps) {
           {PORTFOLIO_CONFIG.hero.description}
         </Text>
 
-        <VStack gap={2}>
+        <div className="ink-console-actions">
           <Button
-            label="Browse all projects"
+            label="Browse projects"
             variant="primary"
             size="lg"
             width="100%"
             href="/projects"
-            endContent={<ArrowRightIcon className="h-4 w-4" />}
           />
           <Button
-            label="Start a conversation"
+            label="Contact"
             variant="secondary"
             size="lg"
-            width="100%"
             onClick={() => onSelectTab('contact')}
           />
-        </VStack>
-      </VStack>
-
-      {/* Summary Stats */}
-      <Card padding={4}>
-        <div className="ink-mobile-stats-grid">
-          <VStack gap={0.5}>
-            <Text type="supporting" color="secondary">
-              Repositories
-            </Text>
-            <Text type="large" weight="semibold" hasTabularNumbers>
-              {summary.totalProjects}
-            </Text>
-          </VStack>
-
-          <VStack gap={0.5}>
-            <Text type="supporting" color="secondary">
-              {summary.totalStars > 0 ? 'GH stars' : 'Stack tags'}
-            </Text>
-            <Text type="large" weight="semibold" hasTabularNumbers>
-              {summary.totalStars > 0 ? summary.totalStars : summary.uniqueStackCount}
-            </Text>
-          </VStack>
-
-          <VStack gap={0.5}>
-            <Text type="supporting" color="secondary">
-              Latest push
-            </Text>
-            <Text type="large" weight="semibold" hasTabularNumbers>
-              {summary.latestPushLabel}
-            </Text>
-          </VStack>
         </div>
-      </Card>
-
-      <Divider variant="subtle" />
-
-      {/* Selected Recent Repositories */}
-      <VStack gap={3}>
-        <HStack justify="between" align="center" gap={2}>
-          <Heading level={2}>Recent work</Heading>
-          <Button
-            label={`All (${ACTIVE_PROJECTS.length})`}
-            variant="ghost"
-            size="sm"
-            href="/projects"
-            endContent={<ArrowRightIcon className="h-3.5 w-3.5" />}
-          />
-        </HStack>
-
-        <Card padding={0}>
-          <MobileProjectList projects={recentProjects} />
-        </Card>
       </VStack>
 
-      {/* Capabilities & Engineering Notes Teaser */}
-      <Card variant="muted" padding={4}>
-        <VStack gap={3}>
-          <VStack gap={1}>
-            <Text type="supporting" color="secondary">
-              Core stack &amp; engineering notes
-            </Text>
-            <Heading level={3}>Craft close to the hardware</Heading>
-            <Text type="supporting" color="secondary">
-              {PORTFOLIO_CONFIG.capabilities.length} engineering domains covering inference
-              kernels, spatial vision, typed agents, and interfaces.
-            </Text>
-          </VStack>
+      {/* Signature Console Repository Ledger */}
+      <section aria-label="Repository ledger" className="ink-console-panel">
+        <div className="ink-console-panel-head">
+          <Text type="label" weight="medium">
+            Repository ledger
+          </Text>
+          <span className="ink-console-measured">{summary.latestPushLabel}</span>
+        </div>
 
-          <div className="ink-mobile-pill-row">
-            {previewTools.map((tool) => (
-              <Badge key={tool} variant="neutral" label={tool} />
-            ))}
+        <div className="ink-console-grid-3">
+          <div className="ink-console-cell">
+            <VStack gap={0.5}>
+              <Text type="supporting" color="secondary">
+                Repositories
+              </Text>
+              <Text type="large" weight="medium" hasTabularNumbers>
+                {summary.totalProjects}
+              </Text>
+            </VStack>
           </div>
 
+          <div className="ink-console-cell">
+            <VStack gap={0.5}>
+              <Text type="supporting" color="secondary">
+                GitHub stars
+              </Text>
+              <Text type="large" weight="medium" hasTabularNumbers>
+                {summary.totalStars}
+              </Text>
+            </VStack>
+          </div>
+
+          <div className="ink-console-cell">
+            <VStack gap={0.5}>
+              <Text type="supporting" color="secondary">
+                Technologies
+              </Text>
+              <Text type="large" weight="medium" hasTabularNumbers>
+                {summary.uniqueStackCount}
+              </Text>
+            </VStack>
+          </div>
+        </div>
+
+        <MobileProjectList projects={recentProjects} density="spacious" />
+
+        <div className="ink-console-panel-foot">
           <Button
-            label="Explore stack & notes"
-            variant="secondary"
+            label={`View all ${ACTIVE_PROJECTS.length} repositories`}
+            variant="ghost"
             size="md"
             width="100%"
-            onClick={() => onSelectTab('stack')}
-            endContent={<ArrowRightIcon className="h-4 w-4" />}
+            href="/projects"
           />
+        </div>
+      </section>
+
+      {/* Stack & Engineering Notes Band (Hairline Rung) */}
+      <section
+        aria-label="Capabilities and engineering notes"
+        className="ink-console-section-band"
+      >
+        <VStack gap={3}>
+          <Heading level={2}>
+            Capabilities and engineering notes
+          </Heading>
+          <Text type="body" color="secondary">
+            {PORTFOLIO_CONFIG.brand.location}. Four systems practice areas from CUDA
+            quantization kernels to compiler-constrained coding agents.
+          </Text>
+          <HStack justify="between" align="center" gap={3} wrap="wrap">
+            <Text type="supporting" color="secondary">
+              Selective contracts, Q1 to Q2
+            </Text>
+            <Button
+              label="Explore stack"
+              variant="secondary"
+              size="md"
+              onClick={() => onSelectTab('stack')}
+            />
+          </HStack>
         </VStack>
-      </Card>
+      </section>
     </VStack>
   );
 }

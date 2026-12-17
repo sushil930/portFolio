@@ -3,7 +3,6 @@ import {
   Badge,
   BottomSheet,
   Button,
-  Card,
   Heading,
   HStack,
   SegmentedControl,
@@ -29,7 +28,7 @@ import {
 const SORT_LABELS: Record<MobileSortOption, string> = {
   recent: 'Recent',
   stars: 'Stars',
-  title: 'A–Z',
+  title: 'Name',
 };
 
 export function MobileProjectsView() {
@@ -59,7 +58,7 @@ export function MobileProjectsView() {
       {/* Archive Header */}
       <VStack gap={1.5}>
         <HStack justify="between" align="center" gap={2} wrap="wrap">
-          <Heading level={1}>Projects</Heading>
+          <Heading level={1}>Repositories</Heading>
           {GITHUB_SYNC_INFO.isSynced && GITHUB_SYNC_INFO.username && (
             <Button
               label={`@${GITHUB_SYNC_INFO.username}`}
@@ -75,16 +74,19 @@ export function MobileProjectsView() {
           )}
         </HStack>
 
-        <Text type="supporting" color="secondary" hasTabularNumbers>
-          Showing {filteredProjects.length} of {ACTIVE_PROJECTS.length}{' '}
-          repositories
-          {GITHUB_SYNC_INFO.syncedAt
-            ? ` · Synced ${formatCommitDate(GITHUB_SYNC_INFO.syncedAt)}`
-            : ''}
-        </Text>
+        <HStack justify="between" align="center" gap={2} wrap="wrap">
+          <Text type="supporting" color="secondary" hasTabularNumbers>
+            Showing {filteredProjects.length} of {ACTIVE_PROJECTS.length}
+          </Text>
+          {GITHUB_SYNC_INFO.syncedAt && (
+            <span className="ink-console-measured">
+              Synced {formatCommitDate(GITHUB_SYNC_INFO.syncedAt)}
+            </span>
+          )}
+        </HStack>
       </VStack>
 
-      {/* Search & Filter Sheet Trigger */}
+      {/* Search and Filter Controls */}
       <VStack gap={2}>
         <TextInput
           type="search"
@@ -92,7 +94,7 @@ export function MobileProjectsView() {
           isLabelHidden
           value={searchQuery}
           onChange={(value) => setSearchQuery(value)}
-          placeholder="Search repos, stack, commits..."
+          placeholder="Search"
           startIcon={<SearchIcon className="h-4 w-4" />}
           hasClear
           enterKeyHint="search"
@@ -100,13 +102,17 @@ export function MobileProjectsView() {
         />
 
         <HStack justify="between" align="center" gap={2}>
-          <Text type="supporting" color="secondary">
-            Sort: {SORT_LABELS[sortBy]}
-            {filterTag !== 'All' ? ` · ${filterTag}` : ''}
-          </Text>
+          <HStack gap={1.5} align="center" wrap="wrap">
+            <Text type="supporting" color="secondary">
+              Sorted by {SORT_LABELS[sortBy]}
+            </Text>
+            {filterTag !== 'All' && (
+              <span className="ink-console-status-chip">{filterTag}</span>
+            )}
+          </HStack>
 
           <Button
-            label="Filter & sort"
+            label="Filter"
             variant="secondary"
             size="md"
             icon={<SlidersIcon className="h-4 w-4" />}
@@ -122,40 +128,41 @@ export function MobileProjectsView() {
 
       {/* Project Directory */}
       {filteredProjects.length > 0 ? (
-        <Card padding={0}>
+        <div className="ink-console-panel">
           <MobileProjectList projects={filteredProjects} />
-        </Card>
+        </div>
       ) : (
-        <Card padding={5}>
-          <VStack gap={3} align="start">
-            <Heading level={3}>No matching projects</Heading>
-            <Text type="supporting" color="secondary">
-              Clear your search text or active technology filter to view all
-              synced repositories.
-            </Text>
-            <Button
-              label="Reset filters"
-              variant="primary"
-              size="md"
-              onClick={handleReset}
-            />
-          </VStack>
-        </Card>
+        <section className="ink-console-panel">
+          <div className="ink-console-cell">
+            <VStack gap={3} align="start">
+              <Heading level={2}>No matching repositories</Heading>
+              <Text type="supporting" color="secondary">
+                No synced builds match the current query or stack filter.
+              </Text>
+              <Button
+                label="Reset filters"
+                variant="primary"
+                size="md"
+                onClick={handleReset}
+              />
+            </VStack>
+          </div>
+        </section>
       )}
 
       {/* Filter & Sort BottomSheet */}
       <BottomSheet
         isOpen={sheetOpen}
         onOpenChange={setSheetOpen}
-        label="Filter and sort projects"
+        label="Filter and sort repositories"
         height="hug"
         padding={4}
       >
         <VStack gap={5}>
-          <Heading level={3}>Filter &amp; sort</Heading>
+          <Heading level={2}>Filter and sort</Heading>
 
           <VStack gap={2}>
-            <Text type="label">Sort by</Text>
+            <Text type="label">Order</Text>
             <SegmentedControl
               label="Sort repositories"
               layout="fill"
@@ -164,7 +171,7 @@ export function MobileProjectsView() {
             >
               <SegmentedControlItem value="recent" label="Recent" />
               <SegmentedControlItem value="stars" label="Stars" />
-              <SegmentedControlItem value="title" label="A–Z" />
+              <SegmentedControlItem value="title" label="Name" />
             </SegmentedControl>
           </VStack>
 
@@ -183,7 +190,7 @@ export function MobileProjectsView() {
             </div>
           </VStack>
 
-          <HStack gap={2}>
+          <div className="ink-console-actions-equal">
             <Button
               label="Reset"
               variant="secondary"
@@ -199,7 +206,7 @@ export function MobileProjectsView() {
               width="100%"
               onClick={() => setSheetOpen(false)}
             />
-          </HStack>
+          </div>
         </VStack>
       </BottomSheet>
     </VStack>
