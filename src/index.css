@@ -269,3 +269,30 @@ dialog.ascii-dialog[open]::backdrop {
 .unslop-ease {
   transition-timing-function: var(--ease-out);
 }
+
+/* Remove all animations, transitions, and interactive hover overlays on mobile */
+@media (max-width: 639px), (hover: none) and (pointer: coarse) {
+  .cv-xray-layer {
+    display: none !important;
+  }
+}
+
+@media (max-width: 639px) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  dialog.ascii-dialog,
+  dialog.ascii-dialog[open],
+  dialog.ascii-dialog::backdrop {
+    transition: none !important;
+    transform: none !important;
+  }
+}

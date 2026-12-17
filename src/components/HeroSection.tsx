@@ -13,6 +13,7 @@ interface HeroSectionProps {
   heroScene: AsciiSceneId;
   introPhase?: HeroIntroPhase;
   useThreadBridge?: boolean;
+  staticMode?: boolean;
   onAssemblyComplete?: () => void;
   onOpenTerminal: () => void;
 }
@@ -24,6 +25,7 @@ export function HeroSection({
   heroScene,
   introPhase = 'done',
   useThreadBridge = false,
+  staticMode = false,
   onAssemblyComplete,
   onOpenTerminal,
 }: HeroSectionProps) {
@@ -67,6 +69,7 @@ export function HeroSection({
                 <HeroAsciiCanvas
                   verticalAlign={isWideStage ? 'upper' : 'center'}
                   introPhase={introPhase}
+                  staticMode={staticMode}
                   onAssemblyComplete={onAssemblyComplete}
                   pointerSourceRef={stageRef}
                   ariaLabel="Interactive full-width ASCII artwork of a robotic hand and human hand reaching toward one another"
@@ -76,7 +79,7 @@ export function HeroSection({
               <AsciiCanvas
                 scene={heroScene}
                 mode={mode}
-                paused={false}
+                paused={staticMode}
                 cellSize={isWideStage ? 10 : 8}
                 aspectBias={isWideStage ? 1.18 : 1.05}
                 verticalOffset={isWideStage ? -0.17 : 0}
@@ -92,10 +95,14 @@ export function HeroSection({
           </div>
 
           <div
-            className={`unslop-ease relative z-10 border-t border-hairline bg-void sm:border-t-0 sm:bg-transparent transition-[opacity,transform] duration-700 ${
-              introPhase === 'loading'
-                ? 'opacity-0 translate-y-2'
-                : 'opacity-100 translate-y-0 delay-300'
+            className={`relative z-10 border-t border-hairline bg-void sm:border-t-0 sm:bg-transparent ${
+              staticMode
+                ? 'opacity-100 translate-y-0'
+                : `unslop-ease transition-[opacity,transform] duration-700 ${
+                    introPhase === 'loading'
+                      ? 'opacity-0 translate-y-2'
+                      : 'opacity-100 translate-y-0 delay-300'
+                  }`
             }`}
           >
             <div className="mx-auto max-w-[84rem] px-4 py-6 sm:px-6 sm:pb-12 sm:pt-36 lg:px-8 lg:pb-16">

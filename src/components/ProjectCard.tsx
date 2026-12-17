@@ -35,6 +35,7 @@ export function ProjectCard({
   }, []);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (paused || e.pointerType === 'touch') return;
     const el = stageRef.current;
     const rect = rectRef.current ?? el?.getBoundingClientRect();
     if (!el || !rect || !rect.width || !rect.height) return;

@@ -3,10 +3,12 @@ import { CapabilitiesAsciiCanvas } from './CapabilitiesAsciiCanvas';
 
 interface VisionSectionProps {
   renderEmbeddedArt?: boolean;
+  staticMode?: boolean;
 }
 
 export function VisionSection({
   renderEmbeddedArt = true,
+  staticMode = false,
 }: VisionSectionProps) {
   return (
     <section
@@ -47,7 +49,10 @@ export function VisionSection({
             className="lg:col-span-5 relative min-h-[26rem] sm:min-h-[34rem] lg:min-h-0 overflow-hidden rounded-[14px] border border-hairline bg-void"
           >
             {renderEmbeddedArt && (
-              <CapabilitiesAsciiCanvas ariaLabel="Interactive ASCII art of reaching hands" />
+              <CapabilitiesAsciiCanvas
+                staticMode={staticMode}
+                ariaLabel="Interactive ASCII art of reaching hands"
+              />
             )}
           </div>
 

@@ -7,7 +7,11 @@ import {
 } from '../ascii/profileArt';
 import { CapabilitiesAsciiCanvas } from './CapabilitiesAsciiCanvas';
 
-export function ManifestoSection() {
+interface ManifestoSectionProps {
+  staticMode?: boolean;
+}
+
+export function ManifestoSection({ staticMode = false }: ManifestoSectionProps) {
   return (
     <section
       id="manifesto"
@@ -70,6 +74,7 @@ export function ManifestoSection() {
                 lums={PROFILE_ASCII_LUMS}
                 fit="cover"
                 fill={1}
+                staticMode={staticMode}
                 ariaLabel="Interactive stippled ASCII portrait generated from profile1.jpeg"
               />
             </div>

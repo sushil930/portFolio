@@ -15,6 +15,7 @@ interface CapabilitiesAsciiCanvasProps {
   lums?: readonly string[];
   fit?: 'contain' | 'cover';
   fill?: number;
+  staticMode?: boolean;
 }
 
 interface GlyphNode {
@@ -43,6 +44,7 @@ export function CapabilitiesAsciiCanvas({
   lums = CAPABILITIES_ASCII_LUMS,
   fit = 'contain',
   fill = 0.94,
+  staticMode = false,
 }: CapabilitiesAsciiCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const pointerRef = useRef({ x: 0, y: 0, vx: 0, vy: 0, active: false });
@@ -180,7 +182,7 @@ export function CapabilitiesAsciiCanvas({
       prevNow = now;
       const dt = dtMs / 16.6667;
       const tSec = (now - startMs) * 0.001;
-      const isStatic = reducedMotionRef.current;
+      const isStatic = staticMode || reducedMotionRef.current;
 
       const ptr = pointerRef.current;
       ptr.vx *= 0.84;
@@ -271,6 +273,15 @@ export function CapabilitiesAsciiCanvas({
     };
 
     drawFrame(performance.now(), true);
+    if (staticMode || reducedMotionRef.current) {
+      return () => {
+        resizeObserver.disconnect();
+        io.disconnect();
+        themeObserver.disconnect();
+        mqReduced.removeEventListener('change', onReducedChange);
+      };
+    }
+
     rafId = requestAnimationFrame(tick);
 
     const handlePointerMove = (e: PointerEvent) => {
@@ -307,7 +318,7 @@ export function CapabilitiesAsciiCanvas({
       canvas.removeEventListener('pointermove', handlePointerMove);
       canvas.removeEventListener('pointerleave', handlePointerLeave);
     };
-  }, [cols, rows, lines, lums, fit, fill]);
+  }, [cols, rows, lines, lums, fit, fill, staticMode]);
 
   return (
     <canvas

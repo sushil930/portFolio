@@ -31,14 +31,23 @@ function getInitialRoute(): AppRoute {
   return parseRoute(window.location.pathname);
 }
 
-function getInitialIntroPhase(initialRoute: AppRoute): HeroIntroPhase {
+function getInitialIsMobile(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.matchMedia('(max-width: 639px)').matches;
+}
+
+function getInitialIntroPhase(
+  initialRoute: AppRoute,
+  initialIsMobile: boolean
+): HeroIntroPhase {
   if (typeof window === 'undefined') return 'done';
-  // Play loading + ASCII edge assembly when landing on the home page
-  return initialRoute.page === 'home' ? 'loading' : 'done';
+  // Skip loading & assembly animations on mobile; run only on desktop home entry
+  return initialRoute.page === 'home' && !initialIsMobile ? 'loading' : 'done';
 }
 
 export function App() {
   const [route, setRoute] = useState<AppRoute>(() => getInitialRoute());
+  const [isMobile, setIsMobile] = useState<boolean>(() => getInitialIsMobile());
   const [scheme, setScheme] = useState<ColorSchemePreference>(() =>
     getStoredScheme()
   );
@@ -48,7 +57,7 @@ export function App() {
   const [mode, setMode] = useState<AsciiRenderMode>('density');
   const [heroScene, setHeroScene] = useState<AsciiSceneId>('creationHands');
   const [introPhase, setIntroPhase] = useState<HeroIntroPhase>(() =>
-    getInitialIntroPhase(route)
+    getInitialIntroPhase(route, isMobile)
   );
   const [showLoader, setShowLoader] = useState(() => introPhase === 'loading');
   const [terminalOpen, setTerminalOpen] = useState(false);
@@ -59,23 +68,37 @@ export function App() {
   );
 
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onChange = (e: MediaQueryListEvent) =>
+    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mqMobile = window.matchMedia('(max-width: 639px)');
+    const onReducedChange = (e: MediaQueryListEvent) =>
       setPrefersReducedMotion(e.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
+    const onMobileChange = (e: MediaQueryListEvent) => {
+      setIsMobile(e.matches);
+      if (e.matches) {
+        setShowLoader(false);
+        setIntroPhase('done');
+      }
+    };
+    mqReduced.addEventListener('change', onReducedChange);
+    mqMobile.addEventListener('change', onMobileChange);
+    return () => {
+      mqReduced.removeEventListener('change', onReducedChange);
+      mqMobile.removeEventListener('change', onMobileChange);
+    };
   }, []);
 
+  const disableEffects = isMobile || prefersReducedMotion;
   const useThreadBridge =
     route.page === 'home' &&
     heroScene === 'creationHands' &&
-    !prefersReducedMotion;
+    !disableEffects;
 
   const navigate = useCallback((to: string) => {
     const [rawPath, hash] = to.split('#');
     const path = rawPath || '/';
     const nextRoute = parseRoute(path);
     const fullUrl = hash ? `${path}#${hash}` : path;
+    const scrollBehavior: ScrollBehavior = disableEffects ? 'auto' : 'smooth';
 
     if (
       window.location.pathname + window.location.hash !== fullUrl
@@ -89,16 +112,16 @@ export function App() {
       if (hash) {
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
-            document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' });
+            document.getElementById(hash)?.scrollIntoView({ behavior: scrollBehavior });
           });
         });
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: scrollBehavior });
       }
     } else {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
-  }, []);
+  }, [disableEffects]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -218,7 +241,7 @@ export function App() {
         {route.page === 'projects' && (
           <ProjectsPage
             mode={mode}
-            paused={false}
+            paused={disableEffects}
             onNavigate={navigate}
           />
         )}
@@ -244,21 +267,25 @@ export function App() {
               heroScene={heroScene}
               introPhase={introPhase}
               useThreadBridge={useThreadBridge}
+              staticMode={disableEffects}
               onAssemblyComplete={handleAssemblyComplete}
               onOpenTerminal={() => setTerminalOpen(true)}
             />
 
             <ProjectsSection
               mode={mode}
-              paused={false}
+              paused={disableEffects}
               onNavigate={navigate}
             />
 
-            <VisionSection renderEmbeddedArt={!useThreadBridge} />
+            <VisionSection
+              renderEmbeddedArt={!useThreadBridge}
+              staticMode={disableEffects}
+            />
 
-            <ManifestoSection />
+            <ManifestoSection staticMode={disableEffects} />
 
-            <ContactSection paused={false} />
+            <ContactSection paused={disableEffects} />
           </>
         )}
       </main>

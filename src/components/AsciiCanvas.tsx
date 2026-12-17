@@ -211,13 +211,20 @@ export function AsciiCanvas({
     };
 
     drawFrame(performance.now(), true);
-    if (!paused && !reducedMotionRef.current) {
-      rafId = requestAnimationFrame(tick);
+    if (paused || reducedMotionRef.current) {
+      return () => {
+        resizeObserver.disconnect();
+        io.disconnect();
+        themeObserver.disconnect();
+      };
     }
+
+    rafId = requestAnimationFrame(tick);
 
     const pointerTarget = pointerSourceRef?.current ?? canvas;
 
     const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const nx = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
@@ -227,18 +234,10 @@ export function AsciiCanvas({
         Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100)),
         Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100))
       );
-      if (paused || reducedMotionRef.current) {
-        dirty = true;
-        drawFrame(performance.now(), true);
-      }
     };
 
     const handlePointerLeave = () => {
       targetPointerRef.current = { x: 0, y: 0, active: false };
-      if (paused || reducedMotionRef.current) {
-        dirty = true;
-        drawFrame(performance.now(), true);
-      }
     };
 
     pointerTarget.addEventListener('pointermove', handlePointerMove);

@@ -56,6 +56,7 @@ export function ProjectsPage({
   const spotlightRef = useRef<HTMLDivElement | null>(null);
 
   const handleSpotlightMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (paused || e.pointerType === 'touch') return;
     const el = spotlightRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();

@@ -13,6 +13,7 @@ interface HeroAsciiCanvasProps {
   className?: string;
   verticalAlign?: 'upper' | 'center';
   introPhase?: HeroIntroPhase;
+  staticMode?: boolean;
   onAssemblyComplete?: () => void;
   pointerSourceRef?: RefObject<HTMLElement | null>;
 }
@@ -64,6 +65,7 @@ export function HeroAsciiCanvas({
   className = '',
   verticalAlign = 'upper',
   introPhase = 'done',
+  staticMode = false,
   onAssemblyComplete,
   pointerSourceRef,
 }: HeroAsciiCanvasProps) {
@@ -346,13 +348,15 @@ export function HeroAsciiCanvas({
         }
 
         // Compute chiaroscuro alpha including cursor energy & gentle ambient shimmer
-        const shimmer =
-          Math.sin(tSec * 1.4 + p.col * 0.08 + p.row * 0.14) * 0.035;
+        const shimmer = staticMode
+          ? 0
+          : Math.sin(tSec * 1.4 + p.col * 0.08 + p.row * 0.14) * 0.035;
         const baseAlpha = Math.max(
           0.18,
           Math.min(
             1,
-            (0.24 + p.baseLum * 0.64 + p.energy * 0.45 + shimmer) * mobileGain
+            (0.24 + p.baseLum * 0.64 + (staticMode ? 0 : p.energy * 0.45) + shimmer) *
+              mobileGain
           )
         );
         const alpha = baseAlpha * alphaFactor;
@@ -401,6 +405,14 @@ export function HeroAsciiCanvas({
     };
 
     drawFrame(performance.now(), true);
+    if (staticMode) {
+      return () => {
+        resizeObserver.disconnect();
+        io.disconnect();
+        themeObserver.disconnect();
+      };
+    }
+
     rafId = requestAnimationFrame(tick);
 
     const pointerTarget = pointerSourceRef?.current ?? canvas;
@@ -438,7 +450,7 @@ export function HeroAsciiCanvas({
       pointerTarget.removeEventListener('pointermove', handlePointerMove);
       pointerTarget.removeEventListener('pointerleave', handlePointerLeave);
     };
-  }, [verticalAlign, pointerSourceRef]);
+  }, [verticalAlign, pointerSourceRef, staticMode]);
 
   return (
     <canvas
